@@ -1013,7 +1013,11 @@ function M.define_image_callback(extensionhandler)
             local res = M.usercallbacks.call("image_handler", job)
             if res ~= nil then
                 main.log("info", "Convert image (image_handler callback)", "extension", job.extension)
-                return M.usercallbacks.run_imagejob("image_handler", res)
+                local converted = M.usercallbacks.run_imagejob("image_handler", res)
+                if converted then
+                    converted = M.images.check_image_file(asked_name, converted)
+                end
+                return converted
             end
         end
         local handlername = extensions[ext]
@@ -1021,6 +1025,9 @@ function M.define_image_callback(extensionhandler)
         if file and handler then
             main.log("info", "Convert image", "extension", ext, "handler", handlername or "*")
             file = splib.convertimage(file, handler)
+        end
+        if file then
+            file = M.images.check_image_file(asked_name, file)
         end
         return file
     end

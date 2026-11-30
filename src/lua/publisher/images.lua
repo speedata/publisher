@@ -205,6 +205,91 @@ function M.validateimagetype(filename)
     return localfilename
 end
 
+-- Image formats LuaTeX cannot embed, recognized by their first bytes. Only
+-- used for a more helpful error message.
+local unsupported_formats = {
+    { "^GIF8", "GIF" },
+    { "^II%*%z", "TIFF" },
+    { "^MM%z%*", "TIFF" },
+    { "^RIFF....WEBP", "WebP" },
+    { "^BM", "BMP" },
+    { "^%s*<", "HTML/XML" },
+    { "^%%!PS", "PostScript/EPS" },
+    { "^\xC5\xD0\xD3\xC6", "EPS" },
+}
+
+-- Checks whether LuaTeX can embed the file, using the same rules as
+-- LuaTeX's `check_type_by_header` and `check_type_by_extension`. Anything
+-- else ends the run with "unknown image type" or a fatal reader error.
+---@param path string Full path of the file img.scan reads.
+---@return boolean ok
+---@return string? format Name of the detected unsupported format.
+function M.is_supported_image(path)
+    local f = io.open(path, "rb")
+    if not f then
+        return true -- let LuaTeX report the error
+    end
+    local header = f:read(12) or ""
+    f:close()
+    if #header >= 8 then
+        if
+            header:sub(1, 2) == "\xFF\xD8"
+            or header:sub(5, 8) == "jP  "
+            or header:sub(1, 8) == "\x89PNG\r\n\x1A\n"
+            or header:sub(1, 8) == "\x97JB2\r\n\x1A\n"
+            or header:sub(1, 5) == "%PDF-"
+        then
+            return true
+        end
+        -- LuaTeX's PDF reader also copes with leading garbage before the
+        -- PDF header, so trust the extension here.
+        local ext = publisher.get_extension(path)
+        if ext and ext:lower() == "pdf" then
+            return true
+        end
+    end
+    for _, fmt in ipairs(unsupported_formats) do
+        if string.match(header, fmt[1]) then
+            return false, fmt[2]
+        end
+    end
+    return false, nil
+end
+
+-- Set by `imageinfo` around `img.scan` so the `find_image_file` callback
+-- can use the user's fallback image for an unsupported image format.
+---@type string?
+M.scan_fallback = nil
+
+-- Called by the `find_image_file` callback with the file LuaTeX is about to
+-- read (after any conversion). Returns a replacement for unsupported files.
+---@param asked_name string The image name as requested.
+---@param path string The resolved file.
+---@return string? path
+function M.check_image_file(asked_name, path)
+    local ok, format = M.is_supported_image(path)
+    if ok then
+        return path
+    end
+    local level = publisher.options.imagenotfounderror and "error" or "warn"
+    main.log(
+        level,
+        "Unsupported image format",
+        "filename",
+        asked_name,
+        "format",
+        format or "unknown",
+        publisher.lineinfo()
+    )
+    local fallback = M.get_fallback_image_name(M.scan_fallback, asked_name)
+    local fallbackpath = kpse.find_file(fallback)
+    if fallbackpath and fallback ~= "filenotfound.pdf" and not M.is_supported_image(fallbackpath) then
+        main.log("error", "Unsupported image format", "filename", fallback)
+        fallbackpath = nil
+    end
+    return fallbackpath or kpse.find_file("filenotfound.pdf")
+end
+
 -- Picks the file name to use when the requested image is missing. Returns
 -- `filename` if it exists, the built-in `"filenotfound.pdf"` otherwise.
 ---@param filename string? User-provided fallback name.
@@ -330,7 +415,9 @@ function M.imageinfo(filename, page, box, fallback, imageshape)
             page = 1
         end
         filename = validated
+        M.scan_fallback = fallback
         local image_info = img.scan({ filename = filename, pagebox = box, page = page, keepopen = true })
+        M.scan_fallback = nil
         if image_info.orientation == 0 then
             -- good, no transformation
         elseif image_info.orientation == 1 then

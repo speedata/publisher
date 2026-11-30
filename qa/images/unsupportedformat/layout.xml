@@ -1,0 +1,15 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+	xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<Options imagenotfound="warning" />
+
+	<!-- Image formats LuaTeX cannot embed use the fallback image instead of
+	     stopping the run -->
+	<Record element="data">
+		<PlaceObject>
+			<Image file="image.gif" width="4cm" />
+		</PlaceObject>
+		<PlaceObject>
+			<Image file="notapng.png" width="4cm" fallback="_samplea.pdf" />
+		</PlaceObject>
+	</Record>
+</Layout>
