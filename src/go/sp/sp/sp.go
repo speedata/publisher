@@ -131,9 +131,10 @@ func init() {
 		exeSuffix = ".exe"
 	}
 	// Let's try to find out the installation dir
-	if execlocation, err := os.Executable(); err != nil {
+	execlocation, err := os.Executable()
+	if err != nil {
 		if strings.Contains(os.Args[0], "/") {
-			if bindir, err = filepath.Abs(filepath.Dir(os.Args[0])); err != nil {
+			if execlocation, err = filepath.Abs(os.Args[0]); err != nil {
 				log.Fatal(err)
 			}
 		} else {
@@ -141,11 +142,15 @@ func init() {
 			if execlocation, err = exec.LookPath("sp" + exeSuffix); err != nil {
 				log.Fatal(err)
 			}
-			bindir = filepath.Dir(execlocation)
 		}
-	} else {
-		bindir = filepath.Dir(execlocation)
 	}
+	// sp may be started through a symlink (for example from /usr/local/bin).
+	// On macOS os.Executable returns the symlink, but the installation dir
+	// is relative to the real file.
+	if resolved, err := filepath.EvalSymlinks(execlocation); err == nil {
+		execlocation = resolved
+	}
+	bindir = filepath.Dir(execlocation)
 	installdir = filepath.Join(bindir, "..")
 
 	if version == "" {
