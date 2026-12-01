@@ -39,7 +39,7 @@ function M.bookmarkstotex(tbl)
     if #tbl == 0 then
         countstring = ""
     else
-        if tbl.open == "true" then
+        if tbl.open then
             open_string = ""
         else
             open_string = "-"
