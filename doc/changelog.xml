@@ -1,5 +1,17 @@
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="5.9">
+    <entry version="5.9.39" date="2026-12-02" sha1="6363ce32">
+        <en summary="Path in the condition of if changed the context.">In an expression like <tt>if (Div/@rotation) then Div/@rotation else 0</tt>, the path in the condition changed the context node, so relative paths in the <tt>then</tt> and <tt>else</tt> branches found nothing. The context now stays the same, as in XPath.</en>
+        <de summary="Pfad in der Bedingung von if veränderte den Kontext.">In einem Ausdruck wie <tt>if (Div/@rotation) then Div/@rotation else 0</tt> veränderte der Pfad in der Bedingung den Kontextknoten, sodass relative Pfade im <tt>then</tt>- und <tt>else</tt>-Zweig nichts fanden. Der Kontext bleibt jetzt unverändert, wie in XPath vorgesehen.</de>
+    </entry>
+    <entry version="5.9.39" date="2026-12-01" sha1="26080ae1">
+        <en summary="Bookmark open=&quot;yes&quot; had no effect.">Bookmarks with <tt>open="yes"</tt> now show their sub entries in the PDF viewer. Previously all bookmarks were closed, regardless of the attribute.</en>
+        <de summary="Bookmark open=&quot;yes&quot; war wirkungslos.">Lesezeichen mit <tt>open="yes"</tt> zeigen ihre Unterpunkte im PDF-Viewer jetzt aufgeklappt an. Bisher waren alle Lesezeichen unabhängig vom Attribut zugeklappt.</de>
+    </entry>
+    <entry version="5.9.39" date="2026-12-01" sha1="be9cf10c">
+        <en summary="Starting sp through a symbolic link.">The program <tt>sp</tt> can now be started through a symbolic link, for example from <tt>/usr/local/bin</tt>, so the installation directory does not have to be in the search path. Previously the run stopped on macOS with “Configuration file … not found”.</en>
+        <de summary="Aufruf von sp über einen symbolischen Link.">Das Programm <tt>sp</tt> lässt sich jetzt über einen symbolischen Link starten, zum Beispiel aus <tt>/usr/local/bin</tt>. Das Installationsverzeichnis muss dann nicht im Suchpfad stehen. Bisher brach der Lauf unter macOS mit „Configuration file … not found“ ab.</de>
+    </entry>
     <entry version="5.9.38" date="2026-11-30" sha1="2ce86e3b">
         <en summary="Unsupported image formats no longer stop the run.">An image in a format the publisher cannot embed, for example GIF, TIFF or WebP, or a file that is not an image at all, such as an HTML error page downloaded instead of the image, is now reported as an error and replaced by the fallback image (attribute <tt>fallback</tt> or the built-in placeholder). The PDF is created. Previously the run stopped with “unknown image type” and no PDF was written. With <tt>&lt;Options imagenotfound="warning"/&gt;</tt> the message is a warning, as for missing images. Supported formats are PDF, PNG, JPEG, JPEG 2000, JBIG2 and SVG.</en>
         <de summary="Nicht unterstützte Bildformate brechen den Lauf nicht mehr ab.">Ein Bild in einem Format, das der Publisher nicht einbinden kann, zum Beispiel GIF, TIFF oder WebP, oder eine Datei, die gar kein Bild ist, etwa eine statt des Bildes heruntergeladene HTML-Fehlerseite, wird jetzt als Fehler gemeldet und durch das Ersatzbild ersetzt (Attribut <tt>fallback</tt> oder der eingebaute Platzhalter). Das PDF wird erzeugt. Bisher brach der Lauf mit „unknown image type“ ab und es entstand kein PDF. Mit <tt>&lt;Options imagenotfound="warning"/&gt;</tt> ist die Meldung eine Warnung, wie bei fehlenden Bildern. Unterstützt werden PDF, PNG, JPEG, JPEG 2000, JBIG2 und SVG.</de>
