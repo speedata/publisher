@@ -300,6 +300,9 @@ function M.insert_nonmoving_whatsits(head, parent, blockinline, curx, cury, page
                     end
                     insert_endrole = true
                     nonextnode = true
+                    -- The marked content ends here. Text after a box (an
+                    -- inline image or form field) starts a new one.
+                    role_closed = true
                 elseif role ~= prev_role then
                     -- 1: role nil and prev_role != nil
                     -- 2: role val and prev_role diff val
