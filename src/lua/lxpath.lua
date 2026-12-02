@@ -3034,7 +3034,7 @@ function parse_if_expr(tl)
     end
     local ef = function(ctx)
         local res, bv, err
-        res, err = boolEval(ctx)
+        res, err = boolEval(ctx:copy())
         if err then
             return nil, err
         end
