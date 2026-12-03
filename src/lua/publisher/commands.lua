@@ -19,6 +19,7 @@ local html_lists = require("html.lists")
 local links_module = require("publisher.links")
 local metapost = require("publisher.metapost")
 local grid_module = require("publisher.grid")
+local formfields = require("publisher.formfields")
 do_luafile("css.lua")
 
 ---@alias LayoutCommand fun(layoutxml: table, dataxml: table, opts?: any): any
@@ -3102,6 +3103,7 @@ function commands.insert_pages(layoutxml, dataxml)
         -- Stored pages bypass pages.shipout(), so the TrimBox/BleedBox
         -- page attributes must be set here.
         thispagestore.grids[i]:trimbox(publisher.options.crop)
+        formfields.process_page(thispagestore[i])
         if publisher.page_helpers.interwordspace_active() then
             publisher.nodes.insert_interword_spaces(thispagestore[i])
         end
@@ -7574,6 +7576,7 @@ function commands.trace(layoutxml, dataxml)
     local verbose = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "verbose", "boolean")
     local textformat = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "textformat", "boolean")
     local dumpstructtree = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "dump-structtree", "boolean")
+    local dumpformfields = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "dump-formfields", "boolean")
 
     if assignments ~= nil then
         publisher.options.showassignments = assignments
@@ -7607,6 +7610,9 @@ function commands.trace(layoutxml, dataxml)
     end
     if dumpstructtree ~= nil then
         publisher.options.dumpstructtree = dumpstructtree
+    end
+    if dumpformfields ~= nil then
+        publisher.options.dumpformfields = dumpformfields
     end
     if gridlocation ~= nil then
         if gridlocation == "foreground" or gridlocation == "background" then
@@ -8125,8 +8131,11 @@ function commands.url(layoutxml, dataxml)
     local tab = publisher.dispatch.dispatch(layoutxml, dataxml)
     for i = 1, #tab do
         local contents = publisher.xml_helpers.element_contents(tab[i])
-        if publisher.xml_helpers.elementname(tab[i]) == "Value" and type(contents) == "table" then
+        local eltname = publisher.xml_helpers.elementname(tab[i])
+        if eltname == "Value" and type(contents) == "table" then
             strings[#strings + 1] = publisher.xml_helpers.xml_stringvalue(contents)
+        elseif eltname == "Formfield" then
+            main.log("warn", "URL: form fields inside URL are ignored", publisher.lineinfo())
         end
     end
     local str = table.concat(strings)

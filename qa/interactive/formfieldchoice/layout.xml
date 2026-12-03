@@ -1,0 +1,70 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+  xmlns:sd="urn:speedata:2009/publisher/functions/en">
+  <!-- Radio buttons (groups by name, in a paragraph and in table cells)
+       and choice fields: combo box with options from the data, editable
+       combo box, list box, combo box filling a table cell -->
+  <Trace dump-formfields="yes"/>
+  <Stylesheet>
+    formfield { border: 0.5pt solid #666; background-color: #f4f4ff }
+  </Stylesheet>
+  <Record element="data">
+    <PlaceObject>
+      <Textblock width="12cm">
+        <Paragraph>
+          <Value>Payment: </Value>
+          <Formfield type="radio" name="payment" value="invoice" checked="yes" tooltip="Invoice"/>
+          <Value> invoice </Value>
+          <Formfield type="radio" name="payment" value="card" tooltip="Credit card" style="border-color: blue; color: blue"/>
+          <Value> credit card</Value>
+        </Paragraph>
+        <Paragraph>
+          <Value>Country: </Value>
+          <Formfield type="choice" name="customer.country" value="{@country}" width="3.5cm" tooltip="Country">
+            <ForAll select="country">
+              <Option value="{@code}"><Value select="."/></Option>
+            </ForAll>
+          </Formfield>
+          <Value> Size: </Value>
+          <Formfield type="choice" name="size" value="XXL" editable="yes" width="2.5cm" tooltip="Size">
+            <Option value="s">small</Option>
+            <Option value="m">medium</Option>
+            <Option>large</Option>
+          </Formfield>
+        </Paragraph>
+      </Textblock>
+    </PlaceObject>
+    <PlaceObject column="1">
+      <Formfield type="choice" list="yes" name="color" value="green" width="4cm" tooltip="Color">
+        <Option value="red">Red</Option>
+        <Option value="green">Green</Option>
+        <Option value="blue">Blue</Option>
+        <Option value="yellow">Yellow</Option>
+        <Option value="black">Black</Option>
+        <Option value="white">White</Option>
+      </Formfield>
+    </PlaceObject>
+    <PlaceObject column="1">
+      <Table stretch="max" padding="2pt">
+        <Columns>
+          <Column width="1cm"/>
+          <Column width="1*"/>
+          <Column width="3cm"/>
+          <Column width="1cm"/>
+          <Column width="1cm"/>
+        </Columns>
+        <ForAll select="item">
+          <Tr>
+            <Td><Paragraph><Value select="@id"/></Paragraph></Td>
+            <Td><Paragraph><Value select="."/></Paragraph></Td>
+            <Td><Formfield type="choice" name="{concat('item.', @id, '.shipping')}" value="{@shipping}">
+                <Option value="mail">Mail</Option>
+                <Option value="pickup">Pickup</Option>
+              </Formfield></Td>
+            <Td align="center" valign="middle"><Formfield type="radio" name="{concat('item.', @id, '.priority')}" value="high"/></Td>
+            <Td align="center" valign="middle"><Formfield type="radio" name="{concat('item.', @id, '.priority')}" value="normal" checked="yes"/></Td>
+          </Tr>
+        </ForAll>
+      </Table>
+    </PlaceObject>
+  </Record>
+</Layout>

@@ -10,6 +10,7 @@ file_start("dispatch.lua")
 
 local publisher = require("publisher")
 local commandattributes = require("publisher.commandattributes")
+local formfields = require("publisher.formfields")
 
 ---@class dispatch_module
 local M = {}
@@ -74,6 +75,7 @@ local dispatch_table = {
     EmptyLine = commands.emptyline,
     Fontface = commands.fontface,
     ForAll = commands.forall,
+    Formfield = formfields.formfield,
     Frame = commands.frame,
     Function = commands.func,
     Grid = commands.grid,
@@ -102,6 +104,7 @@ local dispatch_table = {
     NextRow = commands.next_row,
     NoBreak = commands.nobreak,
     Ol = commands.ol,
+    Option = formfields.option,
     Options = commands.options,
     Output = commands.output,
     Overlay = commands.overlay,
@@ -158,6 +161,7 @@ local dispatch_table = {
 local css_elements = {
     Box = "box",
     Circle = "circle",
+    Formfield = "formfield",
     Frame = "frame",
     Image = "img",
     Li = "li",

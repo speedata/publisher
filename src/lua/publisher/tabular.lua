@@ -27,6 +27,7 @@ local publisher = require("publisher")
 -- This typesets the table
 
 local metapost = require("publisher.metapost")
+local formfields = require("publisher.formfields")
 
 -- A table instance is created by `tabular:new()`; the fields after `split`
 -- are attached by the Table command in commands.lua before typesetting.
@@ -172,6 +173,12 @@ function tabular:attach_objects_row(tab, current_row, skiptable)
                 elseif eltname == "Barcode" then
                     -- inline
                     inline[#inline + 1] = eltcontents
+                elseif eltname == "Formfield" then
+                    -- inline, fills the cell unless it has a width or height
+                    if eltcontents then
+                        formfields.prepare_cell_field(eltcontents)
+                        inline[#inline + 1] = eltcontents
+                    end
                 elseif eltname == "Overlay" then
                     -- inline
                     inline[#inline + 1] = eltcontents
@@ -1040,6 +1047,9 @@ function tabular:pack_cell(blockobjects, width, horizontal_alignment)
                         cellrow = node.insert_after(cellrow, node.tail(cellrow), post)
                         current_width = current_width + inlineobject.width
                     elseif node.has_field(inlineobject, "width") then
+                        if formfields.fills_width(inlineobject) then
+                            inlineobject.width = width
+                        end
                         -- insert a line break if the row is too wide
                         if current_width + inlineobject.width > width then
                             local tmp
@@ -1534,6 +1544,8 @@ function tabular:typeset_row(tr_contents, current_row, skiptable, rowheightarea)
                 publisher.rolecounter = publisher.rolecounter + 1
             end
         end
+        -- Form fields without height fill the rest of the cell.
+        formfields.fill_cell_height(cell, ht - td_bordertop - td_borderbottom - padding_top - padding_bottom)
         -- The cell is a vlist with minimum height. We need to repack the contents of the
         -- cell in order to use the aligns and VSpaces in the table cell
 

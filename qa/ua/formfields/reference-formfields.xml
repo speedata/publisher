@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formfields>
+  <field name="name" type="text" value="Jane" tooltip="Name" editfont="helvetica">
+    <widget page="1" width="85.039" height="15"/>
+  </field>
+  <field name="terms" type="checkbox" value="Yes" checked="no" tooltip="Terms read">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="payment" type="radio" value="invoice" tooltip="Invoice">
+    <widget page="1" value="invoice" width="10" height="10"/>
+    <widget page="1" value="card" width="10" height="10"/>
+  </field>
+  <field name="quantity" type="text" value="" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="85.039" height="15"/>
+  </field>
+</formfields>

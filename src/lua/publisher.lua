@@ -57,6 +57,7 @@ local uuid = require("uuid")
 local colors_module = require("publisher.colors")
 local metadata = require("publisher.metadata")
 local links_module = require("publisher.links")
+local formfields = require("publisher.formfields")
 M.par = require("par")
 uuid.randomseed(tex.randomseed)
 
@@ -378,6 +379,7 @@ M.css = do_luafile("css.lua"):new()
 ---@field documentsubject string
 ---@field documenttitle string The document title.
 ---@field dpi? number Resolution for pixel to sp conversion.
+---@field dumpformfields boolean Writes the form fields to a file (-formfields.xml).
 ---@field dumpstructtree boolean Writes the PDF/UA structure tree to a file (-struct.xml).
 ---@field extensionhandler string?
 ---@field fontshrink number?
@@ -442,6 +444,7 @@ M.options = {
     documentkeywords = "",
     documentsubject = "",
     documenttitle = "",
+    dumpformfields = false,
     dumpstructtree = false,
     format = "",
     gridcells_x = 0,
@@ -1711,6 +1714,14 @@ function M.initialize_luatex_and_generate_pdf()
     -- At this point, all pages are in the PDF
     -- We are not at the end of the processing. Let's write the PDF information and status files.
     local pdfcatalog = {}
+    local acroform = formfields.acroform()
+    if acroform then
+        pdfcatalog[#pdfcatalog + 1] = "/AcroForm " .. acroform
+    end
+    local ocproperties = formfields.ocproperties()
+    if ocproperties then
+        pdfcatalog[#pdfcatalog + 1] = "/OCProperties " .. ocproperties
+    end
     if sp_suppressinfo then
         pdf.settrailerid(" [ <FA052949448907805BA83C1E78896398> <FA052949448907805BA83C1E78896398> ]")
     end
@@ -2136,7 +2147,23 @@ do
     function M.find_role_attributes(nodelist, parenttree, page, curid)
         local head = nodelist
         while head do
-            if head.id == M.hlist_node or head.id == M.vlist_node then
+            -- A form field: the structure element Form with a reference to
+            -- the widget annotation (see formfields.lua), in the element
+            -- around it.
+            local formstruct = head.id == M.hlist_node and M.attribute_helpers.getprop(head, "formstruct")
+            if formstruct then
+                local entry = {
+                    obj = formstruct.obj,
+                    role = "Form",
+                    page = page,
+                    linkobjects = { { obj = formstruct.widget, page = page } },
+                }
+                local parenttable = M.structElements[curid or "doc"]
+                if parenttable then
+                    parenttable[#parenttable + 1] = entry
+                    entry_parent[entry] = parenttable
+                end
+            elseif head.id == M.hlist_node or head.id == M.vlist_node then
                 if head.list then
                     local r = node.has_attribute(head, M.att_role)
                     local parentid = M.attribute_helpers.getprop(head, "parentid")

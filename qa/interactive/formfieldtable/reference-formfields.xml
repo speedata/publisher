@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formfields>
+  <field name="head.clerk" type="text" value="PG" shared="yes" tooltip="Clerk" editfont="helvetica">
+    <widget page="1" width="81.039" height="15"/>
+    <widget page="2" width="81.039" height="15"/>
+  </field>
+  <field name="order.item.1001.quantity" type="text" value="1" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1001.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="order.item.1002.quantity" type="text" value="2" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1002.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="order.item.1003.quantity" type="text" value="" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1003.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="order.item.1004.quantity" type="text" value="4" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1004.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="order.item.1005.quantity" type="text" value="5" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1005.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="order.item.1006.quantity" type="text" value="" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1006.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="order.item.1007.quantity" type="text" value="7" tooltip="Quantity" editfont="helvetica">
+    <widget page="1" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1007.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="order.item.1008.quantity" type="text" value="8" tooltip="Quantity" editfont="helvetica">
+    <widget page="2" width="52.693" height="23.846"/>
+  </field>
+  <field name="order.item.1008.gift" type="checkbox" value="Yes" checked="no">
+    <widget page="2" width="10" height="10"/>
+  </field>
+</formfields>

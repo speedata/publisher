@@ -17,6 +17,7 @@
           <xs:element ref="en:Color"/>
           <xs:element ref="en:Fontface"/>
           <xs:element ref="en:ForAll"/>
+          <xs:element ref="en:Formfield"/>
           <xs:element ref="en:Frame"/>
           <xs:element ref="en:HSpace"/>
           <xs:element ref="en:I"/>
@@ -266,6 +267,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>
@@ -939,6 +941,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>
@@ -1770,6 +1773,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>
@@ -1890,6 +1894,322 @@
       <xs:attribute name="start">
         <xs:annotation>
           <xs:documentation>Der erste Eintrag der verarbeitet werden soll. Voreinstellung ist 1.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Formfield">
+    <xs:annotation>
+      <xs:documentation>Erzeugt ein Formularfeld, das sich in einem PDF-Viewer ausfüllen lässt: ein Textfeld, ein Ankreuzfeld (Checkbox), ein Optionsfeld (Radiobutton) oder ein Auswahlfeld (Combobox oder Listenfeld). Das Feld kann in einem Absatz stehen (wie ein Bild im Text), in PlaceObject oder direkt in Td. In einer Tabellenzelle füllt ein Text- oder Auswahlfeld ohne width die Breite der Zelle aus, ohne height ihre Höhe.
+      Der Feldname ist Pflicht. Punkte im Namen bilden eine Hierarchie (bestellung.artikel.4711.menge), so wie sie die Werkzeuge zum Auslesen der Formulardaten liefern. Ein Name darf nur einmal vorkommen, außer das Feld hat shared="yes". Radiobuttons mit demselben Namen bilden eine Gruppe, von der nur einer ausgewählt sein kann; jeder Knopf braucht einen eigenen value.
+      Die Einträge eines Auswahlfelds werden mit Option angegeben, auch aus den Daten mit ForAll oder Loop.
+      Ohne CSS oder Attribute hat ein Feld weder Rahmen noch Hintergrund. Rahmen und Hintergrund von Text- und Auswahlfeldern sind nur am Bildschirm sichtbar und werden nicht gedruckt; ein gedrucktes Formular sieht so aus wie ein Papierformular mit den eingetragenen Werten (außer in PDF/A und PDF/UA, die das nicht erlauben). Das Startaussehen des Felds setzt der Publisher mit der Schrift des umgebenden Texts. Beim Bearbeiten zeichnet der PDF-Viewer das Feld selbst, mit Helvetica oder, wenn fontfamily angegeben ist, mit der normalen Schrift dieser Familie, die dafür vollständig eingebettet wird.
+      In PDF/UA wird jedes Feld zu einem Strukturelement Form im umgebenden Absatz bzw. in der Tabellenzelle. PDF/X erlaubt keine Formularfelder: Der Publisher gibt dann nur ihr Startaussehen aus, mit einer Warnung.</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="en:Copy-of"/>
+        <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Loop"/>
+        <xs:element ref="en:Option"/>
+        <xs:element ref="en:Switch"/>
+      </xs:choice>
+      <xs:attribute name="background-color">
+        <xs:annotation>
+          <xs:documentation>Hintergrundfarbe des Felds.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="border-color">
+        <xs:annotation>
+          <xs:documentation>Farbe des Rahmens auf allen vier Seiten. Voreinstellung: die Textfarbe.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="border-style">
+        <xs:annotation>
+          <xs:documentation>Art des Rahmens auf allen vier Seiten: solid, dashed, dotted oder none. Mit border-width allein ist der Rahmen durchgezogen.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="border-width">
+        <xs:annotation>
+          <xs:documentation>Breite des Rahmens auf allen vier Seiten. Mit CSS lassen sich die Seiten einzeln setzen, zum Beispiel border-bottom: 0.5pt solid für ein Feld mit einer Linie darunter.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="checked">
+        <xs:annotation>
+          <xs:documentation>Bei einer Checkbox oder einem Radiobutton: Ist sie zu Beginn angekreuzt bzw. er ausgewählt? In einer Gruppe von Radiobuttons kann nur einer ausgewählt sein. Voreinstellung: no.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="class">
+        <xs:annotation>
+          <xs:documentation>CSS-Klasse für dieses Feld.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="color">
+        <xs:annotation>
+          <xs:documentation>Farbe des Texts, des Kreuzes in der Checkbox und des Punkts im Radiobutton.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="editable">
+        <xs:annotation>
+          <xs:documentation>Bei einer Combobox: Darf ein Text eingegeben werden, der keiner der Einträge ist? Voreinstellung: no.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="fontfamily">
+        <xs:annotation>
+          <xs:documentation>Schriftfamilie des Felds. Ohne dieses Attribut verwendet das Feld für das Startaussehen die Schriftfamilie des umgebenden Texts und zum Bearbeiten Helvetica. Mit dem Attribut wird die normale Schrift der Familie auch zum Bearbeiten verwendet und dafür vollständig eingebettet, damit der Viewer alle darin enthaltenen Zeichen darstellen kann. Bei Text- und Auswahlfeldern in PDF/A Pflicht.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="height">
+        <xs:annotation>
+          <xs:documentation>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="id">
+        <xs:annotation>
+          <xs:documentation>CSS-id für dieses Feld.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="list">
+        <xs:annotation>
+          <xs:documentation>Bei einem Auswahlfeld: die Einträge als Listenfeld zeigen statt als Combobox (Klappliste). Voreinstellung: no.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="maxlength">
+        <xs:annotation>
+          <xs:documentation>Bei einem Textfeld: die höchste Anzahl an Zeichen, die sich eingeben lassen.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="minwidth">
+        <xs:annotation>
+          <xs:documentation>Bei einem Text- oder Auswahlfeld, das eine Tabellenzelle ausfüllt: die Breite, die die Spalte mindestens braucht. Voreinstellung: das Doppelte der Schriftgröße.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="multiline">
+        <xs:annotation>
+          <xs:documentation>Bei einem Textfeld: Darf der Text mehrere Zeilen haben? Voreinstellung: no.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="name" use="required">
+        <xs:annotation>
+          <xs:documentation>Der Name des Felds. Punkte trennen die Ebenen der Hierarchie. Unter dem Namen erscheint der Wert beim Auslesen der Formulardaten, zum Beispiel {concat('bestellung.artikel.', @id, '.menge')}.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="readonly">
+        <xs:annotation>
+          <xs:documentation>Ist das Feld im Viewer schreibgeschützt? Voreinstellung: no (es lässt sich ändern).</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="required">
+        <xs:annotation>
+          <xs:documentation>Muss das Feld ausgefüllt werden? Viewer heben solche Felder hervor, prüfen sie aber nicht alle. Voreinstellung: no.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="shared">
+        <xs:annotation>
+          <xs:documentation>Das Feld kommt mehrmals mit demselben Namen vor, etwa auf jeder Seite oder in einem wiederholten Tabellenkopf. Alle Vorkommen zeigen denselben Wert. Ohne dieses Attribut ist ein zweites Feld mit demselben Namen ein Fehler. Voreinstellung: no. Vorschau (macOS) kommt mit mehrfach verwendeten Feldern nicht richtig zurecht.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="style">
+        <xs:annotation>
+          <xs:documentation>CSS-Deklarationen für dieses Element, wie beim HTML-Attribut style, zum Beispiel border: 1pt solid red. Sie haben Vorrang vor den CSS-Regeln, aber nicht vor den Attributen, außer sie sind mit !important markiert. Ein leerer Wert wird ignoriert.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="tooltip">
+        <xs:annotation>
+          <xs:documentation>Kurzbeschreibung des Felds. Viewer zeigen sie an, wenn die Maus über dem Feld steht, Screenreader lesen sie vor. In PDF/UA Pflicht.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="type">
+        <xs:annotation>
+          <xs:documentation>Die Art des Felds.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="text">
+                  <xs:annotation>
+                    <xs:documentation>Ein Textfeld (Voreinstellung).</xs:documentation>
+                  </xs:annotation>
+                </xs:enumeration>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="checkbox">
+                  <xs:annotation>
+                    <xs:documentation>Ein Ankreuzfeld (Checkbox).</xs:documentation>
+                  </xs:annotation>
+                </xs:enumeration>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="radio">
+                  <xs:annotation>
+                    <xs:documentation>Ein Optionsfeld (Radiobutton). Knöpfe mit demselben Namen bilden eine Gruppe.</xs:documentation>
+                  </xs:annotation>
+                </xs:enumeration>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="choice">
+                  <xs:annotation>
+                    <xs:documentation>Ein Auswahlfeld mit den Einträgen aus Option: eine Combobox oder mit list="yes" ein Listenfeld.</xs:documentation>
+                  </xs:annotation>
+                </xs:enumeration>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="value">
+        <xs:annotation>
+          <xs:documentation>Bei einem Textfeld: der Text zu Beginn. Bei einer Checkbox oder einem Radiobutton: der Wert, den die Formulardaten enthalten, wenn sie angekreuzt bzw. er ausgewählt ist (Voreinstellung bei der Checkbox: Yes; sonst ist der Wert immer Off). Bei Radiobuttons Pflicht. Bei einem Auswahlfeld: der Wert der ausgewählten Option.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="width">
+        <xs:annotation>
+          <xs:documentation>Breite des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das Zehnfache der Schriftgröße, direkt in einer Tabellenzelle die Breite der Zelle. Checkboxen und Radiobuttons sind quadratisch, außer height ist angegeben.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
     </xs:complexType>
@@ -2855,6 +3175,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>
@@ -3728,6 +4049,7 @@
           <xs:element ref="en:Color"/>
           <xs:element ref="en:Fontface"/>
           <xs:element ref="en:ForAll"/>
+          <xs:element ref="en:Formfield"/>
           <xs:element ref="en:Frame"/>
           <xs:element ref="en:HSpace"/>
           <xs:element ref="en:I"/>
@@ -4088,6 +4410,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>
@@ -4235,6 +4558,21 @@
       <xs:attribute name="textformat">
         <xs:annotation>
           <xs:documentation>Name des Textformats für die Listeneinträge, zum Beispiel für die vertikalen Abstände oder die Ausrichtung. Ohne dieses Attribut gilt das Textformat des umgebenden Textblocks.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Option">
+    <xs:annotation>
+      <xs:documentation>Ein Eintrag eines Auswahlfelds (Formfield mit type="choice"). Der Inhalt (Text oder Value) ist der Text, den das Feld zeigt, value der Wert, den die Formulardaten enthalten. Ohne value ist der Text der Wert, ohne Text wird der Wert gezeigt.</xs:documentation>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="en:Value"/>
+      </xs:sequence>
+      <xs:attribute name="value">
+        <xs:annotation>
+          <xs:documentation>Der Wert des Eintrags in den Formulardaten.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
     </xs:complexType>
@@ -5456,6 +5794,7 @@
             <xs:element ref="en:Color"/>
             <xs:element ref="en:Fontface"/>
             <xs:element ref="en:ForAll"/>
+            <xs:element ref="en:Formfield"/>
             <xs:element ref="en:Frame"/>
             <xs:element ref="en:HSpace"/>
             <xs:element ref="en:I"/>
@@ -6957,6 +7296,7 @@
         <xs:element ref="en:Box"/>
         <xs:element ref="en:Circle"/>
         <xs:element ref="en:Clip"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:Image"/>
         <xs:element ref="en:Mark"/>
@@ -7979,6 +8319,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>
@@ -9420,6 +9761,7 @@
         <xs:element ref="en:Box"/>
         <xs:element ref="en:Copy-of"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:Groupcontents"/>
         <xs:element ref="en:Image"/>
@@ -11530,6 +11872,25 @@
           </xs:restriction>
         </xs:simpleType>
       </xs:attribute>
+      <xs:attribute name="dump-formfields">
+        <xs:annotation>
+          <xs:documentation>Schreibt die Formularfelder (Formfield) in eine XML-Datei (-formfields.xml).</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="yes">
+              <xs:annotation>
+                <xs:documentation>Formularfelder in Datei schreiben.</xs:documentation>
+              </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="no">
+              <xs:annotation>
+                <xs:documentation>Formularfelder nicht schreiben (Voreinstellung).</xs:documentation>
+              </xs:annotation>
+            </xs:enumeration>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
       <xs:attribute name="dump-structtree">
         <xs:annotation>
           <xs:documentation>Schreibt den PDF/UA-Strukturbaum als XML-Datei.</xs:documentation>
@@ -11951,6 +12312,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>
@@ -12188,6 +12550,7 @@
         <xs:element ref="en:Color"/>
         <xs:element ref="en:Fontface"/>
         <xs:element ref="en:ForAll"/>
+        <xs:element ref="en:Formfield"/>
         <xs:element ref="en:Frame"/>
         <xs:element ref="en:HSpace"/>
         <xs:element ref="en:I"/>

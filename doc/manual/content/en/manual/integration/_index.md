@@ -12,5 +12,6 @@ Integrating the Publisher into existing systems and workflows.
   {{< card link="saasapi" title="SaaS API" subtitle="Use the Publisher as a cloud service" >}}
   {{< card link="hotfolder" title="Hotfolder" subtitle="Automatic processing via folder monitoring" >}}
   {{< card link="attachments" title="File Attachments" subtitle="Attach files to the PDF (ZUGFeRD)" >}}
+  {{< card link="forms" title="Forms" subtitle="Fillable PDF forms from the data" >}}
   {{< card link="accessibility" title="Accessibility" subtitle="Creating tagged PDF" >}}
 {{< /cards >}}

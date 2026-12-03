@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formfields>
+  <field name="payment" type="radio" value="invoice" tooltip="Invoice">
+    <widget page="1" value="invoice" width="10" height="10"/>
+    <widget page="1" value="card" width="10" height="10"/>
+  </field>
+  <field name="customer.country" type="choice" value="ch" tooltip="Country" editfont="helvetica">
+    <option value="de" text="Germany"/>
+    <option value="ch" text="Switzerland"/>
+    <option value="at" text="Austria"/>
+    <widget page="1" width="99.213" height="15"/>
+  </field>
+  <field name="size" type="choice" value="XXL" editable="yes" tooltip="Size" editfont="helvetica">
+    <option value="s" text="small"/>
+    <option value="m" text="medium"/>
+    <option value="large" text="large"/>
+    <widget page="1" width="70.866" height="15"/>
+  </field>
+  <field name="color" type="choice" value="green" list="yes" tooltip="Color" editfont="helvetica">
+    <option value="red" text="Red"/>
+    <option value="green" text="Green"/>
+    <option value="blue" text="Blue"/>
+    <option value="yellow" text="Yellow"/>
+    <option value="black" text="Black"/>
+    <option value="white" text="White"/>
+    <widget page="1" width="113.386" height="75.6"/>
+  </field>
+  <field name="item.1.shipping" type="choice" value="mail" editfont="helvetica">
+    <option value="mail" text="Mail"/>
+    <option value="pickup" text="Pickup"/>
+    <widget page="1" width="81.039" height="15"/>
+  </field>
+  <field name="item.1.priority" type="radio" value="normal">
+    <widget page="1" value="high" width="10" height="10"/>
+    <widget page="1" value="normal" width="10" height="10"/>
+  </field>
+  <field name="item.2.shipping" type="choice" value="pickup" editfont="helvetica">
+    <option value="mail" text="Mail"/>
+    <option value="pickup" text="Pickup"/>
+    <widget page="1" width="81.039" height="15"/>
+  </field>
+  <field name="item.2.priority" type="radio" value="normal">
+    <widget page="1" value="high" width="10" height="10"/>
+    <widget page="1" value="normal" width="10" height="10"/>
+  </field>
+</formfields>

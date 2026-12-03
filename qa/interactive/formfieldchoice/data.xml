@@ -1,0 +1,7 @@
+<data country="ch">
+  <country code="de">Germany</country>
+  <country code="ch">Switzerland</country>
+  <country code="at">Austria</country>
+  <item id="1" shipping="mail">First item</item>
+  <item id="2" shipping="pickup">Second item</item>
+</data>

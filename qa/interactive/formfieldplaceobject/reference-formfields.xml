@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formfields>
+  <field name="notes" type="text" value="A long first paragraph that is broken into several lines inside the field.
+Second paragraph." multiline="yes" tooltip="Notes" editfont="helvetica">
+    <widget page="1" width="226.772" height="56.693"/>
+  </field>
+  <field name="address.street" type="text" value="Main Street 1" editfont="helvetica">
+    <widget page="1" width="170.079" height="15"/>
+  </field>
+  <field name="address.city" type="text" value="Berlin" editfont="helvetica">
+    <widget page="1" width="113.386" height="28.346"/>
+  </field>
+  <field name="address.confirmed" type="checkbox" value="Yes" checked="yes">
+    <widget page="1" width="28.346" height="28.346"/>
+  </field>
+  <field name="other" type="checkbox" value="Yes" checked="yes">
+    <widget page="1" width="20" height="10"/>
+  </field>
+</formfields>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document>
+  <P page="1">
+    <MCID>0</MCID>
+    <Form page="1"/>
+    <MCID>1</MCID>
+  </P>
+  <P page="1">
+    <Form page="1"/>
+    <MCID>2</MCID>
+    <Form page="1"/>
+    <MCID>3</MCID>
+    <Form page="1"/>
+    <MCID>4</MCID>
+  </P>
+  <Table page="1">
+    <TR page="1">
+      <TD page="1">
+        <P page="1">
+          <MCID>5</MCID>
+        </P>
+      </TD>
+      <TD page="1">
+        <Form page="1"/>
+      </TD>
+    </TR>
+  </Table>
+</Document>

@@ -1,0 +1,36 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+  xmlns:sd="urn:speedata:2009/publisher/functions/en">
+  <!-- Form fields in paragraphs: text fields and check boxes, values from
+       the data, flags, CSS for border and background, line heights -->
+  <Trace dump-formfields="yes"/>
+  <DefineColor name="red" value="#c00"/>
+  <Stylesheet>
+    formfield { border-bottom: 0.5pt solid #444; background-color: #eef }
+    formfield.box { border: 1pt solid #888; background-color: transparent }
+  </Stylesheet>
+  <Record element="data">
+    <PlaceObject>
+      <Textblock width="12cm">
+        <Paragraph>
+          <Value>Name: </Value>
+          <Formfield name="customer.name" value="{@name}" width="5cm" tooltip="Name of the customer"/>
+          <Value> Number: </Value>
+          <Formfield name="customer.number" value="{@number}" width="2cm" readonly="yes" maxlength="8" tooltip="Customer number"/>
+        </Paragraph>
+        <Paragraph>
+          <Formfield type="checkbox" class="box" name="customer.newsletter" checked="yes" tooltip="Newsletter"/>
+          <Value> Newsletter </Value>
+          <Formfield type="checkbox" class="box" name="customer.terms" value="read" required="yes" color="red" tooltip="Terms read"/>
+          <Value> Terms read. A second line with enough text so that the paragraph breaks and the line distance with a field inside the line can be seen.</Value>
+        </Paragraph>
+        <Paragraph>
+          <Value>Small: </Value>
+          <Formfield name="small" value="Text (1) \ 2" height="9pt" style="border: 0.5pt dashed red; background-color: none"/>
+          <Value> Large: </Value>
+          <Formfield name="large" value="Ångström" height="24pt" fontfamily="text" tooltip="Large field with editing font"/>
+          <Value> after.</Value>
+        </Paragraph>
+      </Textblock>
+    </PlaceObject>
+  </Record>
+</Layout>

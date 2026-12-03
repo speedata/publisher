@@ -1,0 +1,40 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- Form fields in PDF/UA: a structure element Form for each widget, in
+	     the paragraph or table cell around it; the text after a field in
+	     the same line is tagged again -->
+	<Options mainlanguage="English" />
+	<PDFOptions format="PDF/UA" title="Form fields" />
+	<Trace dump-structtree="yes" dump-formfields="yes" />
+	<Pageformat height="6cm" width="10cm" />
+	<StructureElement role="Document" id="doc" />
+	<Stylesheet>formfield { border: 0.5pt solid }</Stylesheet>
+
+	<Record element="data">
+		<PlaceObject>
+			<Textblock width="8cm">
+				<Paragraph role="P">
+					<Value>Name: </Value>
+					<Formfield name="name" value="Jane" width="3cm" tooltip="Name" />
+					<Value> after the field.</Value>
+				</Paragraph>
+				<Paragraph role="P">
+					<Formfield type="checkbox" name="terms" tooltip="Terms read" />
+					<Value> terms </Value>
+					<Formfield type="radio" name="payment" value="invoice" checked="yes" tooltip="Invoice" />
+					<Value> invoice </Value>
+					<Formfield type="radio" name="payment" value="card" tooltip="Credit card" />
+					<Value> card</Value>
+				</Paragraph>
+			</Textblock>
+		</PlaceObject>
+		<PlaceObject column="1">
+			<Table role="Table" parent="doc">
+				<Columns><Column width="2cm" /><Column width="3cm" /></Columns>
+				<Tr role="TR">
+					<Td role="TD"><Paragraph><Value>Quantity</Value></Paragraph></Td>
+					<Td role="TD"><Formfield name="quantity" tooltip="Quantity" /></Td>
+				</Tr>
+			</Table>
+		</PlaceObject>
+	</Record>
+</Layout>

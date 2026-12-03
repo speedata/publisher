@@ -137,6 +137,7 @@
         <cmd name="Color"/>
         <cmd name="Fontface"/>
         <cmd name="ForAll"/>
+        <cmd name="Formfield"/>
         <cmd name="Frame"/>
         <cmd name="HSpace"/>
         <cmd name="I"/>
@@ -1212,6 +1213,10 @@
     <commandgroup en="HTML and CSS" de="HTML und CSS">
       <cmd name="HTML"/>
       <cmd name="Stylesheet"/>
+    </commandgroup>
+    <commandgroup en="Forms" de="Formulare">
+      <cmd name="Formfield"/>
+      <cmd name="Option"/>
     </commandgroup>
     <commandgroup en="PDF output" de="PDF-Ausgabe">
       <cmd name="PDFOptions"/>
@@ -4508,6 +4513,340 @@
   </command>
   <!--
       *************************
+      * Formfield
+      *************************
+  -->
+  <command en="Formfield" css="formfield" since="5.9.40">
+    <description xml:lang="en">
+      <para>Creates a form field that can be filled in with a PDF viewer: a text field, a check box, a radio button or a choice field (combo box or list box). The field can stand in a paragraph (like an image in the text), in <cmd name="PlaceObject"/> or directly in <cmd name="Td"/>. In a table cell, a text field or choice field without <tt>width</tt> fills the width of the cell, and without <tt>height</tt> its height.</para>
+      <para>The field name is required. Dots in the name build a hierarchy (<tt>order.item.4711.quantity</tt>), as the tools for reading the form data return it. A name can be used only once, unless the field has <tt>shared="yes"</tt>. Radio buttons with the same name form a group, of which only one can be selected; each button needs its own <tt>value</tt>.</para>
+      <para>The entries of a choice field are given with <cmd name="Option"/>, also from the data with <cmd name="ForAll"/> or <cmd name="Loop"/>.</para>
+      <para>Without CSS or attributes, a field has neither a border nor a background. Border and background of text fields and choice fields are visible on the screen only, they are not printed, so a printed form looks like a paper form with the values filled in (except in PDF/A and PDF/UA, which do not allow this). The publisher draws the initial appearance of the field with the font of the surrounding text. While editing, the PDF viewer draws the field itself, with Helvetica or, if <tt>fontfamily</tt> is given, with the regular font of that family, which is then embedded completely.</para>
+      <para>In PDF/UA, every field becomes a structure element <tt>Form</tt> in the paragraph or table cell around it. PDF/X does not allow form fields: the publisher outputs only their initial appearance, with a warning.</para>
+    </description>
+    <description xml:lang="de">
+      <para>Erzeugt ein Formularfeld, das sich in einem PDF-Viewer ausfüllen lässt: ein Textfeld, ein Ankreuzfeld (Checkbox), ein Optionsfeld (Radiobutton) oder ein Auswahlfeld (Combobox oder Listenfeld). Das Feld kann in einem Absatz stehen (wie ein Bild im Text), in <cmd name="PlaceObject"/> oder direkt in <cmd name="Td"/>. In einer Tabellenzelle füllt ein Text- oder Auswahlfeld ohne <tt>width</tt> die Breite der Zelle aus, ohne <tt>height</tt> ihre Höhe.</para>
+      <para>Der Feldname ist Pflicht. Punkte im Namen bilden eine Hierarchie (<tt>bestellung.artikel.4711.menge</tt>), so wie sie die Werkzeuge zum Auslesen der Formulardaten liefern. Ein Name darf nur einmal vorkommen, außer das Feld hat <tt>shared="yes"</tt>. Radiobuttons mit demselben Namen bilden eine Gruppe, von der nur einer ausgewählt sein kann; jeder Knopf braucht einen eigenen <tt>value</tt>.</para>
+      <para>Die Einträge eines Auswahlfelds werden mit <cmd name="Option"/> angegeben, auch aus den Daten mit <cmd name="ForAll"/> oder <cmd name="Loop"/>.</para>
+      <para>Ohne CSS oder Attribute hat ein Feld weder Rahmen noch Hintergrund. Rahmen und Hintergrund von Text- und Auswahlfeldern sind nur am Bildschirm sichtbar und werden nicht gedruckt; ein gedrucktes Formular sieht so aus wie ein Papierformular mit den eingetragenen Werten (außer in PDF/A und PDF/UA, die das nicht erlauben). Das Startaussehen des Felds setzt der Publisher mit der Schrift des umgebenden Texts. Beim Bearbeiten zeichnet der PDF-Viewer das Feld selbst, mit Helvetica oder, wenn <tt>fontfamily</tt> angegeben ist, mit der normalen Schrift dieser Familie, die dafür vollständig eingebettet wird.</para>
+      <para>In PDF/UA wird jedes Feld zu einem Strukturelement <tt>Form</tt> im umgebenden Absatz bzw. in der Tabellenzelle. PDF/X erlaubt keine Formularfelder: Der Publisher gibt dann nur ihr Startaussehen aus, mit einer Warnung.</para>
+    </description>
+    <childelements>
+      <zeroOrMore>
+        <choice>
+          <cmd name="Copy-of"/>
+          <cmd name="ForAll"/>
+          <cmd name="Loop"/>
+          <cmd name="Option"/>
+          <cmd name="Switch"/>
+        </choice>
+      </zeroOrMore>
+    </childelements>
+    <attribute en="background-color" type="text" optional="yes" css="background-color" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Background color of the field.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Hintergrundfarbe des Felds.</para>
+      </description>
+    </attribute>
+    <attribute en="border-color" type="text" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Color of the border on all four sides. Default: the text color.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Farbe des Rahmens auf allen vier Seiten. Voreinstellung: die Textfarbe.</para>
+      </description>
+    </attribute>
+    <attribute en="border-style" type="text" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Style of the border on all four sides: <tt>solid</tt>, <tt>dashed</tt>, <tt>dotted</tt> or <tt>none</tt>. With <tt>border-width</tt> alone, the border is solid.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Art des Rahmens auf allen vier Seiten: <tt>solid</tt>, <tt>dashed</tt>, <tt>dotted</tt> oder <tt>none</tt>. Mit <tt>border-width</tt> allein ist der Rahmen durchgezogen.</para>
+      </description>
+    </attribute>
+    <attribute en="border-width" type="length" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Width of the border on all four sides. CSS can set the sides individually, for example <tt>border-bottom: 0.5pt solid</tt> for a field with a line below.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Breite des Rahmens auf allen vier Seiten. Mit CSS lassen sich die Seiten einzeln setzen, zum Beispiel <tt>border-bottom: 0.5pt solid</tt> für ein Feld mit einer Linie darunter.</para>
+      </description>
+    </attribute>
+    <attribute en="checked" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a check box or a radio button: is it checked initially? In a group of radio buttons only one can be checked. Default: <tt>no</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einer Checkbox oder einem Radiobutton: Ist sie zu Beginn angekreuzt bzw. er ausgewählt? In einer Gruppe von Radiobuttons kann nur einer ausgewählt sein. Voreinstellung: <tt>no</tt>.</para>
+      </description>
+    </attribute>
+    <attribute en="class" optional="yes" type="text">
+      <description xml:lang="en">
+        <para>CSS class for this field.</para>
+      </description>
+      <description xml:lang="de">
+        <para>CSS-Klasse für dieses Feld.</para>
+      </description>
+    </attribute>
+    <attribute en="color" type="text" optional="yes" css="color" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Color of the text, of the cross in a check box and of the dot in a radio button.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Farbe des Texts, des Kreuzes in der Checkbox und des Punkts im Radiobutton.</para>
+      </description>
+    </attribute>
+    <attribute en="editable" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a combo box: can text be entered that is not one of the options? Default: <tt>no</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einer Combobox: Darf ein Text eingegeben werden, der keiner der Einträge ist? Voreinstellung: <tt>no</tt>.</para>
+      </description>
+    </attribute>
+    <attribute en="fontfamily" type="text" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Font family of the field. Without this attribute, the field uses the font family of the surrounding text for its initial appearance and Helvetica for editing. With this attribute, the regular font of the family is also used for editing and is embedded completely, so that the viewer can display all characters it contains. Required for text fields and choice fields in PDF/A.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Schriftfamilie des Felds. Ohne dieses Attribut verwendet das Feld für das Startaussehen die Schriftfamilie des umgebenden Texts und zum Bearbeiten Helvetica. Mit dem Attribut wird die normale Schrift der Familie auch zum Bearbeiten verwendet und dafür vollständig eingebettet, damit der Viewer alle darin enthaltenen Zeichen darstellen kann. Bei Text- und Auswahlfeldern in PDF/A Pflicht.</para>
+      </description>
+    </attribute>
+    <attribute en="height" type="numberorlength" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Height of the field (in grid cells or as a length). Default for a text field: 1.5 times the font size, for a multi line text field three lines, for a list box up to five entries, for a check box and a radio button the font size.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße.</para>
+      </description>
+    </attribute>
+    <attribute en="id" optional="yes" type="text">
+      <description xml:lang="en">
+        <para>CSS id for this field.</para>
+      </description>
+      <description xml:lang="de">
+        <para>CSS-id für dieses Feld.</para>
+      </description>
+    </attribute>
+    <attribute en="list" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a choice field: show the entries as a list box instead of a combo box (drop down list). Default: <tt>no</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einem Auswahlfeld: die Einträge als Listenfeld zeigen statt als Combobox (Klappliste). Voreinstellung: <tt>no</tt>.</para>
+      </description>
+    </attribute>
+    <attribute en="maxlength" type="number" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a text field: the maximum number of characters that can be entered.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einem Textfeld: die höchste Anzahl an Zeichen, die sich eingeben lassen.</para>
+      </description>
+    </attribute>
+    <attribute en="minwidth" type="length" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a text field or choice field that fills a table cell: the width the column needs at least. Default: twice the font size.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einem Text- oder Auswahlfeld, das eine Tabellenzelle ausfüllt: die Breite, die die Spalte mindestens braucht. Voreinstellung: das Doppelte der Schriftgröße.</para>
+      </description>
+    </attribute>
+    <attribute en="multiline" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a text field: can the text have several lines? Default: <tt>no</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einem Textfeld: Darf der Text mehrere Zeilen haben? Voreinstellung: <tt>no</tt>.</para>
+      </description>
+    </attribute>
+    <attribute en="name" type="text" optional="no" allowxpath="yes">
+      <description xml:lang="en">
+        <para>The name of the field. Dots separate the levels of the hierarchy. The name is used when reading out the form data, for example <tt>{concat('order.item.', @id, '.quantity')}</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Der Name des Felds. Punkte trennen die Ebenen der Hierarchie. Unter dem Namen erscheint der Wert beim Auslesen der Formulardaten, zum Beispiel <tt>{concat('bestellung.artikel.', @id, '.menge')}</tt>.</para>
+      </description>
+    </attribute>
+    <attribute en="readonly" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Can the field be changed in the viewer? Default: <tt>no</tt> (it can be changed).</para>
+      </description>
+      <description xml:lang="de">
+        <para>Ist das Feld im Viewer schreibgeschützt? Voreinstellung: <tt>no</tt> (es lässt sich ändern).</para>
+      </description>
+    </attribute>
+    <attribute en="required" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Must the field be filled in? Viewers mark such fields, but do not all check them. Default: <tt>no</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Muss das Feld ausgefüllt werden? Viewer heben solche Felder hervor, prüfen sie aber nicht alle. Voreinstellung: <tt>no</tt>.</para>
+      </description>
+    </attribute>
+    <attribute en="shared" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>The field appears several times with the same name, for example on every page or in a repeated table head. All occurrences show the same value. Without this attribute, a second field with the same name is an error. Default: <tt>no</tt>. The macOS Preview app does not handle shared fields correctly.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Das Feld kommt mehrmals mit demselben Namen vor, etwa auf jeder Seite oder in einem wiederholten Tabellenkopf. Alle Vorkommen zeigen denselben Wert. Ohne dieses Attribut ist ein zweites Feld mit demselben Namen ein Fehler. Voreinstellung: <tt>no</tt>. Vorschau (macOS) kommt mit mehrfach verwendeten Feldern nicht richtig zurecht.</para>
+      </description>
+    </attribute>
+    <attribute en="style" optional="yes" type="text">
+      <description xml:lang="en">
+        <para>CSS declarations for this element, as in the HTML attribute <tt>style</tt>, for example <tt>border: 1pt solid red</tt>. They take precedence over the CSS rules, but not over the attributes, unless they are marked <tt>!important</tt>. An empty value is ignored.</para>
+      </description>
+      <description xml:lang="de">
+        <para>CSS-Deklarationen für dieses Element, wie beim HTML-Attribut <tt>style</tt>, zum Beispiel <tt>border: 1pt solid red</tt>. Sie haben Vorrang vor den CSS-Regeln, aber nicht vor den Attributen, außer sie sind mit <tt>!important</tt> markiert. Ein leerer Wert wird ignoriert.</para>
+      </description>
+    </attribute>
+    <attribute en="tooltip" type="text" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Short description of the field. Viewers show it when the mouse is over the field, screen readers read it out. Required in PDF/UA.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Kurzbeschreibung des Felds. Viewer zeigen sie an, wenn die Maus über dem Feld steht, Screenreader lesen sie vor. In PDF/UA Pflicht.</para>
+      </description>
+    </attribute>
+    <attribute en="type" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>The kind of field.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Die Art des Felds.</para>
+      </description>
+      <choice en="text">
+        <description xml:lang="en">
+          <para>A text field (default).</para>
+        </description>
+        <description xml:lang="de">
+          <para>Ein Textfeld (Voreinstellung).</para>
+        </description>
+      </choice>
+      <choice en="checkbox">
+        <description xml:lang="en">
+          <para>A check box.</para>
+        </description>
+        <description xml:lang="de">
+          <para>Ein Ankreuzfeld (Checkbox).</para>
+        </description>
+      </choice>
+      <choice en="radio">
+        <description xml:lang="en">
+          <para>A radio button. Buttons with the same name form a group.</para>
+        </description>
+        <description xml:lang="de">
+          <para>Ein Optionsfeld (Radiobutton). Knöpfe mit demselben Namen bilden eine Gruppe.</para>
+        </description>
+      </choice>
+      <choice en="choice">
+        <description xml:lang="en">
+          <para>A choice field with the entries given by <cmd name="Option"/>: a combo box, or with <tt>list="yes"</tt> a list box.</para>
+        </description>
+        <description xml:lang="de">
+          <para>Ein Auswahlfeld mit den Einträgen aus <cmd name="Option"/>: eine Combobox oder mit <tt>list="yes"</tt> ein Listenfeld.</para>
+        </description>
+      </choice>
+    </attribute>
+    <attribute en="value" type="text" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a text field: the initial text. For a check box or a radio button: the value that the form data contain when it is checked (check box default: <tt>Yes</tt>; unchecked, the value is always <tt>Off</tt>). Required for radio buttons. For a choice field: the value of the selected <cmd name="Option"/>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einem Textfeld: der Text zu Beginn. Bei einer Checkbox oder einem Radiobutton: der Wert, den die Formulardaten enthalten, wenn sie angekreuzt bzw. er ausgewählt ist (Voreinstellung bei der Checkbox: <tt>Yes</tt>; sonst ist der Wert immer <tt>Off</tt>). Bei Radiobuttons Pflicht. Bei einem Auswahlfeld: der Wert der ausgewählten <cmd name="Option"/>.</para>
+      </description>
+    </attribute>
+    <attribute en="width" type="numberorlength" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>Width of the field (in grid cells or as a length). Default for a text field: ten times the font size, directly in a table cell the width of the cell. Check boxes and radio buttons are square unless <tt>height</tt> is given.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Breite des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das Zehnfache der Schriftgröße, direkt in einer Tabellenzelle die Breite der Zelle. Checkboxen und Radiobuttons sind quadratisch, außer <tt>height</tt> ist angegeben.</para>
+      </description>
+    </attribute>
+    <example xml:lang="en">
+      <listing><![CDATA[<Stylesheet>
+  formfield { border-bottom: 0.5pt solid; background-color: #eef }
+</Stylesheet>
+<Record element="data">
+  <PlaceObject>
+    <Textblock width="12cm">
+      <Paragraph>
+        <Value>Name: </Value>
+        <Formfield name="customer.name" value="{@name}" width="6cm"
+                   tooltip="Name of the customer"/>
+      </Paragraph>
+      <Paragraph>
+        <Formfield type="checkbox" name="customer.newsletter"
+                   tooltip="Subscribe to the newsletter"/>
+        <Value> Send me the newsletter</Value>
+      </Paragraph>
+      <Paragraph>
+        <Value>Payment: </Value>
+        <Formfield type="radio" name="payment" value="invoice" checked="yes"/>
+        <Value> invoice </Value>
+        <Formfield type="radio" name="payment" value="card"/>
+        <Value> credit card</Value>
+      </Paragraph>
+      <Paragraph>
+        <Value>Country: </Value>
+        <Formfield type="choice" name="customer.country" value="{@country}" width="4cm">
+          <ForAll select="country">
+            <Option value="{@code}"><Value select="."/></Option>
+          </ForAll>
+        </Formfield>
+      </Paragraph>
+    </Textblock>
+  </PlaceObject>
+</Record>]]></listing>
+    </example>
+    <example xml:lang="de">
+      <listing><![CDATA[<Stylesheet>
+  formfield { border-bottom: 0.5pt solid; background-color: #eef }
+</Stylesheet>
+<Record element="data">
+  <PlaceObject>
+    <Textblock width="12cm">
+      <Paragraph>
+        <Value>Name: </Value>
+        <Formfield name="kunde.name" value="{@name}" width="6cm"
+                   tooltip="Name des Kunden"/>
+      </Paragraph>
+      <Paragraph>
+        <Formfield type="checkbox" name="kunde.newsletter"
+                   tooltip="Newsletter abonnieren"/>
+        <Value> Newsletter abonnieren</Value>
+      </Paragraph>
+      <Paragraph>
+        <Value>Zahlung: </Value>
+        <Formfield type="radio" name="zahlung" value="rechnung" checked="yes"/>
+        <Value> Rechnung </Value>
+        <Formfield type="radio" name="zahlung" value="karte"/>
+        <Value> Kreditkarte</Value>
+      </Paragraph>
+      <Paragraph>
+        <Value>Land: </Value>
+        <Formfield type="choice" name="kunde.land" value="{@land}" width="4cm">
+          <ForAll select="land">
+            <Option value="{@code}"><Value select="."/></Option>
+          </ForAll>
+        </Formfield>
+      </Paragraph>
+    </Textblock>
+  </PlaceObject>
+</Record>]]></listing>
+    </example>
+    <seealso>
+      <cmd name="PlaceObject"/>,
+      <cmd name="Td"/>,
+      <cmd name="Paragraph"/>,
+      <cmd name="Option"/>
+    </seealso>
+  </command>
+  <!--
+      *************************
       * Frame
       *************************
   -->
@@ -7438,6 +7777,54 @@
   </command>
   <!--
       *************************
+      * Option
+      *************************
+  -->
+  <command en="Option" since="5.9.40">
+    <description xml:lang="en">
+      <para>An entry of a choice field (<cmd name="Formfield"/> with <tt>type="choice"</tt>). The contents (text or <cmd name="Value"/>) is the text shown in the field, <tt>value</tt> the value that the form data contain. Without <tt>value</tt>, the text is the value, without text the value is shown.</para>
+    </description>
+    <description xml:lang="de">
+      <para>Ein Eintrag eines Auswahlfelds (<cmd name="Formfield"/> mit <tt>type="choice"</tt>). Der Inhalt (Text oder <cmd name="Value"/>) ist der Text, den das Feld zeigt, <tt>value</tt> der Wert, den die Formulardaten enthalten. Ohne <tt>value</tt> ist der Text der Wert, ohne Text wird der Wert gezeigt.</para>
+    </description>
+    <childelements>
+      <interleave>
+        <zeroOrMore>
+          <text/>
+        </zeroOrMore>
+        <zeroOrMore>
+          <cmd name="Value"/>
+        </zeroOrMore>
+      </interleave>
+    </childelements>
+    <attribute en="value" type="text" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>The value of the entry in the form data.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Der Wert des Eintrags in den Formulardaten.</para>
+      </description>
+    </attribute>
+    <example xml:lang="en">
+      <listing><![CDATA[<Formfield type="choice" name="size" value="m">
+  <Option value="s">small</Option>
+  <Option value="m">medium</Option>
+  <Option value="l">large</Option>
+</Formfield>]]></listing>
+    </example>
+    <example xml:lang="de">
+      <listing><![CDATA[<Formfield type="choice" name="groesse" value="m">
+  <Option value="s">klein</Option>
+  <Option value="m">mittel</Option>
+  <Option value="l">groß</Option>
+</Formfield>]]></listing>
+    </example>
+    <seealso>
+      <cmd name="Formfield"/>
+    </seealso>
+  </command>
+  <!--
+      *************************
       * Options
       *************************
   -->
@@ -9088,6 +9475,7 @@
           <optional><cmd name="Box"/></optional>
           <optional><cmd name="Circle"/></optional>
           <optional><cmd name="Clip"/></optional>
+          <optional><cmd name="Formfield"/></optional>
           <optional><cmd name="Frame"/></optional>
           <optional><cmd name="Image"/></optional>
           <optional><cmd name="Mark"/></optional>
@@ -11917,6 +12305,7 @@
           <cmd name="Box"/>
           <cmd name="Copy-of"/>
           <cmd name="ForAll"/>
+          <cmd name="Formfield"/>
           <cmd name="Frame"/>
           <cmd name="Groupcontents"/>
           <cmd name="Image"/>
@@ -12910,6 +13299,30 @@
         </description>
         <description xml:lang="de">
           <para>Zeige Textformat nicht (Voreinstellung).</para>
+        </description>
+      </choice>
+    </attribute>
+    <attribute en="dump-formfields" optional="yes" since="5.9.40">
+      <description xml:lang="en">
+        <para>Write the form fields (<cmd name="Formfield"/>) to an XML file (<tt>-formfields.xml</tt>).</para>
+      </description>
+      <description xml:lang="de">
+        <para>Schreibt die Formularfelder (<cmd name="Formfield"/>) in eine XML-Datei (<tt>-formfields.xml</tt>).</para>
+      </description>
+      <choice en="yes">
+        <description xml:lang="en">
+          <para>Write the form fields to a file.</para>
+        </description>
+        <description xml:lang="de">
+          <para>Formularfelder in Datei schreiben.</para>
+        </description>
+      </choice>
+      <choice en="no">
+        <description xml:lang="en">
+          <para>Don't write the form fields (default).</para>
+        </description>
+        <description xml:lang="de">
+          <para>Formularfelder nicht schreiben (Voreinstellung).</para>
         </description>
       </choice>
     </attribute>

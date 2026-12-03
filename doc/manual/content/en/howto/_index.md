@@ -54,4 +54,10 @@ Two questions come up in every project, even before the first recipe is used:
   {{< card link="keywordindex" title="Keyword index" subtitle="Sorting and grouping with Makeindex, merging page numbers" >}}
 {{< /cards >}}
 
+## Forms
+
+{{< cards >}}
+  {{< card link="orderform" title="Order form from the data" subtitle="Fillable PDF with prefilled fields, evaluating the returned forms automatically" >}}
+{{< /cards >}}
+
 More recipes will follow.

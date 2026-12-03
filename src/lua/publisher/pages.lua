@@ -17,6 +17,7 @@ local page = require("publisher.page")
 local colors_module = require("publisher.colors")
 local metapost = require("publisher.metapost")
 local spotcolors = require("spotcolors")
+local formfields = require("publisher.formfields")
 
 -- Returns `true` when a page table has already been built for `pagenumber`.
 ---@param pagenumber integer
@@ -79,6 +80,7 @@ function M.shipout(nodelist, pagenumber, dataxml)
             nodelist = node.vpack(nodelist)
         end
     end
+    formfields.process_page(nodelist)
     if M.interwordspace_active() then
         publisher.nodes.insert_interword_spaces(nodelist)
     end

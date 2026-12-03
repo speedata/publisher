@@ -1,0 +1,23 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+  xmlns:sd="urn:speedata:2009/publisher/functions/en">
+  <!-- Form fields in PlaceObject: sizes in grid cells and lengths,
+       multi line text, border styles, field names with dots -->
+  <Trace dump-formfields="yes"/>
+  <Record element="data">
+    <PlaceObject row="1" column="1">
+      <Formfield name="notes" multiline="yes" width="8" height="2" border-width="1pt" border-color="gray" value="A long first paragraph that is broken into several lines inside the field.&#10;Second paragraph." tooltip="Notes"/>
+    </PlaceObject>
+    <PlaceObject row="4" column="1">
+      <Formfield name="address.street" width="6cm" style="border: 1pt dotted blue" value="Main Street 1"/>
+    </PlaceObject>
+    <PlaceObject row="4" column="8">
+      <Formfield name="address.city" width="4cm" height="1cm" style="border: 0.5pt solid; border-left: none; border-right: none" value="Berlin"/>
+    </PlaceObject>
+    <PlaceObject row="6" column="1">
+      <Formfield type="checkbox" name="address.confirmed" width="1" style="border: 0.5pt solid; background-color: #ffd" checked="yes"/>
+    </PlaceObject>
+    <PlaceObject row="6" column="3">
+      <Formfield type="checkbox" name="other" width="20pt" height="10pt" border-width="0.5pt" color="blue" checked="yes"/>
+    </PlaceObject>
+  </Record>
+</Layout>

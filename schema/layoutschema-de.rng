@@ -62,6 +62,7 @@
                            <ref name="e_Color"></ref>
                            <ref name="e_Fontface"></ref>
                            <ref name="e_ForAll"></ref>
+                           <ref name="e_Formfield"></ref>
                            <ref name="e_Frame"></ref>
                            <ref name="e_HSpace"></ref>
                            <ref name="e_I"></ref>
@@ -451,6 +452,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>
@@ -1166,6 +1168,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>
@@ -1958,6 +1961,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>
@@ -2237,6 +2241,214 @@
                      </optional>
                   </interleave>
                </oneOrMore>
+            </group>
+            <ref name="foreign-nodes"></ref>
+         </interleave>
+      </element>
+   </define>
+   <define name="e_Formfield">
+      <element name="Formfield">
+         <a:documentation>Erzeugt ein Formularfeld, das sich in einem PDF-Viewer ausfüllen lässt: ein Textfeld, ein Ankreuzfeld (Checkbox), ein Optionsfeld (Radiobutton) oder ein Auswahlfeld (Combobox oder Listenfeld). Das Feld kann in einem Absatz stehen (wie ein Bild im Text), in PlaceObject oder direkt in Td. In einer Tabellenzelle füllt ein Text- oder Auswahlfeld ohne width die Breite der Zelle aus, ohne height ihre Höhe.
+      Der Feldname ist Pflicht. Punkte im Namen bilden eine Hierarchie (bestellung.artikel.4711.menge), so wie sie die Werkzeuge zum Auslesen der Formulardaten liefern. Ein Name darf nur einmal vorkommen, außer das Feld hat shared=&#34;yes&#34;. Radiobuttons mit demselben Namen bilden eine Gruppe, von der nur einer ausgewählt sein kann; jeder Knopf braucht einen eigenen value.
+      Die Einträge eines Auswahlfelds werden mit Option angegeben, auch aus den Daten mit ForAll oder Loop.
+      Ohne CSS oder Attribute hat ein Feld weder Rahmen noch Hintergrund. Rahmen und Hintergrund von Text- und Auswahlfeldern sind nur am Bildschirm sichtbar und werden nicht gedruckt; ein gedrucktes Formular sieht so aus wie ein Papierformular mit den eingetragenen Werten (außer in PDF/A und PDF/UA, die das nicht erlauben). Das Startaussehen des Felds setzt der Publisher mit der Schrift des umgebenden Texts. Beim Bearbeiten zeichnet der PDF-Viewer das Feld selbst, mit Helvetica oder, wenn fontfamily angegeben ist, mit der normalen Schrift dieser Familie, die dafür vollständig eingebettet wird.
+      In PDF/UA wird jedes Feld zu einem Strukturelement Form im umgebenden Absatz bzw. in der Tabellenzelle. PDF/X erlaubt keine Formularfelder: Der Publisher gibt dann nur ihr Startaussehen aus, mit einer Warnung.</a:documentation>
+         <lsp:doc href="https://doc.speedata.de/publisher/de/reference/commands/formfield/"></lsp:doc>
+         <interleave>
+            <group>
+               <optional>
+                  <attribute name="background-color">
+                     <a:documentation>Hintergrundfarbe des Felds.</a:documentation>
+                     <lsp:references symbol="color"></lsp:references>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="border-color">
+                     <a:documentation>Farbe des Rahmens auf allen vier Seiten. Voreinstellung: die Textfarbe.</a:documentation>
+                     <lsp:references symbol="color"></lsp:references>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="border-style">
+                     <a:documentation>Art des Rahmens auf allen vier Seiten: solid, dashed, dotted oder none. Mit border-width allein ist der Rahmen durchgezogen.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="border-width">
+                     <a:documentation>Breite des Rahmens auf allen vier Seiten. Mit CSS lassen sich die Seiten einzeln setzen, zum Beispiel border-bottom: 0.5pt solid für ein Feld mit einer Linie darunter.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="checked">
+                     <a:documentation>Bei einer Checkbox oder einem Radiobutton: Ist sie zu Beginn angekreuzt bzw. er ausgewählt? In einer Gruppe von Radiobuttons kann nur einer ausgewählt sein. Voreinstellung: no.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="class">
+                     <a:documentation>CSS-Klasse für dieses Feld.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="color">
+                     <a:documentation>Farbe des Texts, des Kreuzes in der Checkbox und des Punkts im Radiobutton.</a:documentation>
+                     <lsp:references symbol="color"></lsp:references>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="editable">
+                     <a:documentation>Bei einer Combobox: Darf ein Text eingegeben werden, der keiner der Einträge ist? Voreinstellung: no.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="fontfamily">
+                     <a:documentation>Schriftfamilie des Felds. Ohne dieses Attribut verwendet das Feld für das Startaussehen die Schriftfamilie des umgebenden Texts und zum Bearbeiten Helvetica. Mit dem Attribut wird die normale Schrift der Familie auch zum Bearbeiten verwendet und dafür vollständig eingebettet, damit der Viewer alle darin enthaltenen Zeichen darstellen kann. Bei Text- und Auswahlfeldern in PDF/A Pflicht.</a:documentation>
+                     <lsp:references symbol="fontfamily"></lsp:references>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="height">
+                     <a:documentation>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="id">
+                     <a:documentation>CSS-id für dieses Feld.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="list">
+                     <a:documentation>Bei einem Auswahlfeld: die Einträge als Listenfeld zeigen statt als Combobox (Klappliste). Voreinstellung: no.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="maxlength">
+                     <a:documentation>Bei einem Textfeld: die höchste Anzahl an Zeichen, die sich eingeben lassen.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="minwidth">
+                     <a:documentation>Bei einem Text- oder Auswahlfeld, das eine Tabellenzelle ausfüllt: die Breite, die die Spalte mindestens braucht. Voreinstellung: das Doppelte der Schriftgröße.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="multiline">
+                     <a:documentation>Bei einem Textfeld: Darf der Text mehrere Zeilen haben? Voreinstellung: no.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <attribute name="name">
+                  <a:documentation>Der Name des Felds. Punkte trennen die Ebenen der Hierarchie. Unter dem Namen erscheint der Wert beim Auslesen der Formulardaten, zum Beispiel {concat(&#39;bestellung.artikel.&#39;, @id, &#39;.menge&#39;)}.</a:documentation>
+               </attribute>
+               <optional>
+                  <attribute name="readonly">
+                     <a:documentation>Ist das Feld im Viewer schreibgeschützt? Voreinstellung: no (es lässt sich ändern).</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="required">
+                     <a:documentation>Muss das Feld ausgefüllt werden? Viewer heben solche Felder hervor, prüfen sie aber nicht alle. Voreinstellung: no.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="shared">
+                     <a:documentation>Das Feld kommt mehrmals mit demselben Namen vor, etwa auf jeder Seite oder in einem wiederholten Tabellenkopf. Alle Vorkommen zeigen denselben Wert. Ohne dieses Attribut ist ein zweites Feld mit demselben Namen ein Fehler. Voreinstellung: no. Vorschau (macOS) kommt mit mehrfach verwendeten Feldern nicht richtig zurecht.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="style">
+                     <a:documentation>CSS-Deklarationen für dieses Element, wie beim HTML-Attribut style, zum Beispiel border: 1pt solid red. Sie haben Vorrang vor den CSS-Regeln, aber nicht vor den Attributen, außer sie sind mit !important markiert. Ein leerer Wert wird ignoriert.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="tooltip">
+                     <a:documentation>Kurzbeschreibung des Felds. Viewer zeigen sie an, wenn die Maus über dem Feld steht, Screenreader lesen sie vor. In PDF/UA Pflicht.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="type">
+                     <a:documentation>Die Art des Felds.</a:documentation>
+                     <choice>
+                        <value>text</value>
+                        <a:documentation>Ein Textfeld (Voreinstellung).</a:documentation>
+                        <value>checkbox</value>
+                        <a:documentation>Ein Ankreuzfeld (Checkbox).</a:documentation>
+                        <value>radio</value>
+                        <a:documentation>Ein Optionsfeld (Radiobutton). Knöpfe mit demselben Namen bilden eine Gruppe.</a:documentation>
+                        <value>choice</value>
+                        <a:documentation>Ein Auswahlfeld mit den Einträgen aus Option: eine Combobox oder mit list=&#34;yes&#34; ein Listenfeld.</a:documentation>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="value">
+                     <a:documentation>Bei einem Textfeld: der Text zu Beginn. Bei einer Checkbox oder einem Radiobutton: der Wert, den die Formulardaten enthalten, wenn sie angekreuzt bzw. er ausgewählt ist (Voreinstellung bei der Checkbox: Yes; sonst ist der Wert immer Off). Bei Radiobuttons Pflicht. Bei einem Auswahlfeld: der Wert der ausgewählten Option.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
+                  <attribute name="width">
+                     <a:documentation>Breite des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das Zehnfache der Schriftgröße, direkt in einer Tabellenzelle die Breite der Zelle. Checkboxen und Radiobuttons sind quadratisch, außer height ist angegeben.</a:documentation>
+                  </attribute>
+               </optional>
+               <zeroOrMore>
+                  <choice>
+                     <ref name="e_Copy-of"></ref>
+                     <ref name="e_ForAll"></ref>
+                     <ref name="e_Loop"></ref>
+                     <ref name="e_Option"></ref>
+                     <ref name="e_Switch"></ref>
+                  </choice>
+               </zeroOrMore>
             </group>
             <ref name="foreign-nodes"></ref>
          </interleave>
@@ -2761,6 +2973,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>
@@ -3513,6 +3726,7 @@
                            <ref name="e_Color"></ref>
                            <ref name="e_Fontface"></ref>
                            <ref name="e_ForAll"></ref>
+                           <ref name="e_Formfield"></ref>
                            <ref name="e_Frame"></ref>
                            <ref name="e_HSpace"></ref>
                            <ref name="e_I"></ref>
@@ -4055,6 +4269,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>
@@ -4161,6 +4376,30 @@
                      </optional>
                   </interleave>
                </oneOrMore>
+            </group>
+            <ref name="foreign-nodes"></ref>
+         </interleave>
+      </element>
+   </define>
+   <define name="e_Option">
+      <element name="Option">
+         <a:documentation>Ein Eintrag eines Auswahlfelds (Formfield mit type=&#34;choice&#34;). Der Inhalt (Text oder Value) ist der Text, den das Feld zeigt, value der Wert, den die Formulardaten enthalten. Ohne value ist der Text der Wert, ohne Text wird der Wert gezeigt.</a:documentation>
+         <lsp:doc href="https://doc.speedata.de/publisher/de/reference/commands/option/"></lsp:doc>
+         <interleave>
+            <group>
+               <optional>
+                  <attribute name="value">
+                     <a:documentation>Der Wert des Eintrags in den Formulardaten.</a:documentation>
+                  </attribute>
+               </optional>
+               <interleave>
+                  <zeroOrMore>
+                     <text></text>
+                  </zeroOrMore>
+                  <zeroOrMore>
+                     <ref name="e_Value"></ref>
+                  </zeroOrMore>
+               </interleave>
             </group>
             <ref name="foreign-nodes"></ref>
          </interleave>
@@ -5269,6 +5508,7 @@
                            <ref name="e_Color"></ref>
                            <ref name="e_Fontface"></ref>
                            <ref name="e_ForAll"></ref>
+                           <ref name="e_Formfield"></ref>
                            <ref name="e_Frame"></ref>
                            <ref name="e_HSpace"></ref>
                            <ref name="e_I"></ref>
@@ -5879,6 +6119,9 @@
                      </optional>
                      <optional>
                         <ref name="e_Clip"></ref>
+                     </optional>
+                     <optional>
+                        <ref name="e_Formfield"></ref>
                      </optional>
                      <optional>
                         <ref name="e_Frame"></ref>
@@ -7034,6 +7277,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>
@@ -7750,6 +7994,7 @@
                      <ref name="e_Box"></ref>
                      <ref name="e_Copy-of"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_Groupcontents"></ref>
                      <ref name="e_Image"></ref>
@@ -8384,6 +8629,17 @@
             </attribute>
          </optional>
          <optional>
+            <attribute name="dump-formfields">
+               <a:documentation>Schreibt die Formularfelder (Formfield) in eine XML-Datei (-formfields.xml).</a:documentation>
+               <choice>
+                  <value>yes</value>
+                  <a:documentation>Formularfelder in Datei schreiben.</a:documentation>
+                  <value>no</value>
+                  <a:documentation>Formularfelder nicht schreiben (Voreinstellung).</a:documentation>
+               </choice>
+            </attribute>
+         </optional>
+         <optional>
             <attribute name="dump-structtree">
                <a:documentation>Schreibt den PDF/UA-Strukturbaum als XML-Datei.</a:documentation>
                <choice>
@@ -8701,6 +8957,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>
@@ -9075,6 +9332,7 @@
                      <ref name="e_Color"></ref>
                      <ref name="e_Fontface"></ref>
                      <ref name="e_ForAll"></ref>
+                     <ref name="e_Formfield"></ref>
                      <ref name="e_Frame"></ref>
                      <ref name="e_HSpace"></ref>
                      <ref name="e_I"></ref>

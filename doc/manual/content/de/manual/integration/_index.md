@@ -12,5 +12,6 @@ Den Publisher in bestehende Systeme und Workflows einbinden.
   {{< card link="saasapi" title="SaaS API" subtitle="Publisher als Cloud-Service nutzen" >}}
   {{< card link="hotfolder" title="Hotfolder" subtitle="Automatische Verarbeitung über Ordnerüberwachung" >}}
   {{< card link="attachments" title="Dateianhänge" subtitle="Dateien an das PDF anhängen (ZUGFeRD)" >}}
+  {{< card link="forms" title="Formulare" subtitle="Ausfüllbare PDF-Formulare aus den Daten" >}}
   {{< card link="accessibility" title="Barrierefreiheit" subtitle="Getaggtes PDF erzeugen" >}}
 {{< /cards >}}

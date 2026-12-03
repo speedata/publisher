@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formfields>
+  <field name="customer.name" type="text" value="Jörg Müller" tooltip="Name of the customer" editfont="helvetica">
+    <widget page="1" width="141.732" height="15"/>
+  </field>
+  <field name="customer.number" type="text" value="K-4711" readonly="yes" maxlength="8" tooltip="Customer number" editfont="helvetica">
+    <widget page="1" width="56.693" height="15"/>
+  </field>
+  <field name="customer.newsletter" type="checkbox" value="Yes" checked="yes" tooltip="Newsletter">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="customer.terms" type="checkbox" value="read" checked="no" required="yes" tooltip="Terms read">
+    <widget page="1" width="10" height="10"/>
+  </field>
+  <field name="small" type="text" value="Text (1) \ 2" editfont="helvetica">
+    <widget page="1" width="100" height="9"/>
+  </field>
+  <field name="large" type="text" value="Ångström" tooltip="Large field with editing font" editfont="embedded">
+    <widget page="1" width="100" height="24"/>
+  </field>
+</formfields>

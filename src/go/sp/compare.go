@@ -25,15 +25,15 @@ import (
 )
 
 type compareStatus struct {
-	Path           string
-	Badpages       []int
-	Delta          float64
-	CompareNeeded  bool   // true if checksums differ and image comparison ran
-	ChecksumEqual  bool   // true if publisher.pdf and reference.pdf have same SHA-256
-	PreviewPage    int    // page index for preview (max delta)
-	BuildError     bool   // true if running 'sp' failed for this path
-	BuildErrorMsg  string // short textual message from 'sp' failure
-	StructMismatch int    // 0 = no reference-struct.xml, 1 = match, 2 = mismatch
+	Path          string
+	Badpages      []int
+	Delta         float64
+	CompareNeeded bool   // true if checksums differ and image comparison ran
+	ChecksumEqual bool   // true if publisher.pdf and reference.pdf have same SHA-256
+	PreviewPage   int    // page index for preview (max delta)
+	BuildError    bool   // true if running 'sp' failed for this path
+	BuildErrorMsg string // short textual message from 'sp' failure
+	DumpMismatch  int    // 0 = no reference dump (-struct.xml, -formfields.xml), 1 = match, 2 = mismatch
 }
 
 var (
@@ -166,6 +166,31 @@ func calculateHash(filename string) ([]byte, error) {
 	return h.Sum(nil), nil
 }
 
+// dumpNames are the files that the publisher writes for tests besides the
+// PDF (Trace dump-structtree and dump-formfields). If the test directory
+// contains reference-<name>.xml, publisher-<name>.xml must be identical.
+var dumpNames = []string{"struct", "formfields"}
+
+// compareDumps compares the dump files of a test directory with their
+// references: 0 = no reference, 1 = all match, 2 = a mismatch.
+func compareDumps(path string) int {
+	ret := 0
+	for _, name := range dumpNames {
+		ref := filepath.Join(path, "reference-"+name+".xml")
+		if !fileExists(ref) {
+			continue
+		}
+		pub := filepath.Join(path, "publisher-"+name+".xml")
+		ph, err1 := calculateHash(pub)
+		rh, err2 := calculateHash(ref)
+		if err1 != nil || err2 != nil || !bytes.Equal(ph, rh) {
+			return 2
+		}
+		ret = 1
+	}
+	return ret
+}
+
 // runComparison: Run convert and compare for one directory
 // runComparison builds the test output with `sp`, checksums the PDFs,
 // optionally renders PNGs and compares pages, and sends a pair of statuses
@@ -241,23 +266,9 @@ func runComparison(path string, statuschan chan []compareStatus) {
 	cs.CompareNeeded = !checksumEqual
 	all.CompareNeeded = !checksumEqual
 
-	// Compare structure tree XML if reference exists
-	refStruct := filepath.Join(path, "reference-struct.xml")
-	pubStruct := filepath.Join(path, "publisher-struct.xml")
-	if fileExists(refStruct) {
-		ph, err1 := calculateHash(pubStruct)
-		rh, err2 := calculateHash(refStruct)
-		if err1 != nil || err2 != nil {
-			cs.StructMismatch = 2
-			all.StructMismatch = 2
-		} else if bytes.Equal(ph, rh) {
-			cs.StructMismatch = 1
-			all.StructMismatch = 1
-		} else {
-			cs.StructMismatch = 2
-			all.StructMismatch = 2
-		}
-	}
+	// Compare the structure tree and the form fields if a reference exists
+	cs.DumpMismatch = compareDumps(path)
+	all.DumpMismatch = cs.DumpMismatch
 
 	if checksumEqual {
 		// No image comparison required; everything matches.
@@ -436,7 +447,7 @@ func mkWebPage(onlyErrorPages bool) error {
         <th class="num" style="width:8%;">Delta</th>
         <th style="width:12%;">Publisher</th>
         <th style="width:10%;">Checksum</th>
-        <th style="width:8%;">Struct</th>
+        <th style="width:8%;">Dumps</th>
         <th style="width:10%;">Compare</th>
         <th style="width:10%;">Bad pages</th>
         <th style="width:12%;">Preview</th>
@@ -473,9 +484,9 @@ func mkWebPage(onlyErrorPages bool) error {
           {{ end }}
         </td>
         <td>
-          {{ if eq .StructMismatch 0 }}
+          {{ if eq .DumpMismatch 0 }}
             <span class="muted">—</span>
-          {{ else if eq .StructMismatch 1 }}
+          {{ else if eq .DumpMismatch 1 }}
             <span class="badge ok">ok</span>
           {{ else }}
             <span class="badge err">mismatch</span>
@@ -583,7 +594,7 @@ func getCompareStatus(statuschan <-chan []compareStatus) {
 		allPages = append(allPages, st[1])
 
 		checksumMismatch := !st[0].ChecksumEqual && st[0].CompareNeeded
-		if len(st[0].Badpages) > 0 || st[0].BuildError || st[0].StructMismatch == 2 || checksumMismatch {
+		if len(st[0].Badpages) > 0 || st[0].BuildError || st[0].DumpMismatch == 2 || checksumMismatch {
 			mutex.Lock()
 			cs = append(cs, st[0])
 			mutex.Unlock()
@@ -602,8 +613,8 @@ func getCompareStatus(statuschan <-chan []compareStatus) {
 				if checksumMismatch && len(st[0].Badpages) == 0 {
 					fmt.Println("Checksum mismatch (visually ok).")
 				}
-				if st[0].StructMismatch == 2 {
-					fmt.Println("Structure tree mismatch.")
+				if st[0].DumpMismatch == 2 {
+					fmt.Println("Structure tree or form field dump mismatch.")
 				}
 			}
 		}
