@@ -256,6 +256,93 @@ function M.is_supported_image(path)
     return false, nil
 end
 
+-- Reads the next box header of a JP2 file at the current position.
+---@param f file*
+---@return string? boxtype
+---@return integer? boxend File offset after the box, `nil` if the box extends to the end of the file.
+---@return integer? contentstart File offset of the box contents.
+local function read_jp2_box(f)
+    local start = f:seek()
+    local hdr = f:read(8)
+    if not hdr or #hdr < 8 then
+        return nil
+    end
+    local length, boxtype = string.unpack(">I4c4", hdr)
+    local headersize = 8
+    if length == 1 then
+        local xl = f:read(8)
+        if not xl or #xl < 8 then
+            return nil
+        end
+        length = string.unpack(">I8", xl)
+        headersize = 16
+    end
+    if length == 0 then
+        return boxtype, nil, start + headersize
+    end
+    if length < headersize then
+        return nil
+    end
+    return boxtype, start + length, start + headersize
+end
+
+-- Returns the value for the `/SMaskInData` entry of a JPEG 2000 image: 1 if
+-- the channel definition box (`cdef`) declares an opacity channel, 2 if it
+-- declares premultiplied opacity, `nil` if there is no alpha channel or the
+-- file is not a JP2 file. LuaTeX copies the file unchanged into the PDF but
+-- never writes `/SMaskInData`, so viewers that follow the PDF specification
+-- would ignore the alpha channel.
+---@param path string Full path of the image file.
+---@return integer?
+function M.jp2_smaskindata(path)
+    local f = io.open(path, "rb")
+    if not f then
+        return nil
+    end
+    local signature = f:read(12)
+    if signature ~= "\0\0\0\12jP  \r\n\x87\n" then
+        f:close()
+        return nil
+    end
+    local value
+    local boxtype, boxend, contentstart = read_jp2_box(f)
+    while boxtype and boxtype ~= "jp2c" do
+        if boxtype == "jp2h" then
+            f:seek("set", contentstart)
+            local subtype, subend, subcontent = read_jp2_box(f)
+            while subtype and subend and (not boxend or subend <= boxend) do
+                if subtype == "cdef" then
+                    f:seek("set", subcontent)
+                    local data = f:read(subend - subcontent) or ""
+                    local n = #data >= 2 and string.unpack(">I2", data) or 0
+                    for i = 0, n - 1 do
+                        local pos = 3 + i * 6
+                        if pos + 5 > #data then
+                            break
+                        end
+                        local typ = string.unpack(">I2", data, pos + 2)
+                        if typ == 1 or typ == 2 then
+                            value = typ
+                            break
+                        end
+                    end
+                    break
+                end
+                f:seek("set", subend)
+                subtype, subend, subcontent = read_jp2_box(f)
+            end
+            break
+        end
+        if not boxend then
+            break
+        end
+        f:seek("set", boxend)
+        boxtype, boxend, contentstart = read_jp2_box(f)
+    end
+    f:close()
+    return value
+end
+
 -- Set by `imageinfo` around `img.scan` so the `find_image_file` callback
 -- can use the user's fallback image for an unsupported image format.
 ---@type string?
@@ -416,7 +503,12 @@ function M.imageinfo(filename, page, box, fallback, imageshape)
         end
         filename = validated
         M.scan_fallback = fallback
-        local image_info = img.scan({ filename = filename, pagebox = box, page = page, keepopen = true })
+        local imgspec = { filename = filename, pagebox = box, page = page, keepopen = true }
+        local smaskindata = M.jp2_smaskindata(filename)
+        if smaskindata then
+            imgspec.attr = "/SMaskInData " .. smaskindata
+        end
+        local image_info = img.scan(imgspec)
         M.scan_fallback = nil
         if image_info.orientation == 0 then
             -- good, no transformation

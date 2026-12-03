@@ -1,0 +1,24 @@
+<Layout
+	xmlns="urn:speedata.de:2009/publisher/en"
+	xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!--
+		JPEG 2000 with an alpha channel (cdef box) must be transparent:
+		alpha.jp2 (opacity), noalpha.jp2 (no alpha, opaque),
+		premultiplied.jp2 (premultiplied opacity).
+	-->
+	<Pageformat width="7cm" height="14cm" />
+	<Record element="data">
+		<PlaceObject row="1" column="1">
+			<Box width="5" height="12" background-color="green" />
+		</PlaceObject>
+		<PlaceObject row="1" column="1">
+			<Image file="alpha.jp2" width="5" />
+		</PlaceObject>
+		<PlaceObject row="5" column="1">
+			<Image file="noalpha.jp2" width="5" />
+		</PlaceObject>
+		<PlaceObject row="9" column="1">
+			<Image file="premultiplied.jp2" width="5" />
+		</PlaceObject>
+	</Record>
+</Layout>
