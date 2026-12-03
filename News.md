@@ -5,13 +5,28 @@ This file gets updated before a stable release. There is a [detailed changelog](
 
 # Version 6.0
 
-Planned for 2026-11
+Planned for 2026-12-24
 
-* Math enhancements
+* Fillable PDF forms: new commands `Formfield` and `Option` for text fields, check boxes, radio buttons and choice fields, prefilled from the data, also in PDF/UA documents
+* Mathematical formulas with the new (experimental) `Math` command
+* CSS for layout commands: `Paragraph`, `Textblock`, tables, `Box` and others take their formatting from CSS (`class`, `id` and the new `style` attribute), with CSS variables, `calc()`, `:is()`/`:where()`, shorthands and `!important`
+* HTML/CSS: backgrounds, borders and padding for blocks and inline elements, rounded backgrounds, `display: inline-block`, `::before`/`::after`
+* Tables: reworked column widths (percent, `min`, `?` and `em` in all combinations), dashed, dotted and double borders, rotated cells
+* Lists with `Ul` and `Ol` can be styled and nested
+* Tab stops (`tab-stops` on `DefineTextformat`)
+* Writing systems: Japanese, Korean, Chinese (Traditional), Arabic, Hebrew, Persian, Urdu and Indic languages, better line breaking in Chinese and Japanese, any BCP 47 language code
+* Text in the PDF (copy, search, screen readers): correct text for complex scripts, spaces between words, reading order of right-to-left and Indic text (PDF/UA)
+* PDF/UA: many fixes, smaller files, languages and reading order
+* New attribute `defaults` on `Layout` selects the behavior of a publisher version, so new defaults do not change existing layouts
+* Word spaces from the font (`spacefromfont` on `LoadFontfile`)
+* Number of runs in the layout (`runs` on `Options`), trim box and bleed box on `Pageformat`
+* ZUGFeRD 2 and Factur-X invoices with correct metadata, PDF/A with links
 * More XPath standard functions: `sum()`, `avg()`, `exists()`, `index-of()`, `subsequence()`, `insert-before()`, `remove()`, `compare()`, `deep-equal()`, `zero-or-one()`, `one-or-more()` and `exactly-one()`
+* Unsupported image formats no longer stop the run, the fallback image is used instead
+* New `luafile` setting: Lua callbacks for file lookup (`lookup_file`) and image conversion (`image_handler`, `resize_handler`), replacing `pathrewrite`, `imagehandler` and `resizehandler` in the long run
 * Removal of the old XPath parser (luxor) and the fontforge font loader.
 * Type 1 fonts (.pfb) and the command line options `--extra-xml`/`--prepend-xml` are no longer supported, use OpenType fonts and XInclude instead.
-* New `luafile` setting: Lua callbacks for file lookup (`lookup_file`) and image conversion (`image_handler`, `resize_handler`), replacing `pathrewrite`, `imagehandler` and `resizehandler` in the long run
+* The old setting `movecursoronplaceobject` has been removed.
 
 # Version 5.8
 
