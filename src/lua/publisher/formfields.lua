@@ -154,6 +154,7 @@ end
 ---@field options FormfieldOption[]
 ---@field maxlength? integer
 ---@field shared boolean
+---@field hidden boolean Not shown and not printed, takes no space; for values to be read out.
 ---@field fontfamily integer
 ---@field fontinstance integer
 ---@field fontsize integer
@@ -360,6 +361,7 @@ function M.formfield(layoutxml, dataxml)
         options = {},
         maxlength = read_attribute(layoutxml, dataxml, "maxlength", "number"),
         shared = read_attribute(layoutxml, dataxml, "shared", "boolean", "no") == true,
+        hidden = read_attribute(layoutxml, dataxml, "hidden", "boolean", "no") == true,
         fontfamily = fontfamily,
         fontinstance = publisher.fonts.get_fontinstance(fontfamily, "normal"),
         editfont = (fontfamilyname or own_rules["font-family"]) and "embedded" or "helvetica",
@@ -430,11 +432,12 @@ function M.formfield(layoutxml, dataxml)
         spec.tooltip = nil
     end
     read_decoration(layoutxml, dataxml, spec)
-    if publisher.options.format == "PDF/UA" and not spec.tooltip then
+    if publisher.options.format == "PDF/UA" and not spec.tooltip and not spec.hidden then
         main.log("error", "Formfield: PDF/UA requires a tooltip", "name", name, publisher.lineinfo())
     end
     if
         publisher.options.format == "PDF/A-3"
+        and not spec.hidden
         and spec.editfont == "helvetica"
         and (spec.type == "text" or spec.type == "choice")
     then
@@ -474,8 +477,13 @@ function M.formfield(layoutxml, dataxml)
 
     local box = node.new("hlist") --[[@as HlistNode]]
     box.dir = "TLT"
-    box.width = width
-    set_vertical_size(box, spec, height)
+    if spec.hidden then
+        -- takes no space, the widget has an empty rectangle
+        box.width, box.height, box.depth = 0, 0, 0
+    else
+        box.width = width
+        set_vertical_size(box, spec, height)
+    end
     publisher.attribute_helpers.setprop(box, "formfield", spec)
     -- In a paragraph the line grows if the field is higher than the line.
     publisher.attribute_helpers.setprop(box, "inlineblock", true)
@@ -488,7 +496,7 @@ end
 ---@param box Node
 function M.prepare_cell_field(box)
     local spec = publisher.attribute_helpers.getprop(box, "formfield")
-    if not spec or (spec.type ~= "text" and spec.type ~= "choice") then
+    if not spec or spec.hidden or (spec.type ~= "text" and spec.type ~= "choice") then
         return
     end
     if not spec.width_given then
@@ -856,7 +864,7 @@ end
 ---@param spec FormfieldSpec
 ---@return boolean
 local function screen_decoration(spec)
-    if spec.type == "checkbox" or spec.type == "radio" then
+    if spec.hidden or spec.type == "checkbox" or spec.type == "radio" then
         return false
     end
     local format = publisher.options.format
@@ -886,8 +894,9 @@ end
 local function widget_characteristics(spec)
     local mk = {}
     local bs = ""
-    if screen_decoration(spec) then
-        -- only text fields and choice fields, they have no /CA
+    if spec.hidden or screen_decoration(spec) then
+        -- hidden fields have no appearance; text fields and choice fields
+        -- with the decoration on the page have no /CA
         return ""
     end
     if spec.backgroundcolor then
@@ -1249,7 +1258,9 @@ end
 ---@param spec FormfieldSpec
 local function make_widget(box, spec)
     if string.match(publisher.options.format, "^PDF/X") then
-        appearance_only(box, spec)
+        if not spec.hidden then
+            appearance_only(box, spec)
+        end
         return
     end
     local f = get_field(spec)
@@ -1258,7 +1269,10 @@ local function make_widget(box, spec)
     end
     local widget_objnum = pdf.reserveobj("annot")
     local ap
-    if spec.type == "radio" then
+    if spec.hidden then
+        -- no appearance: the rectangle is empty
+        ap = ""
+    elseif spec.type == "radio" then
         -- In a group, only one button can be on.
         local on_state = spec.checked
         if spec.checked then
@@ -1303,7 +1317,7 @@ local function make_widget(box, spec)
     annot.height = box.height
     annot.depth = box.depth
     annot.objnum = widget_objnum
-    if publisher.options.format == "PDF/UA" then
+    if publisher.options.format == "PDF/UA" and not spec.hidden then
         -- The structure element Form refers to the widget, the widget to the
         -- structure element through the parent tree. The structure element
         -- is placed into the tree when the page is shipped out (see
@@ -1320,13 +1334,16 @@ local function make_widget(box, spec)
         )
         publisher.attribute_helpers.setprop(box, "formstruct", { obj = structelem, widget = widget_objnum })
     end
+    -- /F 4: print, /F 2: hidden. PDF/A forbids hidden annotations; there
+    -- the empty rectangle alone keeps the field invisible.
+    local flags = (spec.hidden and publisher.options.format ~= "PDF/A-3") and 2 or 4
     if f.separate then
         -- /TU belongs to the field, but pdf.js reads it only from the widget.
         local tu = spec.tooltip and (" /TU " .. pdfstring(spec.tooltip)) or ""
-        annot.data = string.format("/Subtype/Widget /Parent %d 0 R /F 4 %s %s%s", f.objnum, ap, mk, tu)
+        annot.data = string.format("/Subtype/Widget /Parent %d 0 R /F %d %s %s%s", f.objnum, flags, ap, mk, tu)
     else
         f.objnum = widget_objnum
-        annot.data = string.format("/Subtype/Widget /F 4 %s %s %s", ap, mk, field_entries(f))
+        annot.data = string.format("/Subtype/Widget /F %d %s %s %s", flags, ap, mk, field_entries(f))
     end
     -- The annotation comes first: its position is the left edge of the box.
     if box.list then
@@ -1516,7 +1533,7 @@ local function dump(filename)
         else
             attrs[#attrs + 1] = string.format('value="%s"', xml_escape(spec.value))
         end
-        for _, flag in ipairs({ "readonly", "required", "multiline", "list", "editable", "shared" }) do
+        for _, flag in ipairs({ "readonly", "required", "multiline", "list", "editable", "shared", "hidden" }) do
             if spec[flag] then
                 attrs[#attrs + 1] = flag .. '="yes"'
             end

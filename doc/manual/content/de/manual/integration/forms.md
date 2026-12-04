@@ -91,10 +91,20 @@ Ein ausgefülltes Formular enthält die Werte unter den Feldnamen. Zum Auslesen 
 
 Das Rezept [Bestellformular aus den Daten]({{< relref "/howto/orderform" >}}) zeigt, wie man mit `jq` aus dem JSON die Bestellpositionen gewinnt.
 
+Auch ein Wert, der als normaler Text gedruckt wird, etwa eine Rechnungsnummer, lässt sich auslesen: Neben dem Text trägt ein verstecktes Feld denselben Wert. Ein Feld mit `hidden="yes"` wird weder angezeigt noch gedruckt und nimmt keinen Platz ein; der Text sieht in jedem Viewer aus wie bisher.
+
+```xml
+<Paragraph>
+  <Value>Rechnung </Value>
+  <Value select="@rechnung"/>
+  <Formfield name="rechnung" value="{@rechnung}" readonly="yes" hidden="yes"/>
+</Paragraph>
+```
+
 ## PDF/UA, PDF/A und PDF/X
 
-* **PDF/UA** ([Barrierefreiheit]({{< relref "accessibility" >}})): Jedes Feld wird zu einem Strukturelement `Form` im umgebenden Absatz oder in der Tabellenzelle; die Tab-Reihenfolge folgt der Struktur. Jedes Feld braucht einen `tooltip`, sonst gibt es einen Fehler.
-* **PDF/A-3**: Text- und Auswahlfelder brauchen `fontfamily`, damit die Schrift zum Bearbeiten eingebettet ist; sonst gibt es einen Fehler. Wie im übrigen Dokument müssen die Farben zur Ausgabebedingung passen: RGB-Farben wie `#eef3fb` brauchen ein RGB-Farbprofil.
+* **PDF/UA** ([Barrierefreiheit]({{< relref "accessibility" >}})): Jedes Feld wird zu einem Strukturelement `Form` im umgebenden Absatz oder in der Tabellenzelle; die Tab-Reihenfolge folgt der Struktur. Jedes Feld braucht einen `tooltip`, sonst gibt es einen Fehler. Versteckte Felder gehören nicht zur Struktur und brauchen keinen Tooltip.
+* **PDF/A-3**: Text- und Auswahlfelder brauchen `fontfamily`, damit die Schrift zum Bearbeiten eingebettet ist; sonst gibt es einen Fehler. PDF/A erlaubt keine versteckten Felder; ein Feld mit `hidden="yes"` bekommt stattdessen ein leeres Rechteck und ist so ebenfalls unsichtbar. Wie im übrigen Dokument müssen die Farben zur Ausgabebedingung passen: RGB-Farben wie `#eef3fb` brauchen ein RGB-Farbprofil.
 * **PDF/X** kennt keine Formularfelder. Der Publisher gibt dann nur das Aussehen der Felder als normalen Seiteninhalt aus und warnt einmal.
 
 ## Verhalten der PDF-Viewer

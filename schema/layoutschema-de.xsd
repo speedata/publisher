@@ -2002,6 +2002,30 @@
           <xs:documentation>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
+      <xs:attribute name="hidden">
+        <xs:annotation>
+          <xs:documentation>Das Feld wird weder angezeigt noch gedruckt und nimmt keinen Platz ein. Es trägt nur seinen Wert, damit er sich auslesen lässt, etwa eine Rechnungsnummer, die an anderer Stelle der Seite als normaler Text steht. Am besten zusammen mit readonly="yes". In PDF/A, das keine versteckten Felder erlaubt, hat das Feld stattdessen ein leeres Rechteck. Voreinstellung: no.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
       <xs:attribute name="id">
         <xs:annotation>
           <xs:documentation>CSS-id für dieses Feld.</xs:documentation>

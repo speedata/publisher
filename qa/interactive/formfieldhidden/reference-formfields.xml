@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formfields>
+  <field name="doc.invoice" type="text" value="702288" readonly="yes" hidden="yes" editfont="helvetica">
+    <widget page="1" width="0" height="0"/>
+  </field>
+  <field name="doc.trip" type="text" value="77AG-06" readonly="yes" hidden="yes" editfont="helvetica">
+    <widget page="1" width="0" height="0"/>
+  </field>
+  <field name="doc.remark" type="text" value="remark" editfont="helvetica">
+    <widget page="1" width="100" height="15"/>
+  </field>
+</formfields>

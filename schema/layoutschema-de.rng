@@ -2325,6 +2325,18 @@
                   </attribute>
                </optional>
                <optional>
+                  <attribute name="hidden">
+                     <a:documentation>Das Feld wird weder angezeigt noch gedruckt und nimmt keinen Platz ein. Es trägt nur seinen Wert, damit er sich auslesen lässt, etwa eine Rechnungsnummer, die an anderer Stelle der Seite als normaler Text steht. Am besten zusammen mit readonly=&#34;yes&#34;. In PDF/A, das keine versteckten Felder erlaubt, hat das Feld stattdessen ein leeres Rechteck. Voreinstellung: no.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
                   <attribute name="id">
                      <a:documentation>CSS-id für dieses Feld.</a:documentation>
                   </attribute>

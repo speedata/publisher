@@ -2002,6 +2002,30 @@
           <xs:documentation>Height of the field (in grid cells or as a length). Default for a text field: 1.5 times the font size, for a multi line text field three lines, for a list box up to five entries, for a check box and a radio button the font size.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
+      <xs:attribute name="hidden">
+        <xs:annotation>
+          <xs:documentation>The field is neither shown nor printed and takes no space. It only carries its value, so that it can be read out, for example an invoice number that is set as normal text elsewhere on the page. Combine it with readonly="yes". In PDF/A, which does not allow hidden fields, the field has an empty rectangle instead. Default: no.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:union>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="yes"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:token">
+                <xs:enumeration value="no"/>
+              </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:pattern value="\{.+\}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:union>
+        </xs:simpleType>
+      </xs:attribute>
       <xs:attribute name="id">
         <xs:annotation>
           <xs:documentation>CSS id for this field.</xs:documentation>

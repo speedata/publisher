@@ -91,10 +91,20 @@ A filled in form contains the values under the field names. Suitable tools:
 
 The recipe [Order form from the data]({{< relref "/howto/orderform" >}}) shows how to get the order lines from the JSON with `jq`.
 
+A value that is printed as normal text, such as an invoice number, can be read out as well: next to the text, a hidden field carries the same value. A field with `hidden="yes"` is neither shown nor printed and takes no space; the text keeps its appearance in every viewer.
+
+```xml
+<Paragraph>
+  <Value>Invoice </Value>
+  <Value select="@invoice"/>
+  <Formfield name="invoice" value="{@invoice}" readonly="yes" hidden="yes"/>
+</Paragraph>
+```
+
 ## PDF/UA, PDF/A and PDF/X
 
-* **PDF/UA** ([accessibility]({{< relref "accessibility" >}})): every field becomes a structure element `Form` in the surrounding paragraph or table cell; the tab order follows the structure. Every field needs a `tooltip`, otherwise there is an error.
-* **PDF/A-3**: text fields and choice fields need `fontfamily`, so that the font for editing is embedded; otherwise there is an error. As in the rest of the document, the colors must match the output intent: RGB colors such as `#eef3fb` need an RGB color profile.
+* **PDF/UA** ([accessibility]({{< relref "accessibility" >}})): every field becomes a structure element `Form` in the surrounding paragraph or table cell; the tab order follows the structure. Every field needs a `tooltip`, otherwise there is an error. Hidden fields are not part of the structure and need no tooltip.
+* **PDF/A-3**: text fields and choice fields need `fontfamily`, so that the font for editing is embedded; otherwise there is an error. PDF/A does not allow hidden fields; a field with `hidden="yes"` gets an empty rectangle instead and is invisible as well. As in the rest of the document, the colors must match the output intent: RGB colors such as `#eef3fb` need an RGB color profile.
 * **PDF/X** has no form fields. The publisher then outputs only the appearance of the fields as normal page content and warns once.
 
 ## Behavior of PDF viewers

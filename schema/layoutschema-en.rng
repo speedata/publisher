@@ -2325,6 +2325,18 @@
                   </attribute>
                </optional>
                <optional>
+                  <attribute name="hidden">
+                     <a:documentation>The field is neither shown nor printed and takes no space. It only carries its value, so that it can be read out, for example an invoice number that is set as normal text elsewhere on the page. Combine it with readonly=&#34;yes&#34;. In PDF/A, which does not allow hidden fields, the field has an empty rectangle instead. Default: no.</a:documentation>
+                     <choice>
+                        <value>yes</value>
+                        <value>no</value>
+                        <data type="string">
+                           <param name="pattern">\{.+\}</param>
+                        </data>
+                     </choice>
+                  </attribute>
+               </optional>
+               <optional>
                   <attribute name="id">
                      <a:documentation>CSS id for this field.</a:documentation>
                   </attribute>

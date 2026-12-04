@@ -4622,6 +4622,14 @@
         <para>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße.</para>
       </description>
     </attribute>
+    <attribute en="hidden" type="boolean" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>The field is neither shown nor printed and takes no space. It only carries its value, so that it can be read out, for example an invoice number that is set as normal text elsewhere on the page. Combine it with <tt>readonly="yes"</tt>. In PDF/A, which does not allow hidden fields, the field has an empty rectangle instead. Default: <tt>no</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Das Feld wird weder angezeigt noch gedruckt und nimmt keinen Platz ein. Es trägt nur seinen Wert, damit er sich auslesen lässt, etwa eine Rechnungsnummer, die an anderer Stelle der Seite als normaler Text steht. Am besten zusammen mit <tt>readonly="yes"</tt>. In PDF/A, das keine versteckten Felder erlaubt, hat das Feld stattdessen ein leeres Rechteck. Voreinstellung: <tt>no</tt>.</para>
+      </description>
+    </attribute>
     <attribute en="id" optional="yes" type="text">
       <description xml:lang="en">
         <para>CSS id for this field.</para>

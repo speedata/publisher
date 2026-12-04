@@ -1,0 +1,35 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+    xmlns:sd="urn:speedata:2009/publisher/functions/en">
+    <Trace dump-formfields="yes" />
+    <Record element="data">
+        <PlaceObject>
+            <Textblock width="8cm">
+                <Paragraph>
+                    <Value>Invoice </Value>
+                    <Value select="@invoice" />
+                    <Formfield name="doc.invoice" value="{@invoice}" readonly="yes" hidden="yes" />
+                    <Value> and some more text.</Value>
+                </Paragraph>
+            </Textblock>
+        </PlaceObject>
+        <PlaceObject>
+            <Table width="8cm" stretch="max">
+                <Tr>
+                    <Td><Paragraph><Value>Trip</Value></Paragraph></Td>
+                    <Td>
+                        <Paragraph><Value select="@trip" /></Paragraph>
+                        <Formfield name="doc.trip" value="{@trip}" readonly="yes" hidden="yes" />
+                    </Td>
+                </Tr>
+            </Table>
+        </PlaceObject>
+        <PlaceObject>
+            <Textblock width="8cm">
+                <Paragraph>
+                    <Value>Visible field: </Value>
+                    <Formfield name="doc.remark" value="remark" border-width="0.5pt" />
+                </Paragraph>
+            </Textblock>
+        </PlaceObject>
+    </Record>
+</Layout>

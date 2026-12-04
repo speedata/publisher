@@ -35,7 +35,7 @@ return {
     ["Fallback"] = {["filename"] = true },
     ["Fontface"] = {["fontfamily"] = true },
     ["ForAll"] = {["select"] = true, ["limit"] = true, ["start"] = true },
-    ["Formfield"] = {["background-color"] = true, ["border-color"] = true, ["border-style"] = true, ["border-width"] = true, ["checked"] = true, ["class"] = true, ["color"] = true, ["editable"] = true, ["fontfamily"] = true, ["height"] = true, ["id"] = true, ["list"] = true, ["maxlength"] = true, ["minwidth"] = true, ["multiline"] = true, ["name"] = true, ["readonly"] = true, ["required"] = true, ["shared"] = true, ["style"] = true, ["tooltip"] = true, ["type"] = true, ["value"] = true, ["width"] = true },
+    ["Formfield"] = {["background-color"] = true, ["border-color"] = true, ["border-style"] = true, ["border-width"] = true, ["checked"] = true, ["class"] = true, ["color"] = true, ["editable"] = true, ["fontfamily"] = true, ["height"] = true, ["hidden"] = true, ["id"] = true, ["list"] = true, ["maxlength"] = true, ["minwidth"] = true, ["multiline"] = true, ["name"] = true, ["readonly"] = true, ["required"] = true, ["shared"] = true, ["style"] = true, ["tooltip"] = true, ["type"] = true, ["value"] = true, ["width"] = true },
     ["Frame"] = {["background-color"] = true, ["border-bottom-right-radius"] = true, ["border-top-right-radius"] = true, ["border-top-left-radius"] = true, ["border-bottom-left-radius"] = true, ["border-radius"] = true, ["framecolor"] = true, ["rulewidth"] = true, ["class"] = true, ["id"] = true, ["style"] = true, ["clip"] = true },
     ["Function"] = {["name"] = true },
     ["Grid"] = {["width"] = true, ["height"] = true, ["nx"] = true, ["ny"] = true, ["dx"] = true, ["dy"] = true },
