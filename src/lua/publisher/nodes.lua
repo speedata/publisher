@@ -1306,8 +1306,8 @@ function M.hbglyphlist(arguments)
         style_props_tmpl = style_props_tmpl or {}
         style_props_tmpl["role"] = parameter.role
         -- language of the structure element (PDF/UA), if it differs from
-        -- the language of the document
-        style_props_tmpl["langtag"] = M.wordlanguage(parameter.languagecode)
+        -- the language of the parent element or the document
+        style_props_tmpl["langtag"] = M.wordlanguage(parameter.languagecode, parameter.parentlanguagecode)
     end
     if parameter.structelemobjnum then
         style_props_tmpl = style_props_tmpl or {}
@@ -2495,17 +2495,19 @@ function M.words_by_cluster(cluster, lang)
     return wordat, words
 end
 
--- BCP 47 tag of a language, nil if it is unknown or the language of the
--- document (the catalog /Lang).
+-- BCP 47 tag of a language, nil if it is unknown or the same as the
+-- inherited language: the language of the parent element, if given,
+-- otherwise the language of the document (the catalog /Lang).
 ---@param languagecode? integer
+---@param parentcode? integer
 ---@return string?
-function M.wordlanguage(languagecode)
+function M.wordlanguage(languagecode, parentcode)
     local function tag(code)
         local l = code and publisher.languages_id_lang[code]
         return l and l.locale and publisher.language.bcp47(l.locale)
     end
     local t = tag(languagecode)
-    if t and t ~= tag(publisher.defaultlanguage) then
+    if t and t ~= tag(parentcode or publisher.defaultlanguage) then
         return t
     end
     return nil

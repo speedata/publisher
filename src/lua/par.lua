@@ -331,7 +331,14 @@ local function flatten(self, items, options, data)
         if typ_thisself == type_table and thisself.contents then
             -- w("par/flatten: type: table with contents")
             if thisself.options then
-                for key, value in next, thisself.options, nil do
+                local o = thisself.options
+                if pdf_ua and o.role and o.role ~= 0 and o.rolecounter ~= options.rolecounter then
+                    -- A new structure element (such as a Span) starts. It
+                    -- inherits the language of the surrounding element, so it
+                    -- needs /Lang if its own language is different.
+                    new_options.parentlanguagecode = options.role and options.languagecode or nil
+                end
+                for key, value in next, o, nil do
                     new_options[key] = value
                 end
             end

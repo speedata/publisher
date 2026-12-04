@@ -5117,7 +5117,11 @@ function commands.paragraph(layoutxml, dataxml)
         params.actualtext = actualtext
     end
 
+    -- Spans inside compare their language with the paragraph's
+    local save_element_languagecode = publisher.current_element_languagecode
+    publisher.current_element_languagecode = languagecode
     local tab = publisher.dispatch.dispatch(layoutxml, dataxml)
+    publisher.current_element_languagecode = save_element_languagecode
     local p = publisher.par:new(nil, "commands.paragraph")
     p.fontfamily = fontfamily
     p.html = html
@@ -6793,11 +6797,16 @@ function commands.span(layoutxml, dataxml)
         letterspacing_em = letterspacing_em,
         languagecode = languagecode,
     }
+    local save_element_languagecode = publisher.current_element_languagecode
     if publisher.options.format == "PDF/UA" then
-        -- Text in another language than the document needs its own
-        -- element for the /Lang entry. Without a role or another language
-        -- the text belongs to the surrounding element (the paragraph).
-        if not role and publisher.nodes.wordlanguage(languagecode) then
+        -- Text in another language than the surrounding element (usually
+        -- the paragraph) needs its own element for the /Lang entry. Without
+        -- a role or another language the text belongs to the surrounding
+        -- element.
+        local enclosing = publisher.current_element_languagecode
+            or publisher.current_languagecode
+            or publisher.defaultlanguage
+        if not role and publisher.nodes.wordlanguage(languagecode, enclosing) then
             role = "Span"
         end
         if role then
@@ -6805,11 +6814,13 @@ function commands.span(layoutxml, dataxml)
             params.role = publisher.structure_tree.get_rolenum(role)
             params.rolecounter = publisher.rolecounter
             params.parent = 0
+            publisher.current_element_languagecode = languagecode or enclosing
         end
     end
 
     local p = publisher.par:new(nil, "span2")
     local tab = publisher.dispatch.dispatch(layoutxml, dataxml)
+    publisher.current_element_languagecode = save_element_languagecode
     for _, j in ipairs(tab) do
         local c = publisher.xml_helpers.element_contents(j)
         p:append(c, params)

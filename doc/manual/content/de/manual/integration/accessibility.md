@@ -106,7 +106,7 @@ Um mehreren Absätzen dieselbe Sprache zu geben, setzt man `language` am umgeben
 
 Neben den Sprachen, die unter [`<Options>`]({{< relref "/reference/commands/options" >}}) aufgeführt sind, nehmen `language` und `mainlanguage` jeden Sprachcode in BCP-47-Form an, auch mit Schrift oder Region, zum Beispiel `ckb`, `ur-Arab` oder `sr-Latn`. Der Publisher schreibt den Code unverändert in das PDF. Gibt es für eine Sprache keine Trennmuster, wird der Text nicht getrennt, und der Publisher gibt eine Warnung aus.
 
-Ein Wort oder eine Passage innerhalb eines Absatzes bekommt mit `<Span>` eine eigene Sprache, zum Beispiel `<Span language="el">`. Im PDF/UA-Modus wird ein Span in einer anderen Sprache als der Hauptsprache ein eigenes Strukturelement (Rolle `Span`) mit dieser Sprache. Die Schrift muss die Buchstaben dieser Sprache enthalten.
+Ein Wort oder eine Passage innerhalb eines Absatzes bekommt mit `<Span>` eine eigene Sprache, zum Beispiel `<Span language="el">`. Im PDF/UA-Modus wird ein Span in einer anderen Sprache als der seines Absatzes ein eigenes Strukturelement (Rolle `Span`) mit dieser Sprache. Das gilt auch für die Hauptsprache: In einem englischen Absatz innerhalb eines spanischen Dokuments wird `<Span language="es">` als Spanisch ausgezeichnet. Die Schrift muss die Buchstaben dieser Sprache enthalten.
 
 ## Inline-Elemente
 

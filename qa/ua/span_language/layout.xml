@@ -1,0 +1,29 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- A Span gets its own element with /Lang if its language differs
+	     from the language of the surrounding paragraph, also when it is
+	     the language of the document -->
+	<Options mainlanguage="Spanish" />
+	<PDFOptions format="PDF/UA" />
+	<Trace dump-structtree="yes" />
+	<Pageformat height="10cm" width="10cm" />
+	<StructureElement role="Document" id="doc" />
+	<Record element="data">
+		<Output>
+			<Text language="en-US">
+				<Paragraph role="H1">
+					<Span language="es"><Value>Prólogo</Value></Span>
+					<Value> at AionianBible.org</Value>
+				</Paragraph>
+				<Paragraph role="P" language="es">
+					<Value>Hola </Value>
+					<Span language="en-US"><Value>hello</Value></Span>
+					<Value> amigos</Value>
+				</Paragraph>
+				<Paragraph role="P">
+					<Value>same language </Value>
+					<Span language="en-US"><Value>no element</Value></Span>
+				</Paragraph>
+			</Text>
+		</Output>
+	</Record>
+</Layout>

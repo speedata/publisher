@@ -338,6 +338,11 @@ M.defaultlanguage = 0
 ---@type integer?
 M.current_languagecode = nil
 
+-- PDF/UA: the language of the structure element (Paragraph or Span) whose
+-- contents are being dispatched. nil outside of these.
+---@type integer?
+M.current_element_languagecode = nil
+
 -- Start page
 ---@type number
 M.current_pagenumber = 1

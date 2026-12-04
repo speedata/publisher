@@ -107,7 +107,7 @@ To give several paragraphs the same language, set `language` on the surrounding 
 
 Besides the languages listed under [`<Options>`]({{< relref "/reference/commands/options" >}}), `language` and `mainlanguage` accept any language code in BCP 47 form, also with a script or region, for example `ckb`, `ur-Arab` or `sr-Latn`. The Publisher writes the code to the PDF as it is. For a language without hyphenation patterns, the text is not hyphenated, and the Publisher shows a warning.
 
-A word or a passage within a paragraph gets its own language with `<Span>`, for example `<Span language="el">`. In PDF/UA mode, a span in a language other than the main language becomes a structure element of its own (role `Span`) with the language. The font must contain the letters of that language.
+A word or a passage within a paragraph gets its own language with `<Span>`, for example `<Span language="el">`. In PDF/UA mode, a span in a language other than the language of its paragraph becomes a structure element of its own (role `Span`) with the language. This also applies to the main language: in an English paragraph within a Spanish document, `<Span language="es">` is marked as Spanish. The font must contain the letters of that language.
 
 ## Inline elements
 
