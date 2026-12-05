@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document>
+  <P page="1">
+    <MCID>0</MCID>
+    <Span page="1" lang="en-US">
+      <MCID>1</MCID>
+    </Span>
+    <Link page="1" lang="en-US">
+      <MCID>2</MCID>
+    </Link>
+  </P>
+  <P page="1">
+    <Span page="1" lang="en-US">
+      <MCID>3</MCID>
+    </Span>
+    <Span page="1">
+      <MCID>4</MCID>
+    </Span>
+  </P>
+</Document>

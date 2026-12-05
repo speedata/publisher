@@ -1,0 +1,29 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- Inline elements are children of the paragraph, also when one is
+	     inside the other. A link (or Span) inside a Span in another
+	     language gets /Lang if its language differs from the paragraph's. -->
+	<Options mainlanguage="German" />
+	<PDFOptions format="PDF/UA" title="Link in a Span" />
+	<Trace dump-structtree="yes" />
+	<Pageformat height="5cm" width="10cm" />
+	<StructureElement role="Document" id="doc" />
+	<Record element="data">
+		<Output>
+			<Text>
+				<Paragraph role="P">
+					<Value>Siehe </Value>
+					<Span language="en-US">
+						<Value>the </Value>
+						<A href="https://example.com" description="English description"><Value>English site</Value></A>
+					</Span>
+				</Paragraph>
+				<Paragraph role="P">
+					<Span language="en-US">
+						<Value>English </Value>
+						<Span language="German"><Value>deutsch</Value></Span>
+					</Span>
+				</Paragraph>
+			</Text>
+		</Output>
+	</Record>
+</Layout>

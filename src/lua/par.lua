@@ -336,7 +336,14 @@ local function flatten(self, items, options, data)
                     -- A new structure element (such as a Span) starts. It
                     -- inherits the language of the surrounding element, so it
                     -- needs /Lang if its own language is different.
-                    new_options.parentlanguagecode = options.role and options.languagecode or nil
+                    if options.parent == 0 then
+                        -- Inline elements (Span, Link) are children of the
+                        -- paragraph, also when one is inside the other, so
+                        -- the language to compare with is the paragraph's.
+                        new_options.parentlanguagecode = options.parentlanguagecode
+                    else
+                        new_options.parentlanguagecode = options.role and options.languagecode or nil
+                    end
                 end
                 for key, value in next, o, nil do
                     new_options[key] = value
