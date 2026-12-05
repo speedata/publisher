@@ -5973,6 +5973,15 @@
         <para>Versuche Bildumrisse zu laden. Voreinstellung ist nein.</para>
       </description>
     </attribute>
+    <attribute en="language" optional="yes" allowxpath="yes" since="5.9.42">
+      <description xml:lang="en">
+        <para>Name of the language of the description (attribute <tt>description</tt>) in PDF/UA documents, for example when the alternative text is English in a document in another language. Screen readers then read the description in this language.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Name der Sprache der Beschreibung (Attribut <tt>description</tt>) in PDF/UA-Dokumenten, zum Beispiel wenn der Alternativtext in einem anderssprachigen Dokument englisch ist. Bildschirmlesegeräte lesen die Beschreibung dann in dieser Sprache vor.</para>
+      </description>
+      <referenceattribute name="languages" />
+    </attribute>
     <attribute en="parent" optional="yes" since="4.19.8" type="text">
       <description xml:lang="en">
         <para>The id of the parent structure element for tagged PDF</para>

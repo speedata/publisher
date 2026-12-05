@@ -1,0 +1,18 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- The language of an image description: /Lang of the Figure
+	     element, which applies to its /Alt text. The second image has
+	     no language and inherits the document language. -->
+	<Options mainlanguage="Arabic" />
+	<PDFOptions format="PDF/UA" title="Image language" />
+	<Trace dump-structtree="yes" />
+	<Pageformat height="5cm" width="10cm" />
+	<StructureElement role="Document" id="doc" />
+	<Record element="data">
+		<PlaceObject column="1" row="1">
+			<Image file="_samplea.pdf" width="3" description="Adam and Eve expelled from Eden" language="en-US" />
+		</PlaceObject>
+		<PlaceObject column="5" row="1">
+			<Image file="_samplea.pdf" width="3" description="صورة" />
+		</PlaceObject>
+	</Record>
+</Layout>

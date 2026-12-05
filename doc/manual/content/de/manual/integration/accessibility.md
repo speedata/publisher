@@ -127,6 +127,8 @@ Eine [`<Initial>`]({{< relref "/reference/commands/initial" >}}) gehört zum Abs
 
 Bilder sollten mit einer Beschreibung versehen werden, damit diese in der Hierarchie anstelle des Bildes erscheint. Bei Absätzen ist es auch möglich, den »echten Text« (actual text) einzufügen. Dieser wird in der Hierarchie anstelle des Textes innerhalb von `<Value>` angezeigt.
 
+Die Beschreibung eines Bildes hat die Sprache des Dokuments. Ist sie in einer anderen Sprache verfasst, gibt man die Sprache mit dem Attribut `language` von `<Image>` an, zum Beispiel `<Image description="Adam and Eve expelled from Eden" language="en-US" …/>` in einem arabischen Dokument. Bildschirmlesegeräte lesen die Beschreibung dann mit einer Stimme für diese Sprache vor. Die Beschreibung eines Links (`<A description="…">`) hat die Sprache des Linktextes.
+
 ## Aus dem Beispiele-Repository
 
 Dieses Layout ist auch im [Beispiele-Repository](https://github.com/speedata/examples/tree/master/accessibility) zu finden und erstellt ein PDF/UA konformes PDF, das den Ansprüchen für die Barrierefreiheit genügt. Unterhalb der obersten Ebene Document gibt es einen Abschnitt Sect, das eine Überschrift, einen Absatz ohne Besonderheiten und einen Absatz mit einem Hyperlink sowie eine Abbildung enthält.

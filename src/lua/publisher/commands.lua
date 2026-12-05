@@ -2529,6 +2529,7 @@ function commands.image(layoutxml, dataxml)
     local height = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "height", "string")
     local imageshape = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "imageshape", "boolean", false)
     local imagetype = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "imagetype", "string")
+    local language_name = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "language", "string")
     local margin_bottom = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "margin-bottom", "length_sp")
     local margin_left = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "margin-left", "length_sp")
     local margin_right = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "margin-right", "length_sp")
@@ -2837,6 +2838,12 @@ function commands.image(layoutxml, dataxml)
         publisher.rolecounter = publisher.rolecounter + 1
         publisher.attribute_helpers.setprop(imagenode, "rolecounter", publisher.rolecounter)
         publisher.attribute_helpers.setprop(imagenode, "alttext", description)
+        -- The language of the description. A figure has no text of its
+        -- own, so /Lang of the element applies to /Alt only.
+        if language_name then
+            local langtag = publisher.nodes.langtag(publisher.language.get_languagecode(language_name))
+            publisher.attribute_helpers.setprop(imagenode, "langtag", langtag)
+        end
     end
 
     if opacity then

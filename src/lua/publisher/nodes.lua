@@ -2498,6 +2498,14 @@ function M.words_by_cluster(cluster, lang)
     return wordat, words
 end
 
+-- BCP 47 tag of a language, nil if it is unknown.
+---@param languagecode? integer
+---@return string?
+function M.langtag(languagecode)
+    local l = languagecode and publisher.languages_id_lang[languagecode]
+    return l and l.locale and publisher.language.bcp47(l.locale)
+end
+
 -- BCP 47 tag of a language, nil if it is unknown or the same as the
 -- inherited language: the language of the parent element, if given,
 -- otherwise the language of the document (the catalog /Lang).
@@ -2505,10 +2513,7 @@ end
 ---@param parentcode? integer
 ---@return string?
 function M.wordlanguage(languagecode, parentcode)
-    local function tag(code)
-        local l = code and publisher.languages_id_lang[code]
-        return l and l.locale and publisher.language.bcp47(l.locale)
-    end
+    local tag = M.langtag
     local t = tag(languagecode)
     if t and t ~= tag(parentcode or publisher.defaultlanguage) then
         return t

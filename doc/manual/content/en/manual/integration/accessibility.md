@@ -128,6 +128,8 @@ An [`<Initial>`]({{< relref "/reference/commands/initial" >}}) is part of the pa
 
 Images should be provided with a description so that this appears in the hierarchy instead of the image. For paragraphs, it is also possible to insert the ‘real text’ (actual text). This is displayed in the hierarchy instead of the text within `<Value>`.
 
+The description of an image has the language of the document. If it is in another language, give the language with the attribute `language` of `<Image>`, for example `<Image description="Adam and Eve expelled from Eden" language="en-US" …/>` in an Arabic document. Screen readers then read the description with a voice for this language. The description of a link (`<A description="…">`) has the language of the link text.
+
 ## From the examples repository
 
 This layout can also be found in the [examples repository](https://github.com/speedata/examples/tree/master/accessibility) and creates a PDF/UA-compliant PDF that fulfils the requirements for accessibility. Below the top level Document there is a section Sect, which contains a heading, a paragraph without special features and a paragraph with a hyperlink, as well as an image.
