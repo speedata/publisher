@@ -1,0 +1,24 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- Two Spans (or two links) directly next to each other are two
+	     structure elements, each with its own language -->
+	<Options mainlanguage="German" />
+	<PDFOptions format="PDF/UA" title="Adjacent spans" />
+	<Trace dump-structtree="yes" />
+	<Pageformat height="5cm" width="10cm" />
+	<StructureElement role="Document" id="doc" />
+	<Record element="data">
+		<Output>
+			<Text>
+				<Paragraph role="P">
+					<Value>Verzeichnis: </Value>
+					<Span language="en-US"><Value>Illustrations</Value></Span>
+					<Span language="fr"><Value>, Doré</Value></Span>
+				</Paragraph>
+				<Paragraph role="P">
+					<A href="https://example.com/a"><Value>LinkA</Value></A>
+					<A href="https://example.com/b"><Value>LinkB</Value></A>
+				</Paragraph>
+			</Text>
+		</Output>
+	</Record>
+</Layout>

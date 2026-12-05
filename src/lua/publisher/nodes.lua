@@ -130,7 +130,7 @@ function M.insert_nonmoving_whatsits(head, parent, blockinline, curx, cury, page
         return {}
     end
     local fun
-    local prev_hyperlink, prev_fgcolor, prev_role
+    local prev_hyperlink, prev_fgcolor, prev_role, prev_rc
     local nonextnode = false
     local role_closed = false
     local linklevel = 0
@@ -303,9 +303,10 @@ function M.insert_nonmoving_whatsits(head, parent, blockinline, curx, cury, page
                     -- The marked content ends here. Text after a box (an
                     -- inline image or form field) starts a new one.
                     role_closed = true
-                elseif role ~= prev_role then
+                elseif role ~= prev_role or (role and rc ~= prev_rc) then
                     -- 1: role nil and prev_role != nil
-                    -- 2: role val and prev_role diff val
+                    -- 2: role val and prev_role diff val, or the same role
+                    --    for a new element (two adjacent Spans)
                     -- 3: role val and prev_role nil
                     if role == nil and prev_role then
                         -- 1
@@ -505,8 +506,10 @@ function M.insert_nonmoving_whatsits(head, parent, blockinline, curx, cury, page
                     parent.head = node_insert_before(parent.head, head, bdc)
                 end
                 prev_role = role
+                prev_rc = rc
                 if role_closed then
                     prev_role = nil
+                    prev_rc = nil
                     role_closed = false
                 end
 
