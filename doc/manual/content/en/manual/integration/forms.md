@@ -4,7 +4,7 @@ weight: 80
 type: docs
 ---
 
-The publisher creates fillable PDF forms: text fields, check boxes, radio buttons and choice fields. The recipient fills in the PDF in an ordinary PDF viewer, saves it and sends it back. The values can then be read out automatically with tools such as `pdfcpu` or `pdftk`.
+The publisher creates fillable PDF forms: text fields, check boxes, radio buttons, choice fields and signature fields. The recipient fills in the PDF in an ordinary PDF viewer, saves it and sends it back. The values can then be read out automatically with tools such as `pdfcpu` or `pdftk`.
 
 The advantage over a form built by hand lies in the data: fields are prefilled from the data, their number follows the data (one row per article), and the field names can be chosen so that the returned values can be assigned to the records again. A complete example with evaluation is shown in the recipe [Order form from the data]({{< relref "/howto/orderform" >}}).
 
@@ -18,6 +18,7 @@ All fields are created with [`<Formfield>`]({{< relref "/reference/commands/form
 | `checkbox` | Check box | `value` (default `Yes`) or `Off` |
 | `radio` | Radio button; buttons with the same name form a group | `value` of the selected button or `Off` |
 | `choice` | Combo box, with `editable="yes"` with free input, with `list="yes"` list box | `value` of the selected entry |
+| `signature` | Signature field for signing digitally (see [below](#signature-fields)) | the signature |
 
 The entries of a choice field are given in [`<Option>`]({{< relref "/reference/commands/option" >}}), preferably from the data:
 
@@ -52,9 +53,9 @@ A field can stand in three places:
 
 * **In a paragraph**, like a word in the text. The baseline of the field's text is the baseline of the paragraph. If the field is higher than the line distance, the line becomes higher.
 * **In `<PlaceObject>`**, with `width` and `height` in grid cells or as lengths.
-* **Directly in `<Td>`.** A text field or choice field without `width` fills the width of the cell, without `height` its height. For the column width, the field counts with `minwidth` (default: twice the font size); fixed widths are given in `<Columns>` as usual. Check boxes and radio buttons do not fill the cell, they follow `align` and `valign` of the cell.
+* **Directly in `<Td>`.** A text field, choice field or signature field without `width` fills the width of the cell, without `height` its height. For the column width, the field counts with `minwidth` (default: twice the font size); fixed widths are given in `<Columns>` as usual. Check boxes and radio buttons do not fill the cell, they follow `align` and `valign` of the cell.
 
-Without settings, a text field is ten times as wide and one and a half times as high as the font size, a multi line text field is three lines high, a list box as high as up to five entries, and a check box or radio button as large as the font size. Some viewers place the text too low when editing fields that are hardly higher than the font; one and a half times the font size is a good minimum.
+Without settings, a text field is ten times as wide and one and a half times as high as the font size, a multi line text field is three lines high, a list box as high as up to five entries, a check box or radio button as large as the font size, and a signature field 15 times as wide and four times as high as the font size. Some viewers place the text too low when editing fields that are hardly higher than the font; one and a half times the font size is a good minimum.
 
 Label and field in the same paragraph are on the same baseline. In separate table cells this is not exactly the case, because the field centers its text vertically with the dimensions of the font, while the paragraph uses its line distance. For clean lines, put label and field into one paragraph and align the fields with a tab stop.
 
@@ -72,7 +73,7 @@ Without further settings, a field has neither a border nor a background; viewers
 
 The sides of the border can be set individually; `solid`, `dashed` and `dotted` are drawn. Radio buttons are round, check boxes get a cross, both in the text color.
 
-Border and background of text fields and choice fields are visible on the screen only. They are left out when printing, only the text filled in is printed: on paper, the filled in form looks like a paper form someone has written on. For this, border and background are in an annotation of their own below the field. It is marked as not printable and also belongs to an optional content group that is off for printing, because not every viewer respects both. Check boxes and radio buttons keep their border in print. PDF/A and PDF/UA allow neither annotations that are not printed nor switching the group when printing; there, border and background are printed as well.
+Border and background of text fields and choice fields are visible on the screen only. They are left out when printing, only the text filled in is printed: on paper, the filled in form looks like a paper form someone has written on. For this, border and background are in an annotation of their own below the field. It is marked as not printable and also belongs to an optional content group that is off for printing, because not every viewer respects both. Check boxes, radio buttons and signature fields keep their border in print. Forms with a signature field have no such group (see [Signature fields](#signature-fields)). PDF/A and PDF/UA allow neither annotations that are not printed nor switching the group when printing; there, border and background are printed as well.
 
 The publisher sets the appearance when the file is opened, with the font of the surrounding text (or the one given in `fontfamily`) and with all typesetting features. When editing, the viewer redraws the field. For this, it needs a font in the PDF that contains all characters someone might type:
 
@@ -100,6 +101,30 @@ A value that is printed as normal text, such as an invoice number, can be read o
   <Formfield name="invoice" value="{@invoice}" readonly="yes" hidden="yes"/>
 </Paragraph>
 ```
+
+## Signature fields
+
+`type="signature"` creates an empty field in which the recipient signs the document digitally. The PDF viewer does the signing: it asks for a certificate (a "digital ID"), computes a checksum of the whole file, signs it with the private key and appends the result to the file as an update. The original bytes stay unchanged, and the viewer detects later changes when it verifies the signature.
+
+```xml
+<Paragraph>
+  <Value>Signature: </Value>
+  <Formfield type="signature" name="signature.customer"
+             tooltip="Signature of the customer"
+             lock="order.name order.quantity"/>
+</Paragraph>
+```
+
+* Unlike with text fields, the border and background of a signature field are printed. A line with `border-bottom`, for example, shows on paper where to sign by hand. When signing, the viewer replaces the appearance with its own, usually with name and date.
+* `lock` determines which fields can no longer be changed after signing: `all` locks all fields, otherwise it contains the full field names, separated by spaces. Without `lock`, the fields remain editable; the viewer then shows that the document was changed after signing.
+* A form can have several signature fields, for example for the customer and the approval. Each signature is appended as an update of its own, the earlier ones remain valid.
+* A signature field has no `value` and cannot be `shared`.
+
+Programs that sign digitally include Adobe Acrobat and Reader, Foxit, PDF-XChange, Okular and LibreOffice, on the command line for example `pdfsig` from Poppler (`pdfsig -nick <certificate> -sign <fieldname> form.pdf signed.pdf`) and pyHanko. `pdfsig signed.pdf` lists the signatures and whether they are valid. Preview (macOS) and the browsers do not create digital signatures; Preview only puts an image of the signature on the page.
+
+Whether a viewer trusts the signature depends on the certificate, not on the form: with a self-signed certificate the signature is technically valid, but the identity of the signer is "unknown".
+
+Before signing, Acrobat checks whether anything in the document can change its appearance later, and otherwise shows an "Appearance Integrity Report". The trigger would be the optional content group that hides the border and background of text fields and choice fields when printing (see [Appearance](#appearance)). So a form with a signature field does not get this group. Acrobat then prints the border and background, the other viewers do not. If the signature field is on a later page than other fields, the publisher learns about it only in the first run and warns; from the second run on (for example with `--runs 2`) the form is fine. Fonts that are not embedded also cause a message: with `fontfamily` on all text fields and choice fields, the form contains none.
 
 ## PDF/UA, PDF/A and PDF/X
 
@@ -130,5 +155,6 @@ Repair files saved by Preview with `qpdf file.pdf repaired.pdf` before reading t
 
 * JavaScript in the form: calculations, validation and number formats while typing.
 * Buttons to submit or reset the form.
-* Signature fields and multiple selection in list boxes.
+* Multiple selection in list boxes.
+* Signing by the publisher itself. The viewer or a tool such as `pdfsig` does that.
 * Form fields from HTML (`<input>`, `<select>`).

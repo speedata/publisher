@@ -1584,6 +1584,8 @@ function M.initialize_luatex_and_generate_pdf()
                 elseif mt[".__local_name"] == "lastpage" then
                     M.data.vars["_lastpage"] = attributes.page
                     M.expected_pages = tonumber(attributes.page)
+                elseif mt[".__local_name"] == "formsignature" then
+                    formfields.expect_signature()
                 end
             end
         end
@@ -2035,6 +2037,10 @@ function M.initialize_luatex_and_generate_pdf()
     file:write("<marker>\n")
     file:write(table.concat(tab, "\n"))
     file:write(string.format("\n <lastpage page='%d' />", lastpage))
+    if formfields.has_signature() then
+        -- the next run draws the field decoration without optional content
+        file:write("\n <formsignature />")
+    end
     file:write("\n</marker>")
     file:close()
     if M.has_pro_error then

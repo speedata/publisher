@@ -4518,17 +4518,19 @@
   -->
   <command en="Formfield" css="formfield" since="5.9.40">
     <description xml:lang="en">
-      <para>Creates a form field that can be filled in with a PDF viewer: a text field, a check box, a radio button or a choice field (combo box or list box). The field can stand in a paragraph (like an image in the text), in <cmd name="PlaceObject"/> or directly in <cmd name="Td"/>. In a table cell, a text field or choice field without <tt>width</tt> fills the width of the cell, and without <tt>height</tt> its height.</para>
+      <para>Creates a form field that can be filled in with a PDF viewer: a text field, a check box, a radio button, a choice field (combo box or list box) or a signature field. The field can stand in a paragraph (like an image in the text), in <cmd name="PlaceObject"/> or directly in <cmd name="Td"/>. In a table cell, a text field, choice field or signature field without <tt>width</tt> fills the width of the cell, and without <tt>height</tt> its height.</para>
       <para>The field name is required. Dots in the name build a hierarchy (<tt>order.item.4711.quantity</tt>), as the tools for reading the form data return it. A name can be used only once, unless the field has <tt>shared="yes"</tt>. Radio buttons with the same name form a group, of which only one can be selected; each button needs its own <tt>value</tt>.</para>
       <para>The entries of a choice field are given with <cmd name="Option"/>, also from the data with <cmd name="ForAll"/> or <cmd name="Loop"/>.</para>
-      <para>Without CSS or attributes, a field has neither a border nor a background. Border and background of text fields and choice fields are visible on the screen only, they are not printed, so a printed form looks like a paper form with the values filled in (except in PDF/A and PDF/UA, which do not allow this). The publisher draws the initial appearance of the field with the font of the surrounding text. While editing, the PDF viewer draws the field itself, with Helvetica or, if <tt>fontfamily</tt> is given, with the regular font of that family, which is then embedded completely.</para>
+      <para>A signature field is an empty field in which the recipient signs the document digitally with a PDF viewer (with a certificate). The publisher creates only the field; it does not sign.</para>
+      <para>Without CSS or attributes, a field has neither a border nor a background. Border and background of text fields and choice fields are visible on the screen only, they are not printed, so a printed form looks like a paper form with the values filled in (except in PDF/A and PDF/UA, which do not allow this, and in Adobe Acrobat for forms with a signature field, see the manual). The publisher draws the initial appearance of the field with the font of the surrounding text. While editing, the PDF viewer draws the field itself, with Helvetica or, if <tt>fontfamily</tt> is given, with the regular font of that family, which is then embedded completely.</para>
       <para>In PDF/UA, every field becomes a structure element <tt>Form</tt> in the paragraph or table cell around it. PDF/X does not allow form fields: the publisher outputs only their initial appearance, with a warning.</para>
     </description>
     <description xml:lang="de">
-      <para>Erzeugt ein Formularfeld, das sich in einem PDF-Viewer ausfüllen lässt: ein Textfeld, ein Ankreuzfeld (Checkbox), ein Optionsfeld (Radiobutton) oder ein Auswahlfeld (Combobox oder Listenfeld). Das Feld kann in einem Absatz stehen (wie ein Bild im Text), in <cmd name="PlaceObject"/> oder direkt in <cmd name="Td"/>. In einer Tabellenzelle füllt ein Text- oder Auswahlfeld ohne <tt>width</tt> die Breite der Zelle aus, ohne <tt>height</tt> ihre Höhe.</para>
+      <para>Erzeugt ein Formularfeld, das sich in einem PDF-Viewer ausfüllen lässt: ein Textfeld, ein Ankreuzfeld (Checkbox), ein Optionsfeld (Radiobutton), ein Auswahlfeld (Combobox oder Listenfeld) oder ein Signaturfeld. Das Feld kann in einem Absatz stehen (wie ein Bild im Text), in <cmd name="PlaceObject"/> oder direkt in <cmd name="Td"/>. In einer Tabellenzelle füllt ein Text-, Auswahl- oder Signaturfeld ohne <tt>width</tt> die Breite der Zelle aus, ohne <tt>height</tt> ihre Höhe.</para>
       <para>Der Feldname ist Pflicht. Punkte im Namen bilden eine Hierarchie (<tt>bestellung.artikel.4711.menge</tt>), so wie sie die Werkzeuge zum Auslesen der Formulardaten liefern. Ein Name darf nur einmal vorkommen, außer das Feld hat <tt>shared="yes"</tt>. Radiobuttons mit demselben Namen bilden eine Gruppe, von der nur einer ausgewählt sein kann; jeder Knopf braucht einen eigenen <tt>value</tt>.</para>
       <para>Die Einträge eines Auswahlfelds werden mit <cmd name="Option"/> angegeben, auch aus den Daten mit <cmd name="ForAll"/> oder <cmd name="Loop"/>.</para>
-      <para>Ohne CSS oder Attribute hat ein Feld weder Rahmen noch Hintergrund. Rahmen und Hintergrund von Text- und Auswahlfeldern sind nur am Bildschirm sichtbar und werden nicht gedruckt; ein gedrucktes Formular sieht so aus wie ein Papierformular mit den eingetragenen Werten (außer in PDF/A und PDF/UA, die das nicht erlauben). Das Startaussehen des Felds setzt der Publisher mit der Schrift des umgebenden Texts. Beim Bearbeiten zeichnet der PDF-Viewer das Feld selbst, mit Helvetica oder, wenn <tt>fontfamily</tt> angegeben ist, mit der normalen Schrift dieser Familie, die dafür vollständig eingebettet wird.</para>
+      <para>Ein Signaturfeld ist ein leeres Feld, in dem der Empfänger das Dokument mit einem PDF-Viewer digital unterschreibt (mit einem Zertifikat). Der Publisher erzeugt nur das Feld, er unterschreibt nicht selbst.</para>
+      <para>Ohne CSS oder Attribute hat ein Feld weder Rahmen noch Hintergrund. Rahmen und Hintergrund von Text- und Auswahlfeldern sind nur am Bildschirm sichtbar und werden nicht gedruckt; ein gedrucktes Formular sieht so aus wie ein Papierformular mit den eingetragenen Werten (außer in PDF/A und PDF/UA, die das nicht erlauben, und in Adobe Acrobat bei Formularen mit Signaturfeld, siehe Handbuch). Das Startaussehen des Felds setzt der Publisher mit der Schrift des umgebenden Texts. Beim Bearbeiten zeichnet der PDF-Viewer das Feld selbst, mit Helvetica oder, wenn <tt>fontfamily</tt> angegeben ist, mit der normalen Schrift dieser Familie, die dafür vollständig eingebettet wird.</para>
       <para>In PDF/UA wird jedes Feld zu einem Strukturelement <tt>Form</tt> im umgebenden Absatz bzw. in der Tabellenzelle. PDF/X erlaubt keine Formularfelder: Der Publisher gibt dann nur ihr Startaussehen aus, mit einer Warnung.</para>
     </description>
     <childelements>
@@ -4616,10 +4618,10 @@
     </attribute>
     <attribute en="height" type="numberorlength" optional="yes" allowxpath="yes">
       <description xml:lang="en">
-        <para>Height of the field (in grid cells or as a length). Default for a text field: 1.5 times the font size, for a multi line text field three lines, for a list box up to five entries, for a check box and a radio button the font size.</para>
+        <para>Height of the field (in grid cells or as a length). Default for a text field: 1.5 times the font size, for a multi line text field three lines, for a list box up to five entries, for a check box and a radio button the font size, for a signature field four times the font size.</para>
       </description>
       <description xml:lang="de">
-        <para>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße.</para>
+        <para>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße, für ein Signaturfeld das Vierfache der Schriftgröße.</para>
       </description>
     </attribute>
     <attribute en="hidden" type="boolean" optional="yes" allowxpath="yes">
@@ -4646,6 +4648,14 @@
         <para>Bei einem Auswahlfeld: die Einträge als Listenfeld zeigen statt als Combobox (Klappliste). Voreinstellung: <tt>no</tt>.</para>
       </description>
     </attribute>
+    <attribute en="lock" type="text" optional="yes" allowxpath="yes">
+      <description xml:lang="en">
+        <para>For a signature field: which fields can no longer be changed after signing. <tt>all</tt> locks all fields of the form, otherwise a list of full field names (such as <tt>order.quantity</tt>) separated by spaces. Without this attribute, the fields remain editable; the viewer then shows changes made after signing.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Bei einem Signaturfeld: welche Felder sich nach dem Unterschreiben nicht mehr ändern lassen. <tt>all</tt> sperrt alle Felder des Formulars, sonst eine Liste voller Feldnamen (etwa <tt>bestellung.menge</tt>), getrennt durch Leerzeichen. Ohne dieses Attribut bleiben die Felder änderbar; der Viewer zeigt dann Änderungen nach dem Unterschreiben an.</para>
+      </description>
+    </attribute>
     <attribute en="maxlength" type="number" optional="yes" allowxpath="yes">
       <description xml:lang="en">
         <para>For a text field: the maximum number of characters that can be entered.</para>
@@ -4656,10 +4666,10 @@
     </attribute>
     <attribute en="minwidth" type="length" optional="yes" allowxpath="yes">
       <description xml:lang="en">
-        <para>For a text field or choice field that fills a table cell: the width the column needs at least. Default: twice the font size.</para>
+        <para>For a text field, choice field or signature field that fills a table cell: the width the column needs at least. Default: twice the font size.</para>
       </description>
       <description xml:lang="de">
-        <para>Bei einem Text- oder Auswahlfeld, das eine Tabellenzelle ausfüllt: die Breite, die die Spalte mindestens braucht. Voreinstellung: das Doppelte der Schriftgröße.</para>
+        <para>Bei einem Text-, Auswahl- oder Signaturfeld, das eine Tabellenzelle ausfüllt: die Breite, die die Spalte mindestens braucht. Voreinstellung: das Doppelte der Schriftgröße.</para>
       </description>
     </attribute>
     <attribute en="multiline" type="boolean" optional="yes" allowxpath="yes">
@@ -4757,6 +4767,14 @@
           <para>Ein Auswahlfeld mit den Einträgen aus <cmd name="Option"/>: eine Combobox oder mit <tt>list="yes"</tt> ein Listenfeld.</para>
         </description>
       </choice>
+      <choice en="signature">
+        <description xml:lang="en">
+          <para>A signature field. Its border and background are also printed, so that the place for a handwritten signature stays visible on paper.</para>
+        </description>
+        <description xml:lang="de">
+          <para>Ein Signaturfeld. Rahmen und Hintergrund werden auch gedruckt, damit auf Papier sichtbar bleibt, wo von Hand unterschrieben wird.</para>
+        </description>
+      </choice>
     </attribute>
     <attribute en="value" type="text" optional="yes" allowxpath="yes">
       <description xml:lang="en">
@@ -4768,10 +4786,10 @@
     </attribute>
     <attribute en="width" type="numberorlength" optional="yes" allowxpath="yes">
       <description xml:lang="en">
-        <para>Width of the field (in grid cells or as a length). Default for a text field: ten times the font size, directly in a table cell the width of the cell. Check boxes and radio buttons are square unless <tt>height</tt> is given.</para>
+        <para>Width of the field (in grid cells or as a length). Default for a text field: ten times the font size, for a signature field 15 times the font size, directly in a table cell the width of the cell. Check boxes and radio buttons are square unless <tt>height</tt> is given.</para>
       </description>
       <description xml:lang="de">
-        <para>Breite des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das Zehnfache der Schriftgröße, direkt in einer Tabellenzelle die Breite der Zelle. Checkboxen und Radiobuttons sind quadratisch, außer <tt>height</tt> ist angegeben.</para>
+        <para>Breite des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das Zehnfache der Schriftgröße, für ein Signaturfeld das 15-Fache, direkt in einer Tabellenzelle die Breite der Zelle. Checkboxen und Radiobuttons sind quadratisch, außer <tt>height</tt> ist angegeben.</para>
       </description>
     </attribute>
     <example xml:lang="en">

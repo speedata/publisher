@@ -2248,10 +2248,11 @@
    </define>
    <define name="e_Formfield">
       <element name="Formfield">
-         <a:documentation>Erzeugt ein Formularfeld, das sich in einem PDF-Viewer ausfüllen lässt: ein Textfeld, ein Ankreuzfeld (Checkbox), ein Optionsfeld (Radiobutton) oder ein Auswahlfeld (Combobox oder Listenfeld). Das Feld kann in einem Absatz stehen (wie ein Bild im Text), in PlaceObject oder direkt in Td. In einer Tabellenzelle füllt ein Text- oder Auswahlfeld ohne width die Breite der Zelle aus, ohne height ihre Höhe.
+         <a:documentation>Erzeugt ein Formularfeld, das sich in einem PDF-Viewer ausfüllen lässt: ein Textfeld, ein Ankreuzfeld (Checkbox), ein Optionsfeld (Radiobutton), ein Auswahlfeld (Combobox oder Listenfeld) oder ein Signaturfeld. Das Feld kann in einem Absatz stehen (wie ein Bild im Text), in PlaceObject oder direkt in Td. In einer Tabellenzelle füllt ein Text-, Auswahl- oder Signaturfeld ohne width die Breite der Zelle aus, ohne height ihre Höhe.
       Der Feldname ist Pflicht. Punkte im Namen bilden eine Hierarchie (bestellung.artikel.4711.menge), so wie sie die Werkzeuge zum Auslesen der Formulardaten liefern. Ein Name darf nur einmal vorkommen, außer das Feld hat shared=&#34;yes&#34;. Radiobuttons mit demselben Namen bilden eine Gruppe, von der nur einer ausgewählt sein kann; jeder Knopf braucht einen eigenen value.
       Die Einträge eines Auswahlfelds werden mit Option angegeben, auch aus den Daten mit ForAll oder Loop.
-      Ohne CSS oder Attribute hat ein Feld weder Rahmen noch Hintergrund. Rahmen und Hintergrund von Text- und Auswahlfeldern sind nur am Bildschirm sichtbar und werden nicht gedruckt; ein gedrucktes Formular sieht so aus wie ein Papierformular mit den eingetragenen Werten (außer in PDF/A und PDF/UA, die das nicht erlauben). Das Startaussehen des Felds setzt der Publisher mit der Schrift des umgebenden Texts. Beim Bearbeiten zeichnet der PDF-Viewer das Feld selbst, mit Helvetica oder, wenn fontfamily angegeben ist, mit der normalen Schrift dieser Familie, die dafür vollständig eingebettet wird.
+      Ein Signaturfeld ist ein leeres Feld, in dem der Empfänger das Dokument mit einem PDF-Viewer digital unterschreibt (mit einem Zertifikat). Der Publisher erzeugt nur das Feld, er unterschreibt nicht selbst.
+      Ohne CSS oder Attribute hat ein Feld weder Rahmen noch Hintergrund. Rahmen und Hintergrund von Text- und Auswahlfeldern sind nur am Bildschirm sichtbar und werden nicht gedruckt; ein gedrucktes Formular sieht so aus wie ein Papierformular mit den eingetragenen Werten (außer in PDF/A und PDF/UA, die das nicht erlauben, und in Adobe Acrobat bei Formularen mit Signaturfeld, siehe Handbuch). Das Startaussehen des Felds setzt der Publisher mit der Schrift des umgebenden Texts. Beim Bearbeiten zeichnet der PDF-Viewer das Feld selbst, mit Helvetica oder, wenn fontfamily angegeben ist, mit der normalen Schrift dieser Familie, die dafür vollständig eingebettet wird.
       In PDF/UA wird jedes Feld zu einem Strukturelement Form im umgebenden Absatz bzw. in der Tabellenzelle. PDF/X erlaubt keine Formularfelder: Der Publisher gibt dann nur ihr Startaussehen aus, mit einer Warnung.</a:documentation>
          <lsp:doc href="https://doc.speedata.de/publisher/de/reference/commands/formfield/"></lsp:doc>
          <interleave>
@@ -2321,7 +2322,7 @@
                </optional>
                <optional>
                   <attribute name="height">
-                     <a:documentation>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße.</a:documentation>
+                     <a:documentation>Höhe des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das 1,5-Fache der Schriftgröße, für ein mehrzeiliges Textfeld drei Zeilen, für ein Listenfeld bis zu fünf Einträge, für Checkbox und Radiobutton die Schriftgröße, für ein Signaturfeld das Vierfache der Schriftgröße.</a:documentation>
                   </attribute>
                </optional>
                <optional>
@@ -2354,13 +2355,18 @@
                   </attribute>
                </optional>
                <optional>
+                  <attribute name="lock">
+                     <a:documentation>Bei einem Signaturfeld: welche Felder sich nach dem Unterschreiben nicht mehr ändern lassen. all sperrt alle Felder des Formulars, sonst eine Liste voller Feldnamen (etwa bestellung.menge), getrennt durch Leerzeichen. Ohne dieses Attribut bleiben die Felder änderbar; der Viewer zeigt dann Änderungen nach dem Unterschreiben an.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
                   <attribute name="maxlength">
                      <a:documentation>Bei einem Textfeld: die höchste Anzahl an Zeichen, die sich eingeben lassen.</a:documentation>
                   </attribute>
                </optional>
                <optional>
                   <attribute name="minwidth">
-                     <a:documentation>Bei einem Text- oder Auswahlfeld, das eine Tabellenzelle ausfüllt: die Breite, die die Spalte mindestens braucht. Voreinstellung: das Doppelte der Schriftgröße.</a:documentation>
+                     <a:documentation>Bei einem Text-, Auswahl- oder Signaturfeld, das eine Tabellenzelle ausfüllt: die Breite, die die Spalte mindestens braucht. Voreinstellung: das Doppelte der Schriftgröße.</a:documentation>
                   </attribute>
                </optional>
                <optional>
@@ -2436,6 +2442,8 @@
                         <a:documentation>Ein Optionsfeld (Radiobutton). Knöpfe mit demselben Namen bilden eine Gruppe.</a:documentation>
                         <value>choice</value>
                         <a:documentation>Ein Auswahlfeld mit den Einträgen aus Option: eine Combobox oder mit list=&#34;yes&#34; ein Listenfeld.</a:documentation>
+                        <value>signature</value>
+                        <a:documentation>Ein Signaturfeld. Rahmen und Hintergrund werden auch gedruckt, damit auf Papier sichtbar bleibt, wo von Hand unterschrieben wird.</a:documentation>
                         <data type="string">
                            <param name="pattern">\{.+\}</param>
                         </data>
@@ -2449,7 +2457,7 @@
                </optional>
                <optional>
                   <attribute name="width">
-                     <a:documentation>Breite des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das Zehnfache der Schriftgröße, direkt in einer Tabellenzelle die Breite der Zelle. Checkboxen und Radiobuttons sind quadratisch, außer height ist angegeben.</a:documentation>
+                     <a:documentation>Breite des Felds (in Rasterzellen oder als Länge). Voreinstellung für ein Textfeld: das Zehnfache der Schriftgröße, für ein Signaturfeld das 15-Fache, direkt in einer Tabellenzelle die Breite der Zelle. Checkboxen und Radiobuttons sind quadratisch, außer height ist angegeben.</a:documentation>
                   </attribute>
                </optional>
                <zeroOrMore>

@@ -1,0 +1,38 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+    xmlns:sd="urn:speedata:2009/publisher/functions/en">
+    <!-- Signature fields: inline with a line below, in a table cell filling
+         the width, lock lists; a field to lock that does not exist warns -->
+    <Trace dump-formfields="yes" />
+    <Pageformat width="14cm" height="8cm" />
+    <Stylesheet>
+        formfield { border-bottom: 0.5pt solid; background-color: #eef3fb }
+        formfield.box { border: 0.5pt dashed gray }
+    </Stylesheet>
+    <Record element="data">
+        <PlaceObject>
+            <Textblock width="12cm">
+                <Paragraph>
+                    <Value>Name: </Value>
+                    <Formfield name="order.name" value="{@name}" width="6cm" />
+                </Paragraph>
+                <Paragraph>
+                    <Value>Quantity: </Value>
+                    <Formfield name="order.quantity" value="3" width="2cm" />
+                </Paragraph>
+                <Paragraph>
+                    <Value>Signature: </Value>
+                    <Formfield type="signature" name="sig.customer" tooltip="Signature of the customer"
+                        value="ignored" lock="order.name order.quantity order.missing" />
+                </Paragraph>
+            </Textblock>
+        </PlaceObject>
+        <PlaceObject>
+            <Table width="12cm" stretch="max">
+                <Tr>
+                    <Td><Paragraph><Value>Approved</Value></Paragraph></Td>
+                    <Td><Formfield type="signature" name="sig.approval" class="box" height="1.5cm" lock="all" /></Td>
+                </Tr>
+            </Table>
+        </PlaceObject>
+    </Record>
+</Layout>

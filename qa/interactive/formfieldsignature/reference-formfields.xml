@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formfields>
+  <field name="order.name" type="text" value="Jane Doe" editfont="helvetica">
+    <widget page="1" width="170.079" height="15"/>
+  </field>
+  <field name="order.quantity" type="text" value="3" editfont="helvetica">
+    <widget page="1" width="56.693" height="15"/>
+  </field>
+  <field name="sig.customer" type="signature" lock="order.name order.quantity order.missing" tooltip="Signature of the customer">
+    <widget page="1" width="150" height="40"/>
+  </field>
+  <field name="sig.approval" type="signature" lock="all">
+    <widget page="1" width="109.112" height="42.52"/>
+  </field>
+</formfields>

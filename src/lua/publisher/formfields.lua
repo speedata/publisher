@@ -1,4 +1,5 @@
--- PDF form fields (AcroForm): text fields and check boxes.
+-- PDF form fields (AcroForm): text fields, check boxes, radio buttons,
+-- choice fields and signature fields.
 --
 -- The command Formfield returns an empty box that carries the description
 -- of the field in its properties. Nothing is written to the PDF at that
@@ -30,6 +31,11 @@ local M = {}
 
 -- 1 bp in scaled points
 local bp = 65781.76
+
+-- Does the document have a signature field? Set by the Formfield command
+-- and from the aux file of the previous run, before the pages with the
+-- other fields are shipped out.
+local has_signature = false
 
 -- Inner distance between the border of a text field and its text, as
 -- Acrobat uses it when it redraws a field.
@@ -141,7 +147,7 @@ end
 ---@alias FormfieldOption {value: string, text: string}
 
 ---@class FormfieldSpec
----@field type "text"|"checkbox"|"radio"|"choice"
+---@field type "text"|"checkbox"|"radio"|"choice"|"signature"
 ---@field name string Fully qualified name.
 ---@field value string Start value (text, choice) or export value (check box, radio button).
 ---@field checked boolean
@@ -155,6 +161,7 @@ end
 ---@field maxlength? integer
 ---@field shared boolean
 ---@field hidden boolean Not shown and not printed, takes no space; for values to be read out.
+---@field lock? "all"|string[] Signature field: the fields locked after signing (all or these names).
 ---@field fontfamily integer
 ---@field fontinstance integer
 ---@field fontsize integer
@@ -192,7 +199,7 @@ local function set_vertical_size(box, spec, height)
     if spec.type == "checkbox" or spec.type == "radio" then
         -- centered around the middle of the lower case letters
         depth = math.max(0, math.round(height / 2 - 0.25 * spec.fontsize))
-    elseif spec.multiline or spec.list then
+    elseif spec.multiline or spec.list or spec.type == "signature" then
         depth = 0
     else
         depth = math.max(0, baseline_offset(spec, height))
@@ -313,7 +320,7 @@ end
 function M.formfield(layoutxml, dataxml)
     local read_attribute = publisher.attribute_helpers.read_attribute
     local typ = read_attribute(layoutxml, dataxml, "type", "string", "text")
-    if typ ~= "text" and typ ~= "checkbox" and typ ~= "radio" and typ ~= "choice" then
+    if typ ~= "text" and typ ~= "checkbox" and typ ~= "radio" and typ ~= "choice" and typ ~= "signature" then
         main.log("error", "Formfield: unknown type, using text", "type", typ, publisher.lineinfo())
         typ = "text"
     end
@@ -390,6 +397,26 @@ function M.formfield(layoutxml, dataxml)
     if spec.type ~= "text" then
         spec.multiline = false
     end
+    if spec.type == "signature" then
+        has_signature = true
+        if spec.value ~= "" then
+            main.log("warn", "Formfield: a signature field has no value, ignored", "name", name, publisher.lineinfo())
+            spec.value = ""
+        end
+        if spec.shared then
+            main.log("warn", "Formfield: a signature field cannot be shared", "name", name, publisher.lineinfo())
+            spec.shared = false
+        end
+        local lock = read_attribute(layoutxml, dataxml, "lock", "string")
+        if lock == "all" then
+            spec.lock = "all"
+        elseif lock and string.find(lock, "%S") then
+            spec.lock = {}
+            for fieldname in string.gmatch(lock, "%S+") do
+                spec.lock[#spec.lock + 1] = fieldname
+            end
+        end
+    end
     if spec.type ~= "choice" then
         spec.list = false
         spec.editable = false
@@ -460,6 +487,9 @@ function M.formfield(layoutxml, dataxml)
     if spec.type == "checkbox" or spec.type == "radio" then
         width = width or height or spec.fontsize
         height = height or width
+    elseif spec.type == "signature" then
+        width = width or (15 * spec.fontsize)
+        height = height or (4 * spec.fontsize)
     else
         width = width or (10 * spec.fontsize)
         if not height then
@@ -490,13 +520,14 @@ function M.formfield(layoutxml, dataxml)
     return box
 end
 
--- Called by the table for a Formfield directly in Td: a text field without
--- width fills the cell horizontally, without height vertically. Until the
+-- Called by the table for a Formfield directly in Td: a text field, choice
+-- field or signature field without width fills the cell horizontally,
+-- without height vertically. Until the
 -- column widths are known, the field counts with its minimum width.
 ---@param box Node
 function M.prepare_cell_field(box)
     local spec = publisher.attribute_helpers.getprop(box, "formfield")
-    if not spec or spec.hidden or (spec.type ~= "text" and spec.type ~= "choice") then
+    if not spec or spec.hidden or spec.type == "checkbox" or spec.type == "radio" then
         return
     end
     if not spec.width_given then
@@ -600,6 +631,10 @@ local inner_order = {}
 ---@type table<integer, boolean>
 local dr_fonts = {}
 
+-- The standard fonts used in /DA. Only these go into /DR: Acrobat warns
+-- before signing about every font that is not embedded.
+local uses_helvetica, uses_zapf = false, false
+
 -- Number of shipped out pages so far.
 local shipout_count = 0
 
@@ -638,10 +673,13 @@ end
 ---@return string
 local function default_appearance(spec)
     if spec.type == "checkbox" or spec.type == "radio" then
+        uses_zapf = true
         return string.format("(/ZaDb 0 Tf %s)", fill_operator(spec.color))
     end
     local fontname = "/Helv"
-    if spec.editfont == "embedded" then
+    if spec.editfont == "helvetica" then
+        uses_helvetica = true
+    else
         fontname = string.format("/SPF%d", spec.fontinstance)
         dr_fonts[spec.fontinstance] = true
     end
@@ -675,6 +713,19 @@ local function field_entries(f)
         flags = flags | 32768 | 16384
         local state = f.selected and pdfname(f.selected) or "/Off"
         t[#t + 1] = string.format("/V %s /DV %s", state, state)
+    elseif spec.type == "signature" then
+        -- The viewer writes the value (the signature dictionary) when
+        -- signing. /Lock names the fields that are locked afterwards.
+        t[#t + 1] = "/FT/Sig"
+        if spec.lock == "all" then
+            t[#t + 1] = "/Lock << /Type/SigFieldLock /Action/All >>"
+        elseif spec.lock then
+            local names = {}
+            for i, fieldname in ipairs(spec.lock) do
+                names[i] = pdfstring(fieldname)
+            end
+            t[#t + 1] = "/Lock << /Type/SigFieldLock /Action/Include /Fields [" .. table.concat(names, " ") .. "] >>"
+        end
     elseif spec.type == "choice" then
         t[#t + 1] = "/FT/Ch"
         if not spec.list then
@@ -714,7 +765,9 @@ local function field_entries(f)
         end
     end
     t[#t + 1] = "/Ff " .. flags
-    t[#t + 1] = "/DA " .. default_appearance(spec)
+    if spec.type ~= "signature" then
+        t[#t + 1] = "/DA " .. default_appearance(spec)
+    end
     if spec.tooltip then
         t[#t + 1] = "/TU " .. pdfstring(spec.tooltip)
     end
@@ -857,14 +910,16 @@ end
 -- for printing: macOS PDFKit (Preview, Skim) ignores the group, Acrobat
 -- ignores the print flag of watermark annotations. Check boxes and radio
 -- buttons keep their border in print, a mark without its box would make
--- no sense on paper. PDF/A and PDF/UA forbid annotations that are not
+-- no sense on paper, and so do signature fields: their border or line
+-- shows on paper where to sign. PDF/A and PDF/UA forbid annotations that are not
 -- printed and the automatic switching of the group (/AS), PDF/X has no
 -- form fields; there the decoration stays in the appearance and is
--- printed.
+-- printed. A form with a signature field gets no optional content group
+-- (see screen_decoration_annot).
 ---@param spec FormfieldSpec
 ---@return boolean
 local function screen_decoration(spec)
-    if spec.hidden or spec.type == "checkbox" or spec.type == "radio" then
+    if spec.hidden or spec.type == "checkbox" or spec.type == "radio" or spec.type == "signature" then
         return false
     end
     local format = publisher.options.format
@@ -1109,6 +1164,18 @@ local function button_appearances(box, spec)
     return pdf.immediateobj("stream", on, attr), offnum
 end
 
+-- The appearance of an unsigned signature field: its background and
+-- border. When signing, the viewer replaces it with its own appearance.
+-- Returns the object number of the form XObject.
+---@param box HlistNode
+---@param spec FormfieldSpec
+---@return integer
+local function signature_appearance(box, spec)
+    local w, h = box.width, box.height + box.depth
+    local attr = string.format("/Type/XObject /Subtype/Form /BBox [0 0 %s %s] /Resources << >>", tobp(w), tobp(h))
+    return pdf.immediateobj("stream", decoration(spec, w, h), attr)
+end
+
 -- PDF/X has no interactive fields: the field is output with its initial
 -- appearance as page content.
 local pdfx_warned = false
@@ -1128,6 +1195,9 @@ local function appearance_only(box, spec)
         local on, off = button_contents(box, spec)
         -- mode 0: relative to the current position (left end of the baseline)
         box.list = literal(0, string.format("q 1 0 0 1 0 %s cm %s Q", tobp(-box.depth), spec.checked and on or off))
+    elseif spec.type == "signature" then
+        local ops = decoration(spec, box.width, box.height + box.depth)
+        box.list = literal(0, string.format("q 1 0 0 1 0 %s cm %s Q", tobp(-box.depth), ops))
     else
         local n = tex.useboxresource(text_appearance(box, spec))
         if n then
@@ -1222,10 +1292,31 @@ end
 ---@type integer?
 local screen_ocg
 
+-- Called when the aux file of the previous run lists a signature field.
+function M.expect_signature()
+    has_signature = true
+end
+
+-- Returns true if the document has a signature field (for the aux file).
+---@return boolean
+function M.has_signature()
+    for _, f in ipairs(field_order) do
+        if f.type == "signature" then
+            return true
+        end
+    end
+    return false
+end
+
 -- Background and border of a field as an annotation that is not printed
 -- (see screen_decoration). The subtype Watermark is not interactive and is
 -- not listed as a comment. Returns the annotation node or nil if the field
 -- has no decoration.
+--
+-- Before signing, Acrobat checks the document for content that can change
+-- its appearance and warns about any optional content group (codes 1009
+-- and 4000). So a form with a signature field has no group: Acrobat then
+-- prints the decoration, the other viewers follow the print flag.
 ---@param box HlistNode
 ---@param spec FormfieldSpec
 ---@return Node?
@@ -1240,16 +1331,20 @@ local function screen_decoration_annot(box, spec)
     -- mode 1 (page): the coordinates are those of the XObject
     decobox.list = literal(1, ops)
     local index = tex.saveboxresource(decobox, nil, nil, true)
-    if not screen_ocg then
-        screen_ocg = pdf.immediateobj(
-            "<< /Type /OCG /Name (Form field decoration) "
-                .. "/Usage << /View << /ViewState /ON >> /Print << /PrintState /OFF >> >> >>"
-        )
+    local oc = ""
+    if not has_signature then
+        if not screen_ocg then
+            screen_ocg = pdf.immediateobj(
+                "<< /Type /OCG /Name (Form field decoration) "
+                    .. "/Usage << /View << /ViewState /ON >> /Print << /PrintState /OFF >> >> >>"
+            )
+        end
+        oc = string.format(" /OC %d 0 R", screen_ocg)
     end
     local annot = node.new("whatsit", "pdf_annot") --[[@as PdfAnnotWhatsitNode]]
     annot.width, annot.height, annot.depth = box.width, box.height, box.depth
     -- /F 192: read only and locked, not printed
-    annot.data = string.format("/Subtype/Watermark /F 192 /OC %d 0 R /AP << /N %d 0 R >>", screen_ocg, index)
+    annot.data = string.format("/Subtype/Watermark /F 192%s /AP << /N %d 0 R >>", oc, index)
     return annot
 end
 
@@ -1299,6 +1394,8 @@ local function make_widget(box, spec)
             off,
             on_state and pdfname(spec.value) or "/Off"
         )
+    elseif spec.type == "signature" then
+        ap = string.format("/AP << /N %d 0 R >>", signature_appearance(box, spec))
     elseif spec.type == "checkbox" then
         local on, off = button_appearances(box, spec)
         ap = string.format(
@@ -1530,7 +1627,7 @@ local function dump(filename)
             attrs[#attrs + 1] = string.format('checked="%s"', spec.checked and "yes" or "no")
         elseif spec.type == "radio" then
             attrs[#attrs + 1] = string.format('value="%s"', xml_escape(f.selected or "Off"))
-        else
+        elseif spec.type ~= "signature" then
             attrs[#attrs + 1] = string.format('value="%s"', xml_escape(spec.value))
         end
         for _, flag in ipairs({ "readonly", "required", "multiline", "list", "editable", "shared", "hidden" }) do
@@ -1540,6 +1637,10 @@ local function dump(filename)
         end
         if spec.maxlength then
             attrs[#attrs + 1] = string.format('maxlength="%d"', spec.maxlength)
+        end
+        if spec.lock then
+            local lock = spec.lock == "all" and "all" or table.concat(spec.lock --[[@as string[] ]], " ")
+            attrs[#attrs + 1] = string.format('lock="%s"', xml_escape(lock))
         end
         if spec.tooltip then
             attrs[#attrs + 1] = string.format('tooltip="%s"', xml_escape(spec.tooltip))
@@ -1573,6 +1674,30 @@ local function dump(filename)
     fh:write("\n")
     fh:close()
     main.log("info", "Form fields written", "filename", filename)
+end
+
+-- Warns about names in the lock list of a signature field that are not the
+-- full name of a field. Only known at the end, because
+-- the locked fields may come after the signature field.
+---@param f table
+local function check_lock_names(f)
+    local lock = f.spec.lock
+    if type(lock) ~= "table" then
+        return
+    end
+    for _, fieldname in ipairs(lock) do
+        if not fields[fieldname] then
+            main.log(
+                "warn",
+                "Formfield: field to lock not found",
+                "name",
+                f.name,
+                "field",
+                fieldname,
+                table.unpack(f.spec.lineinfo)
+            )
+        end
+    end
 end
 
 -- Writes all field objects that are not written yet and returns the value
@@ -1609,9 +1734,34 @@ function M.acroform()
         end
     end
 
-    local helvetica = pdf.immediateobj("<< /Type/Font /Subtype/Type1 /BaseFont/Helvetica /Encoding/WinAnsiEncoding >>")
-    local zapf = pdf.immediateobj("<< /Type/Font /Subtype/Type1 /BaseFont/ZapfDingbats >>")
-    local drfonts = { string.format("/Helv %d 0 R /ZaDb %d 0 R", helvetica, zapf) }
+    -- SignaturesExist: viewers offer signing without searching the fields
+    local sigflags = ""
+    for _, f in ipairs(field_order) do
+        if f.type == "signature" then
+            sigflags = " /SigFlags 1"
+            check_lock_names(f)
+        end
+    end
+    if sigflags ~= "" and screen_ocg then
+        -- fields were shipped out before the signature field was known
+        main.log(
+            "warn",
+            "Formfield: the form has a signature field, run the publisher again so that Acrobat does not warn when signing"
+        )
+    end
+    local drfonts = {}
+    -- the default for fields without /DA, all fields have their own
+    local da = ""
+    if uses_helvetica then
+        local helvetica =
+            pdf.immediateobj("<< /Type/Font /Subtype/Type1 /BaseFont/Helvetica /Encoding/WinAnsiEncoding >>")
+        drfonts[#drfonts + 1] = string.format("/Helv %d 0 R", helvetica)
+        da = " /DA (/Helv 0 Tf 0 g)"
+    end
+    if uses_zapf then
+        local zapf = pdf.immediateobj("<< /Type/Font /Subtype/Type1 /BaseFont/ZapfDingbats >>")
+        drfonts[#drfonts + 1] = string.format("/ZaDb %d 0 R", zapf)
+    end
     local instances = {}
     for instance in pairs(dr_fonts) do
         instances[#instances + 1] = instance
@@ -1620,11 +1770,11 @@ function M.acroform()
     for _, instance in ipairs(instances) do
         drfonts[#drfonts + 1] = string.format("/SPF%d %d 0 R", instance, editfont_objnum(instance))
     end
-    return string.format(
-        "<< /Fields %s /DR << /Font << %s >> >> /DA (/Helv 0 Tf 0 g) >>",
-        refs(roots),
-        table.concat(drfonts, " ")
-    )
+    local dr = ""
+    if #drfonts > 0 then
+        dr = " /DR << /Font << " .. table.concat(drfonts, " ") .. " >> >>"
+    end
+    return string.format("<< /Fields %s%s%s%s >>", refs(roots), dr, da, sigflags)
 end
 
 -- Returns the value of /OCProperties for the catalog, or nil if no field

@@ -2248,10 +2248,11 @@
    </define>
    <define name="e_Formfield">
       <element name="Formfield">
-         <a:documentation>Creates a form field that can be filled in with a PDF viewer: a text field, a check box, a radio button or a choice field (combo box or list box). The field can stand in a paragraph (like an image in the text), in PlaceObject or directly in Td. In a table cell, a text field or choice field without width fills the width of the cell, and without height its height.
+         <a:documentation>Creates a form field that can be filled in with a PDF viewer: a text field, a check box, a radio button, a choice field (combo box or list box) or a signature field. The field can stand in a paragraph (like an image in the text), in PlaceObject or directly in Td. In a table cell, a text field, choice field or signature field without width fills the width of the cell, and without height its height.
       The field name is required. Dots in the name build a hierarchy (order.item.4711.quantity), as the tools for reading the form data return it. A name can be used only once, unless the field has shared=&#34;yes&#34;. Radio buttons with the same name form a group, of which only one can be selected; each button needs its own value.
       The entries of a choice field are given with Option, also from the data with ForAll or Loop.
-      Without CSS or attributes, a field has neither a border nor a background. Border and background of text fields and choice fields are visible on the screen only, they are not printed, so a printed form looks like a paper form with the values filled in (except in PDF/A and PDF/UA, which do not allow this). The publisher draws the initial appearance of the field with the font of the surrounding text. While editing, the PDF viewer draws the field itself, with Helvetica or, if fontfamily is given, with the regular font of that family, which is then embedded completely.
+      A signature field is an empty field in which the recipient signs the document digitally with a PDF viewer (with a certificate). The publisher creates only the field; it does not sign.
+      Without CSS or attributes, a field has neither a border nor a background. Border and background of text fields and choice fields are visible on the screen only, they are not printed, so a printed form looks like a paper form with the values filled in (except in PDF/A and PDF/UA, which do not allow this, and in Adobe Acrobat for forms with a signature field, see the manual). The publisher draws the initial appearance of the field with the font of the surrounding text. While editing, the PDF viewer draws the field itself, with Helvetica or, if fontfamily is given, with the regular font of that family, which is then embedded completely.
       In PDF/UA, every field becomes a structure element Form in the paragraph or table cell around it. PDF/X does not allow form fields: the publisher outputs only their initial appearance, with a warning.</a:documentation>
          <lsp:doc href="https://doc.speedata.de/publisher/en/reference/commands/formfield/"></lsp:doc>
          <interleave>
@@ -2321,7 +2322,7 @@
                </optional>
                <optional>
                   <attribute name="height">
-                     <a:documentation>Height of the field (in grid cells or as a length). Default for a text field: 1.5 times the font size, for a multi line text field three lines, for a list box up to five entries, for a check box and a radio button the font size.</a:documentation>
+                     <a:documentation>Height of the field (in grid cells or as a length). Default for a text field: 1.5 times the font size, for a multi line text field three lines, for a list box up to five entries, for a check box and a radio button the font size, for a signature field four times the font size.</a:documentation>
                   </attribute>
                </optional>
                <optional>
@@ -2354,13 +2355,18 @@
                   </attribute>
                </optional>
                <optional>
+                  <attribute name="lock">
+                     <a:documentation>For a signature field: which fields can no longer be changed after signing. all locks all fields of the form, otherwise a list of full field names (such as order.quantity) separated by spaces. Without this attribute, the fields remain editable; the viewer then shows changes made after signing.</a:documentation>
+                  </attribute>
+               </optional>
+               <optional>
                   <attribute name="maxlength">
                      <a:documentation>For a text field: the maximum number of characters that can be entered.</a:documentation>
                   </attribute>
                </optional>
                <optional>
                   <attribute name="minwidth">
-                     <a:documentation>For a text field or choice field that fills a table cell: the width the column needs at least. Default: twice the font size.</a:documentation>
+                     <a:documentation>For a text field, choice field or signature field that fills a table cell: the width the column needs at least. Default: twice the font size.</a:documentation>
                   </attribute>
                </optional>
                <optional>
@@ -2436,6 +2442,8 @@
                         <a:documentation>A radio button. Buttons with the same name form a group.</a:documentation>
                         <value>choice</value>
                         <a:documentation>A choice field with the entries given by Option: a combo box, or with list=&#34;yes&#34; a list box.</a:documentation>
+                        <value>signature</value>
+                        <a:documentation>A signature field. Its border and background are also printed, so that the place for a handwritten signature stays visible on paper.</a:documentation>
                         <data type="string">
                            <param name="pattern">\{.+\}</param>
                         </data>
@@ -2449,7 +2457,7 @@
                </optional>
                <optional>
                   <attribute name="width">
-                     <a:documentation>Width of the field (in grid cells or as a length). Default for a text field: ten times the font size, directly in a table cell the width of the cell. Check boxes and radio buttons are square unless height is given.</a:documentation>
+                     <a:documentation>Width of the field (in grid cells or as a length). Default for a text field: ten times the font size, for a signature field 15 times the font size, directly in a table cell the width of the cell. Check boxes and radio buttons are square unless height is given.</a:documentation>
                   </attribute>
                </optional>
                <zeroOrMore>
