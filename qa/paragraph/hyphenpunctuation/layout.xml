@@ -1,0 +1,25 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<Pageformat height="6cm" width="12cm" />
+	<Record element="data">
+		<PlaceObject row="1" column="1">
+			<Textblock width="38mm">
+				<Paragraph><Value>Beachtung der Nutzungs-, Pflege- und Wartungshinweise</Value></Paragraph>
+			</Textblock>
+		</PlaceObject>
+		<PlaceObject row="1" column="5">
+			<Textblock width="38mm">
+				<Paragraph allowbreak=" "><Value>Beachtung der Nutzungs-, Pflege- und Wartungshinweise</Value></Paragraph>
+			</Textblock>
+		</PlaceObject>
+		<PlaceObject row="5" column="1">
+			<Textblock width="22mm">
+				<Paragraph><Value>Siehe Ein-/Ausgang (Haupt-) und „Neben-“ sowie Ost-…</Value></Paragraph>
+			</Textblock>
+		</PlaceObject>
+		<PlaceObject row="5" column="5">
+			<Textblock width="30mm">
+				<Paragraph><Value>Die Wartungs- und Pflege-Hinweise mit E-Mail-Adresse</Value></Paragraph>
+			</Textblock>
+		</PlaceObject>
+	</Record>
+</Layout>

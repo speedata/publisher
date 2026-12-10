@@ -3008,6 +3008,69 @@ local function add_properties_to_discnodes(head)
     end
 end
 
+-- Characters a line must not start with after a hyphen (UAX #14: closing
+-- punctuation, exclamation, infix separators, symbols, quotation marks
+-- and ellipsis).
+local no_break_before = {}
+for _, c in utf8.codes(",.:;!?)]}/\"'’”“‘»«›‹…") do
+    no_break_before[c] = true
+end
+
+local hyphen_chars = { [45] = true, [8211] = true }
+
+-- Returns true if the list starting with `n` ends with a hyphen glyph.
+---@param n integer? Direct node.
+---@return boolean
+local function ends_with_hyphen(n)
+    local last
+    while n do
+        last = n
+        n = d_getnext(n)
+    end
+    return last ~= nil and d_getid(last) == publisher.glyph_node and hyphen_chars[d.getchar(last)] == true
+end
+
+-- Prevents a line break after a hyphen that is followed by a punctuation
+-- mark, for example in "Nutzungs-, Pflege- und Wartungshinweise". The break
+-- after a hyphen is either a discretionary inserted by mknodes (followed by
+-- a zero glue) or an automatic discretionary created by lang.hyphenate.
+---@param nodelist Node
+---@return nil
+function M.no_break_after_hyphen_before_punctuation(nodelist)
+    ---@type integer?
+    local head = d_todirect(nodelist)
+    while head do
+        if d_getid(head) == publisher.disc_node then
+            local prev = d.getprev(head)
+            local after_hyphen = (
+                prev
+                and d_getid(prev) == publisher.glyph_node
+                and hyphen_chars[d.getchar(prev)]
+                and d_getfield(head, "replace") == nil
+            ) or ends_with_hyphen(d_getfield(head, "replace"))
+            if after_hyphen then
+                local nxt = d_getnext(head)
+                local glue
+                if nxt and d_getid(nxt) == publisher.glue_node then
+                    glue = nxt
+                    nxt = d_getnext(nxt)
+                end
+                if nxt and d_getid(nxt) == publisher.glyph_node and no_break_before[d.getchar(nxt)] then
+                    d_setfield(head, "penalty", 10000)
+                    if glue then
+                        -- a glue after a discretionary is a breakpoint, a
+                        -- penalty in front of it is not
+                        local pen = d_new(publisher.penalty_node)
+                        d_setfield(pen, "penalty", 10000)
+                        d_insert_before(head --[[@as integer]], glue, pen)
+                    end
+                end
+            end
+        end
+        head = d_getnext(head)
+    end
+end
+
 -- Closes a paragraph node list: adds the par-end glue, applies
 -- justification settings and triggers line breaking via `do_linebreak`.
 ---@param nodelist Node
@@ -3021,6 +3084,7 @@ function M.finish_par(nodelist, _hsize, parameters)
     if not parameters.disable_hyphenation then
         lang.hyphenate(nodelist)
     end
+    M.no_break_after_hyphen_before_punctuation(nodelist)
     -- Also without hyphenation: a soft hyphen (U+00AD) in the text is a
     -- discretionary as well.
     if publisher.options.format == "PDF/UA" then
