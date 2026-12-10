@@ -1,5 +1,17 @@
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="5.9">
+    <entry version="5.9.44" date="2026-12-10" sha1="053edd5a">
+        <en summary="No line break between a hyphen and a following punctuation mark.">A line no longer starts with a comma or another punctuation mark that follows a hyphen. Previously, “Nutzungs-, Pflege- und Wartungshinweise” could be broken after “Nutzungs-”, so the next line started with the comma. This also applies to closing parentheses, quotation marks, slashes and ellipses after a hyphen.</en>
+        <de summary="Kein Zeilenumbruch zwischen Bindestrich und folgendem Satzzeichen.">Eine Zeile beginnt nicht mehr mit einem Komma oder einem anderen Satzzeichen, das auf einen Bindestrich folgt. Bisher konnte „Nutzungs-, Pflege- und Wartungshinweise“ nach „Nutzungs-“ umbrochen werden, und die nächste Zeile begann mit dem Komma. Das gilt auch für schließende Klammern, Anführungszeichen, Schrägstriche und Auslassungspunkte nach einem Bindestrich.</de>
+    </entry>
+    <entry version="5.9.44" date="2026-12-10" sha1="bc73787c">
+        <en summary="Lists in table cells."><tt>Ul</tt> and <tt>Ol</tt> can now be used directly in a table cell (<tt>Td</tt>). The list adapts to the width of the cell, for example to place two lists next to each other. In PDF/UA documents, the list belongs to its table cell.</en>
+        <de summary="Listen in Tabellenzellen."><tt>Ul</tt> und <tt>Ol</tt> können jetzt direkt in einer Tabellenzelle (<tt>Td</tt>) stehen. Die Liste passt sich der Breite der Zelle an, so lassen sich zum Beispiel zwei Listen nebeneinander setzen. In PDF/UA-Dokumenten gehört die Liste zu ihrer Tabellenzelle.</de>
+    </entry>
+    <entry version="5.9.44" date="2026-12-08" sha1="bf24f3c8">
+        <en summary="Signature fields in PDF forms."><tt>Formfield</tt> has the new type <tt>signature</tt>: an empty field in which the recipient signs the document digitally with a PDF viewer such as Adobe Acrobat. The new attribute <tt>lock</tt> determines which fields can no longer be changed after signing.</en>
+        <de summary="Signaturfelder in PDF-Formularen."><tt>Formfield</tt> kennt den neuen Typ <tt>signature</tt>: ein leeres Feld, in dem der Empfänger das Dokument mit einem PDF-Viewer wie Adobe Acrobat digital unterschreibt. Mit dem neuen Attribut <tt>lock</tt> lässt sich festlegen, welche Felder nach dem Unterschreiben nicht mehr geändert werden können.</de>
+    </entry>
     <entry version="5.9.43" date="2026-12-06" sha1="5cfbfe38">
         <en summary="Text of colored words with reordered vowel signs.">In colored text, the extracted text (copy and paste, screen readers) no longer repeats syllables whose vowel sign is drawn before the consonant, for example in Myanmar or Tamil. Previously the title “ခေတ်သုံး” came out as “ခေခေတ်သုံး”. The printed page was correct.</en>
         <de summary="Text farbiger Wörter mit vorangestellten Vokalzeichen.">In farbigem Text wiederholt der ausgelesene Text (Kopieren und Einfügen, Bildschirmlesegeräte) keine Silben mehr, deren Vokalzeichen vor dem Konsonanten steht, zum Beispiel in Birmanisch oder Tamil. Bisher wurde aus dem Titel „ခေတ်သုံး“ der Text „ခေခေတ်သုံး“. Die gedruckte Seite war richtig.</de>
