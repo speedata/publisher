@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document>
+  <Table page="1">
+    <TR page="1">
+      <TD page="1">
+        <L>
+          <LI page="1">
+            <Lbl page="1">
+              <MCID>0</MCID>
+            </Lbl>
+            <LBody page="1">
+              <MCID>1</MCID>
+            </LBody>
+          </LI>
+          <LI page="1">
+            <Lbl page="1">
+              <MCID>2</MCID>
+            </Lbl>
+            <LBody page="1">
+              <MCID>3</MCID>
+              <L>
+                <LI page="1">
+                  <Lbl page="1">
+                    <MCID>4</MCID>
+                  </Lbl>
+                  <LBody page="1">
+                    <MCID>5</MCID>
+                  </LBody>
+                </LI>
+              </L>
+            </LBody>
+          </LI>
+        </L>
+      </TD>
+      <TD page="1">
+        <P page="1">
+          <MCID>6</MCID>
+        </P>
+        <L>
+          <LI page="1">
+            <Lbl page="1">
+              <MCID>7</MCID>
+            </Lbl>
+            <LBody page="1">
+              <MCID>8</MCID>
+            </LBody>
+          </LI>
+        </L>
+      </TD>
+    </TR>
+  </Table>
+</Document>

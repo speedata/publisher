@@ -4299,7 +4299,9 @@ local function list_common(layoutxml, dataxml, kind)
         role_lbody = publisher.structure_tree.get_rolenum("LBody")
         publisher.rolecounter = publisher.rolecounter + 1
         l_id = "L_" .. publisher.rolecounter
-        local parentid = outer_chain and outer_chain[#outer_chain].id or "doc"
+        -- A list that is not nested gets the parent of the box it ends up
+        -- in (for example a table cell), "" marks inheritance.
+        local parentid = outer_chain and outer_chain[#outer_chain].id or ""
         list_struct_chain = chain_with(outer_chain, {
             id = l_id,
             role = "L",

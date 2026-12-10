@@ -2086,10 +2086,12 @@ do
     -- Creates the container structure elements a node depends on (for
     -- example L and LI of a list item) when they do not exist yet. The
     -- node property `structchain` lists them from the outermost to the
-    -- innermost as `{ id = ..., role = ..., parentid = ... }`.
+    -- innermost as `{ id = ..., role = ..., parentid = ... }`. A parentid
+    -- "" inherits `curid`, the structure element of the enclosing box.
     ---@param chain? table[]
+    ---@param curid? string
     ---@return nil
-    local function ensure_struct_chain(chain)
+    local function ensure_struct_chain(chain, curid)
         if not chain then
             return
         end
@@ -2101,7 +2103,11 @@ do
                     role = c.role,
                     listnumbering = c.listnumbering,
                 }
-                local parenttable = M.structElements[c.parentid]
+                local parentid = c.parentid
+                if parentid == "" then
+                    parentid = curid or "doc"
+                end
+                local parenttable = M.structElements[parentid]
                 if parenttable then
                     parenttable[#parenttable + 1] = entry
                     entry_parent[entry] = parenttable
@@ -2117,13 +2123,14 @@ do
     ---@param fields table
     ---@param page integer PDF page object number for the current page.
     ---@param parentid? string Overrides `fields.parentid`.
+    ---@param curid? string Structure element of the enclosing box.
     ---@return nil
-    local function add_box_entry(fields, page, parentid)
+    local function add_box_entry(fields, page, parentid, curid)
         local rolename = M.roles_a[fields.role]
         if rolename == "Artifact" then
             return
         end
-        ensure_struct_chain(fields.structchain)
+        ensure_struct_chain(fields.structchain, curid)
         local structpos = fields.structpos
         local structposnum = tonumber(structpos)
         local entry = {
@@ -2197,7 +2204,7 @@ do
                             alttext = getprop(head, "alttext"),
                             langtag = getprop(head, "langtag"),
                             structchain = getprop(head, "structchain"),
-                        }, page)
+                        }, page, nil, curid)
                     else
                         -- A line of a paragraph that was taken out of the
                         -- paragraph box (Output/Text, see pages.vsplit).
@@ -2209,7 +2216,7 @@ do
                                 if paraparent == "" or paraparent == nil then
                                     paraparent = curid or "doc"
                                 end
-                                add_box_entry(structpara, page, paraparent)
+                                add_box_entry(structpara, page, paraparent, curid)
                             end
                         end
                     end
@@ -2226,7 +2233,7 @@ do
                 local alttext = M.attribute_helpers.getprop(head, "alttext")
                 local langtag = M.attribute_helpers.getprop(head, "langtag")
                 local bbox = M.attribute_helpers.getprop(head, "bbox")
-                ensure_struct_chain(M.attribute_helpers.getprop(head, "structchain"))
+                ensure_struct_chain(M.attribute_helpers.getprop(head, "structchain"), curid)
                 -- role number to role name
                 local rolename = M.roles_a[r]
 

@@ -164,6 +164,23 @@ function tabular:attach_objects_row(tab, current_row, skiptable)
                 thiscolumn = thiscolumn + 1
                 current_column = current_column + 1
             end
+            -- Paragraphs without their own text format get the one of the
+            -- table, or the alignment of td, tr or column.
+            local function set_cell_textformat(par)
+                local default_textformat_name = self.textformat
+                local alignment = td_contents.align or tab.align or self.align[thiscolumn]
+                if alignment == "center" then
+                    default_textformat_name = "__centered"
+                elseif alignment == "left" then
+                    default_textformat_name = "__leftaligned"
+                elseif alignment == "right" then
+                    default_textformat_name = "__rightaligned"
+                elseif alignment == "justify" then
+                    default_textformat_name = "__justified"
+                end
+                local tfname = (par.textformat and par.textformat.name) or default_textformat_name or "__leftaligned"
+                par.textformat = publisher.textformats[tfname]
+            end
             for _, j in ipairs(td_contents) do
                 local eltname = publisher.xml_helpers.elementname(j)
                 local eltcontents = publisher.xml_helpers.element_contents(j)
@@ -190,27 +207,9 @@ function tabular:attach_objects_row(tab, current_row, skiptable)
                     end
                     block[#block + 1] = { eltcontents }
                 elseif eltname == "Paragraph" or eltname == "Box" then
-                    -- the text format for the whole table
-                    local default_textformat_name = self.textformat
-                    -- td align=..., tr align=... and columns align=...
-                    local alignment = td_contents.align or tab.align or self.align[thiscolumn]
-                    if alignment == "center" then
-                        default_textformat_name = "__centered"
-                    elseif alignment == "left" then
-                        default_textformat_name = "__leftaligned"
-                    elseif alignment == "right" then
-                        default_textformat_name = "__rightaligned"
-                    elseif alignment == "justify" then
-                        default_textformat_name = "__justified"
-                    end
                     -- box doesn't have field textformat
                     if type(eltcontents) == "table" then
-                        -- if <Paragraph> has its own text format then use this, instead of the td... one above
-                        local tfname = (eltcontents.textformat and eltcontents.textformat.name)
-                            or default_textformat_name
-                            or "__leftaligned"
-                        eltcontents.textformat = publisher.textformats[tfname]
-                        eltcontents.rotate = eltcontents.rotate
+                        set_cell_textformat(eltcontents)
                     end
                     -- block
                     if #inline > 0 then
@@ -219,6 +218,16 @@ function tabular:attach_objects_row(tab, current_row, skiptable)
                         inline = {}
                     end
                     block[#block + 1] = { eltcontents }
+                elseif eltname == "Ul" or eltname == "Ol" then
+                    -- block: one paragraph per list item (nested lists included)
+                    if #inline > 0 then
+                        block[#block + 1] = inline
+                        inline = {}
+                    end
+                    for _, par in ipairs(eltcontents) do
+                        set_cell_textformat(par)
+                        block[#block + 1] = { par }
+                    end
                 elseif eltname == "Textblock" then
                     -- block (pre-formatted to its own width)
                     if #inline > 0 then

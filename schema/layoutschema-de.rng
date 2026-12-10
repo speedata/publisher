@@ -8181,11 +8181,13 @@
                      <ref name="e_Image"></ref>
                      <ref name="e_Loop"></ref>
                      <ref name="e_Mark"></ref>
+                     <ref name="e_Ol"></ref>
                      <ref name="e_Overlay"></ref>
                      <ref name="e_Paragraph"></ref>
                      <ref name="e_Switch"></ref>
                      <ref name="e_Table"></ref>
                      <ref name="e_Textblock"></ref>
+                     <ref name="e_Ul"></ref>
                      <ref name="e_Value"></ref>
                      <ref name="e_VSpace"></ref>
                   </choice>

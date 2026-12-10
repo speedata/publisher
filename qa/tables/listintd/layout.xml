@@ -1,0 +1,40 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<Pageformat height="8cm" width="12cm" />
+	<Record element="data">
+		<PlaceObject>
+			<Table width="10" padding="2pt">
+				<Columns>
+					<Column width="1*" />
+					<Column width="1*" />
+				</Columns>
+				<Tr valign="top">
+					<Td border-right="0.5pt">
+						<Ul>
+							<Li><Value>A longer list item that needs more than one line</Value></Li>
+							<Li><Value>Second item</Value>
+								<Ul>
+									<Li><Value>Nested item with some more text</Value></Li>
+								</Ul>
+							</Li>
+						</Ul>
+					</Td>
+					<Td align="right">
+						<Paragraph><Value>Paragraph before</Value></Paragraph>
+						<Ol>
+							<Li><Value>First</Value></Li>
+							<Li><Value>Second</Value></Li>
+						</Ol>
+					</Td>
+				</Tr>
+			</Table>
+		</PlaceObject>
+		<PlaceObject>
+			<Table>
+				<Tr>
+					<Td border-right="0.5pt"><Ul><Li><Value>Natural</Value></Li><Li><Value>width</Value></Li></Ul></Td>
+					<Td><Ol><Li><Value>short</Value></Li></Ol></Td>
+				</Tr>
+			</Table>
+		</PlaceObject>
+	</Record>
+</Layout>

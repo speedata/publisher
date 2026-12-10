@@ -1,0 +1,35 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<PDFOptions format="PDF/UA" />
+	<Trace dump-structtree="yes" />
+	<Pageformat height="6cm" width="10cm" />
+	<StructureElement role="Document" id="doc" />
+
+	<Record element="data">
+		<PlaceObject>
+			<Table width="8" role="Table" parent="doc">
+				<Columns>
+					<Column width="1*" />
+					<Column width="1*" />
+				</Columns>
+				<Tr role="TR" valign="top">
+					<Td role="TD">
+						<Ul>
+							<Li><Value>One</Value></Li>
+							<Li><Value>Two</Value>
+								<Ul>
+									<Li><Value>Nested</Value></Li>
+								</Ul>
+							</Li>
+						</Ul>
+					</Td>
+					<Td role="TD">
+						<Paragraph><Value>Text</Value></Paragraph>
+						<Ol>
+							<Li><Value>First</Value></Li>
+						</Ol>
+					</Td>
+				</Tr>
+			</Table>
+		</PlaceObject>
+	</Record>
+</Layout>
