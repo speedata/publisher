@@ -1841,6 +1841,7 @@ function Par:format(width_sp, options, data)
                         id = id,
                         rolecounter = rolecounter,
                         actualtext = publisher.attribute_helpers.getprop(self.initial, "initialactualtext"),
+                        langtag = publisher.attribute_helpers.getprop(self.initial, "initiallangtag"),
                     })
                 end
             end

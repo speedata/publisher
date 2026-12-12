@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document>
+  <H2 page="1" actualtext="Chapter 1" lang="en-US">
+    <MCID>0</MCID>
+  </H2>
+  <P page="1">
+    <MCID>1</MCID>
+  </P>
+  <H2 page="1" actualtext="Kapitel 2">
+    <MCID>2</MCID>
+  </H2>
+  <P page="1">
+    <MCID>3</MCID>
+  </P>
+  <H2 page="1" actualtext="Kapitel 3">
+    <MCID>4</MCID>
+  </H2>
+  <P page="1" lang="en-US">
+    <MCID>5</MCID>
+    <MCID>6</MCID>
+  </P>
+</Document>

@@ -124,6 +124,8 @@ An [`<Initial>`]({{< relref "/reference/commands/initial" >}}) is part of the pa
 </Paragraph>
 ```
 
+With `actualtext`, the initial gets a text for screen readers, for example `actualtext="Chapter 1"` for the chapter number 1. If this text is in a language other than the document, give the language with the attribute `language`, for example `<Initial role="H2" actualtext="Chapter 1" language="en-US">` in a Bengali Bible. Screen readers then read the text with a voice for this language.
+
 ## Alternative texts and image descriptions
 
 Images should be provided with a description so that this appears in the hierarchy instead of the image. For paragraphs, it is also possible to insert the ‘real text’ (actual text). This is displayed in the hierarchy instead of the text within `<Value>`.

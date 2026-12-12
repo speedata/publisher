@@ -1,0 +1,19 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+  xmlns:sd="urn:speedata:2009/publisher/functions/en">
+  <!-- The language of an initial with a role and an actual text in another
+       language than the document: /Lang of the H2 element. -->
+  <PDFOptions format="PDF/UA" title="Language of an initial" />
+  <Options mainlanguage="German" />
+  <Trace dump-structtree="yes"/>
+  <Pageformat height="12cm" width="10cm"/>
+  <DefineFontfamily name="big" fontsize="24" leading="24"><Regular fontface="sans"/></DefineFontfamily>
+  <Record element="data">
+    <Output>
+      <Text>
+        <Paragraph><Initial fontfamily="big" role="H2" actualtext="Chapter 1" language="en-US"><Value>1</Value></Initial><Value>Am Anfang schuf Gott Himmel und Erde.</Value></Paragraph>
+        <Paragraph><Initial fontfamily="big" role="H2" actualtext="Kapitel 2"><Value>2</Value></Initial><Value>So wurden vollendet Himmel und Erde.</Value></Paragraph>
+        <Paragraph language="en-US"><Initial fontfamily="big" role="H2" actualtext="Kapitel 3" language="German"><Value>3</Value></Initial><Value>Now the serpent was more subtil than any beast of the field.</Value></Paragraph>
+      </Text>
+    </Output>
+  </Record>
+</Layout>

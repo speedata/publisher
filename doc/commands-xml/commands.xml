@@ -5704,6 +5704,15 @@
         <para>Wähle die Fontfamilie. Derzeit wird nur der Schnitt Regular verwendet.</para>
       </description>
     </attribute>
+    <attribute en="language" optional="yes" allowxpath="yes" since="5.9.45">
+      <description xml:lang="en">
+        <para>Name of the language of the initial and its actual text (attribute <tt>actualtext</tt>) in PDF/UA documents, for example <tt>language="en-US"</tt> for <tt>actualtext="Chapter 1"</tt> in a document in another language. Screen readers then read the text in this language. Only used together with <tt>role</tt>.</para>
+      </description>
+      <description xml:lang="de">
+        <para>Name der Sprache der Initiale und ihres Ersatztextes (Attribut <tt>actualtext</tt>) in PDF/UA-Dokumenten, zum Beispiel <tt>language="en-US"</tt> für <tt>actualtext="Chapter 1"</tt> in einem anderssprachigen Dokument. Bildschirmlesegeräte lesen den Text dann in dieser Sprache vor. Wird nur zusammen mit <tt>role</tt> verwendet.</para>
+      </description>
+      <referenceattribute name="languages" />
+    </attribute>
     <attribute en="padding-left" type="length" optional="yes">
       <description xml:lang="en">
         <para>Insert space left of the initial.</para>

@@ -123,6 +123,8 @@ Eine [`<Initial>`]({{< relref "/reference/commands/initial" >}}) gehört zum Abs
 </Paragraph>
 ```
 
+Mit `actualtext` bekommt die Initiale einen Text für Bildschirmlesegeräte, zum Beispiel `actualtext="Chapter 1"` für die Kapitelnummer 1. Ist dieser Text in einer anderen Sprache als das Dokument verfasst, gibt man die Sprache mit dem Attribut `language` an, zum Beispiel `<Initial role="H2" actualtext="Chapter 1" language="en-US">` in einer bengalischen Bibel. Bildschirmlesegeräte lesen den Text dann mit einer Stimme für diese Sprache vor.
+
 ## Alternativ-Texte und Bildbeschreibungen
 
 Bilder sollten mit einer Beschreibung versehen werden, damit diese in der Hierarchie anstelle des Bildes erscheint. Bei Absätzen ist es auch möglich, den »echten Text« (actual text) einzufügen. Dieser wird in der Hierarchie anstelle des Textes innerhalb von `<Value>` angezeigt.

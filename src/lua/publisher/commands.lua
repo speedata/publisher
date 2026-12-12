@@ -2980,6 +2980,7 @@ function commands.initial(layoutxml, dataxml)
         publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "padding-bottom", "length_sp", 0)
     local role = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "role", "string")
     local actualtext = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "actualtext", "string")
+    local language_name = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "language", "string")
     if fontname then
         main.log(
             "warn",
@@ -3048,9 +3049,20 @@ function commands.initial(layoutxml, dataxml)
             publisher.attribute_helpers.setprop(box, "initialrole", rolenum)
             publisher.attribute_helpers.setprop(box, "initialrolecounter", publisher.rolecounter)
             publisher.attribute_helpers.setprop(box, "initialactualtext", actualtext)
+            -- The language of the element (and its actual text), false if
+            -- it is the language of the document.
+            if language_name then
+                local code = publisher.language.get_languagecode(language_name)
+                publisher.attribute_helpers.setprop(box, "initiallangtag", publisher.nodes.wordlanguage(code) or false)
+            end
         end
-    elseif actualtext and publisher.options.format == "PDF/UA" then
-        main.log("warn", "Initial: actualtext needs a role", "actualtext", actualtext)
+    elseif publisher.options.format == "PDF/UA" then
+        if actualtext then
+            main.log("warn", "Initial: actualtext needs a role", "actualtext", actualtext)
+        end
+        if language_name then
+            main.log("warn", "Initial: language needs a role", "language", language_name)
+        end
     end
 
     return box
