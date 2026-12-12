@@ -931,6 +931,18 @@ local function glyph_codepoints(tbl, gid)
     return nil
 end
 
+-- An empty glyph that a font maps to U+0000 and substitutes for a
+-- character that a ligature takes in (Noto Indic fonts: Devanagari i-matra
+-- + anusvara). It is left out of the node list (`hbglyphlist`), and its
+-- character belongs to the ligature.
+---@param tbl table Font table.
+---@param glyph table HarfBuzz glyph.
+---@return boolean
+local function is_null_glyph(tbl, glyph)
+    local gid = glyph.codepoint
+    return gid ~= 0 and tbl.backmap[gid] == 0 and (glyph.x_advance or 0) == 0
+end
+
 -- Complex shaping (Arabic joining forms, Indic conjuncts, Hebrew mark
 -- ligatures...) produces glyphs that are not in the font's cmap. Without a
 -- ToUnicode entry, the text of these glyphs cannot be extracted from the
@@ -953,7 +965,7 @@ function M.learn_tounicode(tbl, fontnumber, glyphs, cluster, strlen)
     local needed = false
     for _, g in ipairs(glyphs) do
         local gid = g.codepoint
-        if gid ~= 0 and gid ~= 65535 and g.cluster then
+        if gid ~= 0 and gid ~= 65535 and g.cluster and not is_null_glyph(tbl, g) then
             local grp = groups[g.cluster]
             if not grp then
                 grp = {}
@@ -973,7 +985,7 @@ function M.learn_tounicode(tbl, fontnumber, glyphs, cluster, strlen)
     -- free, so the clusters that have no glyph also end a cluster.
     local allstarts = {}
     for _, g in ipairs(glyphs) do
-        if g.cluster then
+        if g.cluster and not is_null_glyph(tbl, g) then
             allstarts[g.cluster] = true
         end
     end
@@ -1483,6 +1495,11 @@ function M.hbglyphlist(arguments)
         -- character counts as well.
         if cpcluster == 32 then
             uc = 32
+        end
+        -- An empty glyph mapped to U+0000 would put U+0000 into the text
+        -- of the PDF (see `is_null_glyph`).
+        if cpcluster ~= 0 and is_null_glyph(thistbl, thisglyph) then
+            goto continue
         end
         -- skip double space
         if

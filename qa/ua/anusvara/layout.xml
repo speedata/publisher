@@ -1,0 +1,15 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+  <!-- Noto Serif Devanagari turns i-matra + anusvara into a ligature and
+       adds an empty glyph that the cmap maps to U+0000. The empty glyph is
+       left out, the ligature maps to both characters (no U+0000 in the
+       text of the PDF). -->
+  <PDFOptions format="PDF/UA" title="Anusvara in a ligature" mainlanguage="en"/>
+  <Trace dump-structtree="yes"/>
+  <LoadFontfile name="Noto" filename="notoserifdevanagari-subset.ttf"/>
+  <DefineFontfamily name="text" fontsize="24" leading="30"><Regular fontface="Noto"/></DefineFontfamily>
+  <Record element="data">
+    <Output><Text>
+      <Paragraph language="sa" fontfamily="text"><Value>किं संस्कृतं धर्मं कीं</Value></Paragraph>
+    </Text></Output>
+  </Record>
+</Layout>
