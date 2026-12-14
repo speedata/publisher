@@ -2429,16 +2429,34 @@ end
 ---@param dataxml table
 ---@return any
 function commands.hspace(layoutxml, dataxml)
-    local width = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "width", "length_sp")
-    local minwidth = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "minwidth", "length_sp")
+    -- A length in em refers to the font of the paragraph and is resolved
+    -- when the paragraph is built, other lengths right away.
+    local function read_length(attname)
+        local raw = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, attname, "string")
+        local em = raw and tonumber(string.match(raw, "^%s*([-+]?[%d.]+)em%s*$"))
+        if em then
+            return function(options)
+                local fam = publisher.fonts.lookup_fontfamily_number_instance[options.fontfamily]
+                    or publisher.fonts.lookup_fontfamily_number_instance[1]
+                return math.round(em * fam.size)
+            end
+        end
+        local sp = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, attname, "length_sp")
+        return function()
+            return sp
+        end
+    end
+    local get_width = read_length("width")
+    local get_minwidth = read_length("minwidth")
     local leadertext = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "leader", "string")
-    local leaderwd = publisher.attribute_helpers.read_attribute(layoutxml, dataxml, "leader-width", "length_sp")
+    local get_leaderwd = read_length("leader-width")
     local a = publisher.par:new(nil, "hspace")
 
     -- We insert a function that gets called in paragraph creation
     local ud = node.new("whatsit", "user_defined")
     ud.type = 108
     ud.value = function(options)
+        local width, minwidth, leaderwd = get_width(options), get_minwidth(options), get_leaderwd(options)
         local n
         if width == nil then
             n = set_glue(nil, { width = minwidth or 0, stretch = 2 ^ 16, stretch_order = 3 })

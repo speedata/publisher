@@ -3185,17 +3185,17 @@
       </xs:attribute>
       <xs:attribute name="leader-width">
         <xs:annotation>
-          <xs:documentation>Abstand zwischen zwei Startpunkten des Texts in der Führungslinie.</xs:documentation>
+          <xs:documentation>Abstand zwischen zwei Startpunkten des Texts in der Führungslinie. Eine Länge in em bezieht sich auf die Schriftgröße des Absatzes.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="minwidth">
         <xs:annotation>
-          <xs:documentation>Die (optionale) minimale Breite des eingefügten Leerraums.</xs:documentation>
+          <xs:documentation>Die (optionale) minimale Breite des eingefügten Leerraums. Eine Länge in em bezieht sich auf die Schriftgröße des Absatzes.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="width">
         <xs:annotation>
-          <xs:documentation>Optionale Breite des Leerraums</xs:documentation>
+          <xs:documentation>Optionale Breite des Leerraums. Eine Länge in em bezieht sich auf die Schriftgröße des Absatzes.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
     </xs:complexType>

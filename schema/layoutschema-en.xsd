@@ -3185,17 +3185,17 @@
       </xs:attribute>
       <xs:attribute name="leader-width">
         <xs:annotation>
-          <xs:documentation>Distance between two leader text starting points</xs:documentation>
+          <xs:documentation>Distance between two leader text starting points. A length in em refers to the font size of the paragraph.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="minwidth">
         <xs:annotation>
-          <xs:documentation>The (optional) minimum width of the inserted space.</xs:documentation>
+          <xs:documentation>The (optional) minimum width of the inserted space. A length in em refers to the font size of the paragraph.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="width">
         <xs:annotation>
-          <xs:documentation>Optional width of the space (a length).</xs:documentation>
+          <xs:documentation>Optional width of the space (a length). A length in em refers to the font size of the paragraph.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
     </xs:complexType>

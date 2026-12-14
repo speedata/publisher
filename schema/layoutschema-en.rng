@@ -2961,17 +2961,17 @@
          </optional>
          <optional>
             <attribute name="leader-width">
-               <a:documentation>Distance between two leader text starting points</a:documentation>
+               <a:documentation>Distance between two leader text starting points. A length in em refers to the font size of the paragraph.</a:documentation>
             </attribute>
          </optional>
          <optional>
             <attribute name="minwidth">
-               <a:documentation>The (optional) minimum width of the inserted space.</a:documentation>
+               <a:documentation>The (optional) minimum width of the inserted space. A length in em refers to the font size of the paragraph.</a:documentation>
             </attribute>
          </optional>
          <optional>
             <attribute name="width">
-               <a:documentation>Optional width of the space (a length).</a:documentation>
+               <a:documentation>Optional width of the space (a length). A length in em refers to the font size of the paragraph.</a:documentation>
             </attribute>
          </optional>
          <empty></empty>

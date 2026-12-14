@@ -1,0 +1,21 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+	xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- HSpace mit Längen in em, bezogen auf die Schrift des Absatzes.
+	     1. minwidth="1em": Das Kürzel passt nicht mehr mit 1em Abstand in die
+	        letzte Zeile und steht rechtsbündig in einer eigenen Zeile.
+	     2. width="2em" bei 10pt: 20pt zwischen A und B.
+	     3. width="1em" bei 20pt: ebenfalls 20pt.
+	     4. leader-width="1em": Punkte im Abstand von 1em. -->
+	<Pageformat height="10cm" width="10cm"></Pageformat>
+	<DefineFontfamily name="gross" fontsize="20pt" leading="24pt"><Regular fontface="TeXGyreHeros-Regular"/></DefineFontfamily>
+	<Record element="data">
+		<Output>
+			<Text>
+				<Paragraph><Value>1. Absatz, dessen letzte Zeile fast bis zum rechten Rand reicht, an Menschen entlangzufahrenden.</Value><HSpace minwidth="1em"/><Value>(F/M)</Value></Paragraph>
+				<Paragraph><Value>2. A</Value><HSpace width="2em"/><Value>B</Value></Paragraph>
+				<Paragraph fontfamily="gross"><Value>3. A</Value><HSpace width="1em"/><Value>B</Value></Paragraph>
+				<Paragraph><Value>4. Punkte</Value><HSpace leader="." leader-width="1em"/><Value>12</Value></Paragraph>
+			</Text>
+		</Output>
+	</Record>
+</Layout>

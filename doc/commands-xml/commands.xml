@@ -5487,22 +5487,22 @@
     </attribute>
     <attribute en="leader-width" optional="yes" since="2.3.50" type="length">
       <description xml:lang="en">
-        <para>Distance between two leader text starting points</para>
+        <para>Distance between two leader text starting points. A length in <tt>em</tt> refers to the font size of the paragraph.</para>
       </description>
       <description xml:lang="de">
-        <para>Abstand zwischen zwei Startpunkten des Texts in der Führungslinie.</para>
+        <para>Abstand zwischen zwei Startpunkten des Texts in der Führungslinie. Eine Länge in <tt>em</tt> bezieht sich auf die Schriftgröße des Absatzes.</para>
       </description>
     </attribute>
     <attribute en="minwidth" optional="yes" type="length" since="3.3.5">
-      <description xml:lang="en"><para>The (optional) minimum width of the inserted space.</para></description>
-      <description xml:lang="de"><para>Die (optionale) minimale Breite des eingefügten Leerraums.</para></description>
+      <description xml:lang="en"><para>The (optional) minimum width of the inserted space. A length in <tt>em</tt> refers to the font size of the paragraph.</para></description>
+      <description xml:lang="de"><para>Die (optionale) minimale Breite des eingefügten Leerraums. Eine Länge in <tt>em</tt> bezieht sich auf die Schriftgröße des Absatzes.</para></description>
     </attribute>
     <attribute en="width" optional="yes" type="length">
       <description xml:lang="en">
-        <para>Optional width of the space (a length).</para>
+        <para>Optional width of the space (a length). A length in <tt>em</tt> refers to the font size of the paragraph.</para>
       </description>
       <description xml:lang="de">
-        <para>Optionale Breite des Leerraums</para>
+        <para>Optionale Breite des Leerraums. Eine Länge in <tt>em</tt> bezieht sich auf die Schriftgröße des Absatzes.</para>
       </description>
     </attribute>
     <example xml:lang="en">

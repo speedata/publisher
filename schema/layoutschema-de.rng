@@ -2961,17 +2961,17 @@
          </optional>
          <optional>
             <attribute name="leader-width">
-               <a:documentation>Abstand zwischen zwei Startpunkten des Texts in der Führungslinie.</a:documentation>
+               <a:documentation>Abstand zwischen zwei Startpunkten des Texts in der Führungslinie. Eine Länge in em bezieht sich auf die Schriftgröße des Absatzes.</a:documentation>
             </attribute>
          </optional>
          <optional>
             <attribute name="minwidth">
-               <a:documentation>Die (optionale) minimale Breite des eingefügten Leerraums.</a:documentation>
+               <a:documentation>Die (optionale) minimale Breite des eingefügten Leerraums. Eine Länge in em bezieht sich auf die Schriftgröße des Absatzes.</a:documentation>
             </attribute>
          </optional>
          <optional>
             <attribute name="width">
-               <a:documentation>Optionale Breite des Leerraums</a:documentation>
+               <a:documentation>Optionale Breite des Leerraums. Eine Länge in em bezieht sich auf die Schriftgröße des Absatzes.</a:documentation>
             </attribute>
          </optional>
          <empty></empty>

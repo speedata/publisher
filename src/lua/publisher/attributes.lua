@@ -107,6 +107,11 @@ function M.read_attribute(layoutxml, dataxml, attname, typ, default, _context)
         else
             ret = val
         end
+        -- TeX would resolve em and ex with the null font, that is 0
+        if type(ret) == "string" and string.match(ret, "[%d.]%s*e[mx]%s*$") then
+            main.log("warn", "Unit em or ex not supported here, using 0", "attribute", attname, "value", ret)
+            return 0
+        end
         if not ret then
             return
         end
