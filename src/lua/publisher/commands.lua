@@ -1908,6 +1908,39 @@ function commands.html(layoutxml, dataxml)
         end,
     })
 
+    -- Height of an object up to its first possible break: the least that
+    -- has to fit together with the elements before it that have
+    -- break-after: avoid. The rest of a vertical list can be split off to
+    -- the next page later (see vsplit). vsplit does not break below an
+    -- entry marked break_below_forbidden (for example the first line of a
+    -- paragraph because of orphans, or the markers for the borders of a
+    -- box), so these entries count together with the next one. Entries
+    -- without height are no useful break. Other objects count with their
+    -- full height.
+    local function height_to_first_break(obj)
+        if obj.id ~= publisher.vlist_node then
+            return obj.height + obj.depth
+        end
+        local h = 0
+        local n = obj.list
+        while n do
+            local id = n.id
+            if id == publisher.glue_node then
+                h = h + n.width
+            elseif id == publisher.kern_node then
+                h = h + n.kern
+            elseif id == publisher.hlist_node or id == publisher.vlist_node or id == publisher.rule_node then
+                local nh = n.height + n.depth
+                h = h + nh
+                if nh > 0 and n.next and not node.has_attribute(n, publisher.att_break_below_forbidden) then
+                    return h
+                end
+            end
+            n = n.next
+        end
+        return obj.height + obj.depth
+    end
+
     -- Direct output method for HTML - outputs elements one at a time at absolute positions
     -- Key improvement: each element is parsed individually, so tables get the correct
     -- available height at parse time (not a pre-computed value)
@@ -2067,48 +2100,21 @@ function commands.html(layoutxml, dataxml)
             local objects = elem_state.objects
 
             -- If this element has break-after: avoid and we're just starting to process it,
-            -- store all objects in pending buffer instead of outputting them
+            -- store all objects in pending buffer instead of outputting them.
+            -- Consecutive elements with break-after: avoid (for example a
+            -- date line and a heading) form a chain: they are added to the
+            -- pending buffer, so the whole chain moves to the next page
+            -- together with the first line of the following element. The
+            -- cached object lists are copied, not modified.
             if elem_state.has_break_after_avoid and elem_state.obj_index == 1 then
-                -- First, flush any existing pending output
-                if ret._pending_output then
-                    for pi = 1, #ret._pending_output do
-                        local pitem = ret._pending_output[pi]
-                        local pobj = pitem.obj
-                        local pheight = pobj.height + pobj.depth
-                        local pmargin_top = pitem.margintop
-                        local pmargin_bottom = pitem.marginbottom
-
-                        local margin_overlap = math.min(ret._prev_margin_bottom, pmargin_top)
-                        if continued and not parameters.page_has_content then
-                            margin_overlap = pmargin_top
-                        end
-                        local pactual_y = current_y_sp - margin_overlap
-
-                        -- Check if it fits
-                        local remaining_height = parameters.page_height_sp - pactual_y
-                        if pheight > remaining_height and parameters.page_has_content then
-                            return {
-                                need_new_page = true,
-                                continue_y_sp = margin_top + extra_margin,
-                            }
-                        end
-
-                        publisher.page_helpers.output_absolute_position({
-                            nodelist = pobj,
-                            x = offset_x,
-                            y = pactual_y + offset_y,
-                            allocate = (parameters.allocate ~= "no"),
-                            grid = cg,
-                        })
-
-                        current_y_sp = pactual_y + pheight
-                        ret._prev_margin_bottom = pmargin_bottom
-                        parameters.page_has_content = true
-                    end
+                local pending = {}
+                for pi = 1, #(ret._pending_output or {}) do
+                    pending[#pending + 1] = ret._pending_output[pi]
                 end
-
-                -- Store this element's objects as pending
-                ret._pending_output = objects
+                for oi = 1, #objects do
+                    pending[#pending + 1] = objects[oi]
+                end
+                ret._pending_output = pending
                 -- Mark all objects as processed
                 elem_state.obj_index = #objects + 1
                 -- Move to next element
@@ -2120,10 +2126,12 @@ function commands.html(layoutxml, dataxml)
             -- Check if there's pending output from previous element with break-after: avoid
             -- We need to check BEFORE processing this element's objects
             if ret._pending_output and elem_state.obj_index == 1 and #objects > 0 then
-                -- Calculate height of first object of current element
+                -- Calculate height of first object of current element. Only
+                -- its part up to the first possible break has to fit, the
+                -- rest may move on.
                 local first_item = objects[1]
                 local first_obj = first_item.obj
-                local first_height = first_obj.height + first_obj.depth
+                local first_height = height_to_first_break(first_obj)
                 local first_margin_top = first_item.margintop
 
                 -- Calculate total height of pending objects
