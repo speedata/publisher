@@ -409,6 +409,7 @@ Die folgenden Eigenschaften werden bei der HTML-Verarbeitung ausgewertet:
 * Hintergrund: `background-color`
 * Listen: `list-style-type`, `list-style-position`, `list-style` sowie das Pseudoelement `li::marker` (`content`, `color`, `font-family`, `font-size`, `padding-right`, `padding-bottom`)
 * Pseudoelemente `::before` und `::after` an Block- und Inline-Elementen: `content` sowie `color`, `font-family`, `font-style` und `font-weight`; bei Blockelementen für `::before` zusätzlich `width` und `margin-left`. Das Pseudoelement erbt die Eigenschaften seines Elements.
+  `content` kann Zeichenketten und Füller mit `leader()` enthalten, siehe [Füller](#css-leader).
 * Tabellen: `border-collapse`
 * Umbruch: `break-before`, `break-after`, `orphans` und `widows` (Mindestzahl der Zeilen eines Absatzes am Ende und am Anfang einer Seite, Vorgabe 2)
 
@@ -416,6 +417,27 @@ Eine Angabe mit `!important` gewinnt gegen die übrigen Regeln und gegen das Att
 
 Nicht jede Eigenschaft ist in jeder Situation vollständig umgesetzt.
 Den aktuellen Stand einzelner Eigenschaften dokumentiert der [Teststatus im HTML-Kapitel]({{< relref "html#teststatus" >}}).
+
+### Füller mit `leader()` {#css-leader}
+
+Ein Füller füllt den Rest der Zeile auf, so dass der Inhalt danach am rechten Rand steht.
+Er steht in `content` eines Pseudoelements, zusammen mit Zeichenketten: `leader(space)` füllt mit Leerraum, `leader(dotted)` mit Punkten, `leader(solid)` mit Unterstrichen und `leader("-")` mit der angegebenen Zeichenkette.
+Der Füller ist mindestens eine Zeichenkette breit.
+Passt der Inhalt nach dem Füller nicht mehr in die Zeile, kommen Füller und Inhalt rechtsbündig in die nächste Zeile; die Zeile davor wird auch im Blocksatz nicht gesperrt.
+
+```xml
+<Stylesheet>
+  .mahlzeiten { padding-left: 4mm }
+  .mahlzeiten::before { content: leader(space) }
+  .toc a::after { content: leader(dotted) " 12" }
+</Stylesheet>
+…
+<p>… und an Menschen vorbeifahren. <span class="mahlzeiten">(F/M)</span></p>
+```
+
+Das Kürzel „(F/M)“ steht rechtsbündig am Ende der letzten Zeile oder, wenn es dort keinen Platz mehr hat, rechtsbündig in einer eigenen Zeile.
+Der Abstand `padding-left` sorgt für einen Mindestabstand zum Text.
+Im Layout entspricht das [`<HSpace>`]({{< relref "/reference/commands/hspace" >}}).
 
 ## CSS-Variablen {#css-variables}
 

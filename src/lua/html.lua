@@ -177,7 +177,38 @@ local function push_pseudo_element(pseudo_styles, name, options)
     if not content or content == "" then
         return nil, pstyles
     end
-    return publisher.nodes.mknodes(content, pseudo_options), pstyles
+    if not string.find(content, "\30", 1, true) then
+        return publisher.nodes.mknodes(content, pseudo_options), pstyles
+    end
+    -- content with leader(): the CSS parser marks the string of each
+    -- leader with \30 and \31
+    local head, tail
+    local function add(n)
+        if not n then
+            return
+        end
+        if head then
+            tail.next = n
+            n.prev = tail
+        else
+            head = n
+        end
+        tail = node.tail(n)
+    end
+    local pos = 1
+    while true do
+        local s, e, leader = string.find(content, "\30(.-)\31", pos)
+        local text = string.sub(content, pos, s and s - 1 or -1)
+        if text ~= "" then
+            add((publisher.nodes.mknodes(text, pseudo_options)))
+        end
+        if not s then
+            break
+        end
+        add(publisher.nodes.leader_nodes(leader, pseudo_options))
+        pos = e + 1
+    end
+    return head, pstyles
 end
 
 local inline_box_counter = 0

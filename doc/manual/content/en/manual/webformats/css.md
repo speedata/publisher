@@ -409,6 +409,7 @@ The following properties are evaluated by the HTML processing:
 * Background: `background-color`
 * Lists: `list-style-type`, `list-style-position`, `list-style` and the pseudo-element `li::marker` (`content`, `color`, `font-family`, `font-size`, `padding-right`, `padding-bottom`)
 * Pseudo-elements `::before` and `::after` on block and inline elements: `content` as well as `color`, `font-family`, `font-style` and `font-weight`; on block elements, `::before` also supports `width` and `margin-left`. The pseudo-element inherits the properties of its element.
+  `content` can contain strings and leaders with `leader()`, see [Leaders](#css-leader).
 * Tables: `border-collapse`
 * Breaks: `break-before`, `break-after`, `orphans` and `widows` (the least number of lines of a paragraph at the end and at the start of a page, default 2)
 
@@ -416,6 +417,27 @@ A declaration with `!important` wins over the other rules and over the `style` a
 
 Not every property is fully implemented in every situation.
 The current state of individual properties is documented in the [test status in the HTML chapter]({{< relref "html#test-status" >}}).
+
+### Leaders with `leader()` {#css-leader}
+
+A leader fills the rest of the line, so that the content after it is at the right edge.
+It is part of `content` of a pseudo-element, together with strings: `leader(space)` fills with white space, `leader(dotted)` with dots, `leader(solid)` with underscores and `leader("-")` with the given string.
+The leader is at least one string wide.
+If the content after the leader does not fit on the line any more, leader and content go flush right to the next line; the line before is not stretched, even in justified text.
+
+```xml
+<Stylesheet>
+  .meals { padding-left: 4mm }
+  .meals::before { content: leader(space) }
+  .toc a::after { content: leader(dotted) " 12" }
+</Stylesheet>
+…
+<p>… and drive past people. <span class="meals">(B/D)</span></p>
+```
+
+The code “(B/D)” is flush right at the end of the last line or, if there is no room left, flush right on a line of its own.
+The `padding-left` ensures a minimum distance to the text.
+In the layout, this corresponds to [`<HSpace>`]({{< relref "/reference/commands/hspace" >}}).
 
 ## CSS variables {#css-variables}
 

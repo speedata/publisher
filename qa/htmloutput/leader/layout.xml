@@ -1,0 +1,37 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+	xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- content: leader() aus CSS Generated Content (#768).
+	     1./2. Kürzel passt in die (letzte) Zeile: rechtsbündig in dieser Zeile.
+	     3. Kürzel passt nicht mehr, Blocksatz: rechtsbündig in einer eigenen
+	        Zeile, die Zeile vor dem Umbruch wird nicht gesperrt.
+	     4. Knapp: Zwischen Text und Kürzel bleibt mindestens ein Leerzeichen,
+	        sonst kommt das Kürzel rechtsbündig in eine eigene Zeile.
+	     5./6. Punktführung (dotted und Zeichenkette) mit Text danach.
+	     7. solid (Unterstrich) am Absatzende bis zum rechten Rand. -->
+	<Pageformat height="10cm" width="10cm"></Pageformat>
+	<Stylesheet>
+		body { font-family: serif; font-size: 10pt; line-height: 12pt; }
+		p { margin: 0 0 6pt 0; }
+		.meals { padding-left: 4mm; }
+		.meals::before { content: leader(space) }
+		.tight::before { content: leader(space) }
+		p.j { text-align: justify; }
+		.toc::after { content: leader(dotted) " 12" }
+		.price::before { content: leader(".") }
+		.line::after { content: leader(solid) }
+	</Stylesheet>
+	<Record element="data">
+		<Output>
+			<HTML>
+				<p>1. Kurzer Text endet hier. <span class="meals">(F/M)</span></p>
+				<p>2. Ein längerer Text, dessen letzte Zeile fast bis zum rechten Rand reicht und an Menschen vorbeifährt, hier noch einmal und an Menschen vorbeifahren. <span class="meals">(F/M)</span></p>
+				<p class="j">3. Ein längerer Text im Blocksatz, dessen letzte Zeile fast bis zum rechten Rand reicht, liebe Menschen dort drüben. <span class="meals">(F/M)</span></p>
+				<p>4. Rand reicht und an Menschen vorbeifahrenxx.<span class="tight">(F/M)</span></p>
+				<p>4. Rand reicht und an Menschen vorbeifahrenxxxxxx.<span class="tight">(F/M)</span></p>
+				<p><span class="toc">5. Kapitel eins</span></p>
+				<p>6. Schrauben <span class="price">4,90 €</span></p>
+				<p><span class="line">7. Name:</span></p>
+			</HTML>
+		</Output>
+	</Record>
+</Layout>

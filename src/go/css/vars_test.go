@@ -342,3 +342,21 @@ func TestHTMLDefaultsLose(t *testing.T) {
 		}
 	}
 }
+
+func TestContentLeader(t *testing.T) {
+	css := `.a::before { content: leader(space) } .b::after { content: leader(dotted) "(F/M)" }
+.c::before { content: "x" LEADER('-') "y" } .d::before { content: "plain" }`
+	html := `<body><p id="a" class="a">a</p><p id="b" class="b">b</p><p id="c" class="c">c</p><p id="d" class="d">d</p></body>`
+	st := htmlStyles(t, html, css, nil)
+	checks := []struct{ id, prop, want string }{
+		{"a", "before::content", "\x1e \x1f"},
+		{"b", "after::content", "\x1e.\x1f(F/M)"},
+		{"c", "before::content", "x\x1e-\x1fy"},
+		{"d", "before::content", "plain"},
+	}
+	for _, c := range checks {
+		if got := st[c.id][c.prop]; got != c.want {
+			t.Errorf("#%s %s = %q, want %q", c.id, c.prop, got, c.want)
+		}
+	}
+}

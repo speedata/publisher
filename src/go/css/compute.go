@@ -2,8 +2,10 @@ package css
 
 import (
 	"fmt"
+	"log/slog"
 	"maps"
 	"sort"
+	"strings"
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/andybalholm/cascadia"
@@ -223,6 +225,9 @@ type varRef struct {
 func htmlValue(key string, toks tokenstream) string {
 	if key == "content" {
 		toks = withoutAltText(toks)
+		if v, ok := contentWithLeaders(toks); ok {
+			return v
+		}
 	}
 	v := stringValue(toks)
 	switch key {
@@ -230,6 +235,70 @@ func htmlValue(key string, toks tokenstream) string {
 		v = trimQuotes(v)
 	}
 	return v
+}
+
+// Markers around the string of a leader() in a content value. The Lua side
+// (html.lua) splits the value at these characters.
+const (
+	leaderStart = "\x1e"
+	leaderEnd   = "\x1f"
+)
+
+// contentWithLeaders returns the content value for a list of strings and
+// leader() functions (CSS Generated Content), for example
+// leader(dotted) "(F/M)". Each leader becomes its string between
+// leaderStart and leaderEnd. The second value is false if there is no
+// leader() in the value, then the value is handled as before.
+func contentWithLeaders(toks tokenstream) (string, bool) {
+	found := false
+	for _, tok := range toks {
+		if tok.Type == scanner.Function && strings.EqualFold(tok.Value, "leader") {
+			found = true
+			break
+		}
+	}
+	if !found {
+		return "", false
+	}
+	var sb strings.Builder
+	for i := 0; i < len(toks); i++ {
+		tok := toks[i]
+		switch {
+		case tok.Type == scanner.String:
+			sb.WriteString(tok.Value)
+		case tok.Type == scanner.S:
+			// white space between the parts
+		case tok.Type == scanner.Function && strings.EqualFold(tok.Value, "leader"):
+			leader := ""
+			for i++; i < len(toks); i++ {
+				arg := toks[i]
+				if arg.Type == scanner.Delim && arg.Value == ")" {
+					break
+				}
+				switch arg.Type {
+				case scanner.String:
+					leader = arg.Value
+				case scanner.Ident:
+					switch strings.ToLower(arg.Value) {
+					case "dotted":
+						leader = "."
+					case "solid":
+						leader = "_"
+					case "space":
+						leader = " "
+					default:
+						slog.Warn("unknown leader type", "value", arg.Value)
+					}
+				}
+			}
+			if leader != "" {
+				sb.WriteString(leaderStart + leader + leaderEnd)
+			}
+		default:
+			slog.Warn("unhandled CSS token in content with leader()", "type", tok.Type, "value", tok.Value)
+		}
+	}
+	return sb.String(), true
 }
 
 // withoutAltText removes the alternative text from a content value such as

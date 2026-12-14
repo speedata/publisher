@@ -392,6 +392,13 @@ local function pre_linebreak_direct(head)
                 local tmpbox
                 if wd == -1 then
                     tmpbox = d_hpack(l)
+                    -- CSS leader(): at least one copy of the string
+                    if publisher.attribute_helpers.getprop(d_tonode(head), "leader_atleastone") then
+                        local boxwd = d_getfield(tmpbox, "width")
+                        if boxwd > d_getfield(head, "width") then
+                            d_setfield(head, "width", boxwd)
+                        end
+                    end
                 else
                     -- \hbox{ 1fil, text, 1fil }
                     local l1 = d_todirect(

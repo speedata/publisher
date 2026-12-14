@@ -180,6 +180,7 @@ In the repository, there is a set of HTML/CSS tests under `qa/htmloutput` that v
 * [*font-family*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-family) – Font families from @font-face, DefineFontfamily and LoadFontfile, regardless of upper and lower case
 * [*font-size*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-size) – Various font size units (pt, px, em, rem, %, keywords)
 * [*font-style-weight*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-style-weight) – Font style (italic) and font weight (bold) rendering and combinations
+* [*leader*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/leader) – Leaders with content: leader() (space, dots, underscores), content after them flush right
 * [*line-height*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/line-height) – Various line height values (normal, numeric, percentage, points)
 * [*list-style-position*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/list-style-position) – List marker position (outside, inside)
 * [*list-style-type*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/list-style-type) – Various list marker types (disc, circle, square, decimal, alpha, roman) (may require font with corresponding glyphs)

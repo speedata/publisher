@@ -2983,6 +2983,50 @@ function M.hss_glue()
     return M.make_glue({ stretch = 2 ^ 16, stretch_order = 2, shrink = 2 ^ 16, shrink_order = 2 })
 end
 
+-- Returns the nodes for a leader as in CSS (`content: leader(dotted)`): a
+-- glue that fills the rest of the line with copies of `str`, at least one.
+-- If the material after the leader does not fit on the line, the line
+-- breaks before the leader and the leader starts the next line. The line
+-- before the break is not stretched (as TeX's `\hfil\penalty0\hbox{}`).
+---@param str string The leader string, " " for white space.
+---@param parameter table Options for `mknodes` (font, color, ...).
+---@return Node head
+function M.leader_nodes(str, parameter)
+    local att_tbl = { color = parameter.color, hyperlink = parameter.hyperlink }
+    local nobreak1 = node.new("penalty")
+    nobreak1.penalty = 10000
+    local hfil = set_glue(nil, { width = 0, stretch = 2 ^ 16, stretch_order = 2 })
+    local breakpoint = node.new("penalty")
+    breakpoint.penalty = 0
+    -- keeps the leader at the start of the next line
+    local emptybox = node.new("hlist")
+    local nobreak2 = node.new("penalty")
+    nobreak2.penalty = 10000
+    local leader = set_glue(nil, { width = 0, stretch = 2 ^ 16, stretch_order = 3 })
+    leader.subtype = 100
+    leader.leader = M.mknodes(str, parameter)
+    node.set_attribute(leader.leader, publisher.att_leaderwd, -1)
+    -- the leader is at least as wide as one copy of the string
+    publisher.attribute_helpers.setprop(leader, "leader_atleastone", true)
+    -- text extraction sees a space here (interwordspace)
+    publisher.attribute_helpers.setprop(leader, "textseparator", true)
+    if publisher.options.format == "PDF/UA" then
+        -- leaders are decoration
+        publisher.attribute_helpers.setprop(leader, "role", publisher.structure_tree.get_rolenum("Artifact"))
+    end
+    -- a glue at the end of a paragraph would be removed
+    local endbox = node.new("hlist")
+    local list = { nobreak1, hfil, breakpoint, emptybox, nobreak2, leader, endbox }
+    for i = 1, #list do
+        publisher.attribute_helpers.set_attributes(list[i], att_tbl)
+        if i > 1 then
+            list[i - 1].next = list[i]
+            list[i].prev = list[i - 1]
+        end
+    end
+    return nobreak1
+end
+
 -- Creates a fresh glue node from a parameter table.
 ---@param parameter table Glue parameters (`width`, `stretch`, `shrink`, ...).
 ---@return Node glue

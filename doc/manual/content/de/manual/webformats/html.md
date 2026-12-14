@@ -182,6 +182,7 @@ Im Repository gibt es unter `qa/htmloutput` eine Reihe von HTML/CSS-Tests, die d
 * [*font-family*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-family) – Schriftfamilien aus @font-face, DefineFontfamily und LoadFontfile, ohne Rücksicht auf Groß- und Kleinschreibung
 * [*font-size*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-size) – Verschiedene Schriftgrößenangaben (pt, px, em, rem, %, Schlüsselwörter)
 * [*font-style-weight*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-style-weight) – Schriftstil (italic) und Schriftgewicht (bold) sowie Kombinationen
+* [*leader*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/leader) – Füller mit content: leader() (Leerraum, Punkte, Unterstriche), Inhalt danach rechtsbündig
 * [*line-height*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/line-height) – Verschiedene Zeilenhöhen-Werte (normal, Zahlenwert, Prozent, Punkte)
 * [*list-style-position*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/list-style-position) – Listenmarkerposition (outside, inside)
 * [*list-style-type*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/list-style-type) – Verschiedene Listenmarker-Typen (disc, circle, square, decimal, alpha, roman) (benötigt evtl. Schriftart mit entsprechenden Glyphen)
