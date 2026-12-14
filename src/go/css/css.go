@@ -84,8 +84,11 @@ type cssPage struct {
 
 // CSS encapsulates the parsed stylesheet, document, and derived metadata.
 type CSS struct {
-	dirstack     []string
-	document     *goquery.Document
+	dirstack []string
+	document *goquery.Document
+	// defaults is the built-in stylesheet (cssdefaults). All rules of
+	// Stylesheet win over it.
+	defaults     sBlock
 	Stylesheet   []sBlock
 	Fontfamilies map[string]FontFamily
 	Pages        map[string]cssPage
@@ -440,7 +443,7 @@ func NewCSSParser() *CSS {
 // ParseHTMLFragment parses DOM and CSS snippets, computes all rules, and returns
 // a Result ready for downstream processing.
 func (c *CSS) ParseHTMLFragment(htmlfrag, csstext string) (*Result, error) {
-	c.Stylesheet = append(c.Stylesheet, consumeBlock(parseCSSString(cssdefaults), false))
+	c.defaults = consumeBlock(parseCSSString(cssdefaults), false)
 	c.Stylesheet = append(c.Stylesheet, consumeBlock(parseCSSString(csstext), false))
 
 	if err := c.readHTMLChunk(htmlfrag); err != nil {

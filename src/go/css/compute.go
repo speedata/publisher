@@ -17,6 +17,32 @@ type selRule struct {
 	rule     []qrule
 }
 
+// specRules holds the selectors of one origin grouped by specificity.
+type specRules struct {
+	bySpec map[int][]selRule
+	specs  []int // ascending
+}
+
+// collectRules groups the selectors of the stylesheets by specificity.
+func collectRules(stylesheets ...sBlock) *specRules {
+	ret := &specRules{bySpec: map[int][]selRule{}}
+	for _, stylesheet := range stylesheets {
+		for _, block := range stylesheet.Blocks {
+			selector := sourceString(block.ComponentValues)
+			for _, sel := range parseSelectorGroup(selector) {
+				sp := sel.Specificity()
+				s := sp[0]*100 + sp[1]*10 + sp[2]
+				ret.bySpec[s] = append(ret.bySpec[s], selRule{selector: sel, rule: block.Rules})
+			}
+		}
+	}
+	for s := range ret.bySpec {
+		ret.specs = append(ret.specs, s)
+	}
+	sort.Ints(ret.specs)
+	return ret
+}
+
 // nodeVirtAttrs is a per-call scratch pad mapping nodes to their "virtual attributes".
 // Keep it unexported and reset per FillComputedMaps call (not global state).
 var nodeVirtAttrs = map[*html.Node][]html.Attribute{}
@@ -48,27 +74,12 @@ func (c *CSS) FillComputedMaps(r *Result) error {
 		return fmt.Errorf("empty document")
 	}
 
-	// 1) Collect all selectors grouped by specificity.
-	rulesBySpec := map[int][]selRule{}
-
-	// Inline default + user CSS are already in c.Stylesheet (as in your ParseHTMLFragment).
-	for _, stylesheet := range c.Stylesheet {
-		for _, block := range stylesheet.Blocks {
-			selector := sourceString(block.ComponentValues)
-			for _, sel := range parseSelectorGroup(selector) {
-				sp := sel.Specificity()
-				s := sp[0]*100 + sp[1]*10 + sp[2]
-				rulesBySpec[s] = append(rulesBySpec[s], selRule{selector: sel, rule: block.Rules})
-			}
-		}
-	}
-
-	// Sort specificity keys (ascending) to preserve your previous order.
-	specs := make([]int, 0, len(rulesBySpec))
-	for s := range rulesBySpec {
-		specs = append(specs, s)
-	}
-	sort.Ints(specs)
+	// 1) Collect all selectors grouped by specificity, separately for the
+	//    built-in defaults and for the stylesheets of the document. As in a
+	//    browser the defaults are a separate origin: every rule of the
+	//    document wins over them, regardless of the specificity.
+	defaults := collectRules(c.defaults)
+	author := collectRules(c.Stylesheet...)
 
 	// 2) Build a virtual attribute slice per node.
 	//    Start by traversing the DOM and initializing entries.
@@ -110,16 +121,17 @@ func (c *CSS) FillComputedMaps(r *Result) error {
 	})
 
 	// 3) Apply stylesheet rules by ascending specificity, append as !props.
-	//    For equal specificity, insertion order is the source order (your original behavior).
+	//    For equal specificity, insertion order is the source order.
+	//    The defaults come first, the rules of the document after them.
 	//    The style attribute (kept as a single "layer") wins over the
 	//    stylesheet rules. Declarations with !important come after all
 	//    others, again rules first, then the style attribute.
-	for _, important := range []bool{false, true} {
-		for _, s := range specs {
-			for _, sr := range rulesBySpec[s] {
+	apply := func(rules *specRules, important bool) {
+		for _, s := range rules.specs {
+			for _, sr := range rules.bySpec[s] {
 				// Find all nodes matching this selector.
 				for _, n := range cascadia.QueryAll(doc, sr.selector) {
-					// Build prefix for pseudo-element (like your original code)
+					// Build prefix for pseudo-element
 					var prefix string
 					if pe := sr.selector.PseudoElement(); pe != "" {
 						prefix = pe + "::"
@@ -135,6 +147,12 @@ func (c *CSS) FillComputedMaps(r *Result) error {
 				}
 			}
 		}
+	}
+	for _, important := range []bool{false, true} {
+		if !important {
+			apply(defaults, false)
+		}
+		apply(author, important)
 
 		for n, rules := range inlineStyles {
 			st := state(n)

@@ -345,6 +345,8 @@ Zellen erhalten ihre Rahmen über `border` und die Einzeleigenschaften `border-*
 
 HTML-Inhalte (siehe das Kapitel [HTML]({{< relref "html" >}})) und Absatzinhalte mit Auszeichnungen werden intern von derselben HTML-Verarbeitung gesetzt.
 Die eingebundenen Stylesheets gelten deshalb auch für diese Inhalte.
+Wie ein Browser hat die HTML-Verarbeitung eingebaute Voreinstellungen, zum Beispiel die Grundschrift `sans-serif` in 10pt, fette Überschriften und Außenabstände für Absätze.
+Jede Regel aus den Stylesheets gewinnt gegen diese Voreinstellungen, unabhängig von ihrer Spezifität. So ändert zum Beispiel `html { font-size: 12pt }` die Grundschrift.
 
 Textauszeichnungen in den Daten funktionieren wie folgt:
 

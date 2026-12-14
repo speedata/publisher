@@ -310,3 +310,35 @@ func TestHTMLCalc(t *testing.T) {
 		}
 	}
 }
+
+func TestHTMLDefaultsLose(t *testing.T) {
+	// The built-in defaults are a separate origin: every rule of the
+	// document wins over them, even with a lower specificity (#766).
+	css := `html { font-size: 20pt; font-family: serif } ul { margin-top: 3pt } h2 { margin: 0 }`
+	html := `<body><ul id="outer"><li><ul id="inner"><li>x</li></ul></li></ul><h2 id="h">h</h2><p id="p">p</p></body>`
+	c := NewCSSParser()
+	r, err := c.ParseHTMLFragment(html, css)
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := r.Styles[r.Root]
+	if got := root["font-size"]; got != "20pt" {
+		t.Errorf("html font-size = %q, want 20pt", got)
+	}
+	if got := root["font-family"]; got != "serif" {
+		t.Errorf("html font-family = %q, want serif", got)
+	}
+	st := htmlStyles(t, html, css, nil)
+	checks := []struct{ id, prop, want string }{
+		{"outer", "margin-top", "3pt"},
+		{"inner", "margin-top", "3pt"}, // default: ul ul { margin-top: 0 }
+		{"h", "margin-top", "0"},
+		{"h", "font-size", "1.5em"}, // defaults still apply
+		{"p", "margin-top", "1.5em"},
+	}
+	for _, c := range checks {
+		if got := st[c.id][c.prop]; got != c.want {
+			t.Errorf("#%s %s = %q, want %q", c.id, c.prop, got, c.want)
+		}
+	}
+}

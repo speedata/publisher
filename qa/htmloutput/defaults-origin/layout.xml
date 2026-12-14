@@ -1,0 +1,20 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+	xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- Die eingebauten Voreinstellungen verlieren gegen jede Regel des
+	     Stylesheets (#766): html { … } setzt die Grundschrift, obwohl die
+	     Voreinstellung :root { font-family: sans-serif; font-size: 10pt }
+	     spezifischer ist. Alle Zeilen in der Serifenschrift, Grundgröße 14pt. -->
+	<Pageformat height="10cm" width="10cm"></Pageformat>
+	<Stylesheet>
+		html { font-family: serif; font-size: 14pt; }
+	</Stylesheet>
+	<Record element="data">
+		<Output>
+			<HTML>
+				<p>Serifenschrift in 14pt</p>
+				<h2>Überschrift in 1.5em (21pt)</h2>
+				<p>Wieder 14pt, <b>fett</b></p>
+			</HTML>
+		</Output>
+	</Record>
+</Layout>

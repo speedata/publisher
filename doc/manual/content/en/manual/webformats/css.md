@@ -345,6 +345,8 @@ Cells get their borders from `border` and the longhands `border-*-width`, `borde
 
 HTML content (see the chapter [HTML]({{< relref "html" >}})) and paragraph contents with markup are typeset internally by the same HTML machinery.
 The included stylesheets therefore also apply to this content.
+Like a browser, the HTML processing has built-in defaults, for example the base font `sans-serif` at 10pt, bold headings and margins for paragraphs.
+Every rule from the stylesheets wins over these defaults, regardless of its specificity. For example, `html { font-size: 12pt }` changes the base font.
 
 Text markup in the data works as follows:
 

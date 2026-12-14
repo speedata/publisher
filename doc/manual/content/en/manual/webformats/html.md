@@ -176,6 +176,7 @@ In the repository, there is a set of HTML/CSS tests under `qa/htmloutput` that v
 * [*break-after-chain*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/break-after-chain) – Several elements with break-after: avoid stay together with the following text
 * [*break-before*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/break-before) – Page breaks before HTML elements
 * [*color*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/color) – Text color rendering with different color formats
+* [*defaults-origin*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/defaults-origin) – Stylesheet rules win over the built-in defaults, for example html { font-size }
 * [*font-family*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-family) – Font families from @font-face, DefineFontfamily and LoadFontfile, regardless of upper and lower case
 * [*font-size*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-size) – Various font size units (pt, px, em, rem, %, keywords)
 * [*font-style-weight*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-style-weight) – Font style (italic) and font weight (bold) rendering and combinations
