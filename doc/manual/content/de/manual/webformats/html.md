@@ -175,13 +175,16 @@ Im Repository gibt es unter `qa/htmloutput` eine Reihe von HTML/CSS-Tests, die d
 * [*box-padding*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/box-padding) – Innere Abstände mit Kurzschreibweisen und Einzelwerten pro Seite
 * [*box-width-height*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/box-width-height) – Breite mit Prozent-, Pixel- und Em-Angaben
 * [*break-after*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/break-after) – Seitenumbrüche nach HTML-Elementen
+* [*break-after-chain*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/break-after-chain) – Mehrere Elemente mit break-after: avoid bleiben zusammen beim folgenden Text
 * [*break-before*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/break-before) – Seitenumbrüche vor HTML-Elementen
 * [*color*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/color) – Textfarben mit unterschiedlichen Angabeformaten
+* [*font-family*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-family) – Schriftfamilien aus @font-face, DefineFontfamily und LoadFontfile, ohne Rücksicht auf Groß- und Kleinschreibung
 * [*font-size*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-size) – Verschiedene Schriftgrößenangaben (pt, px, em, rem, %, Schlüsselwörter)
 * [*font-style-weight*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/font-style-weight) – Schriftstil (italic) und Schriftgewicht (bold) sowie Kombinationen
 * [*line-height*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/line-height) – Verschiedene Zeilenhöhen-Werte (normal, Zahlenwert, Prozent, Punkte)
 * [*list-style-position*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/list-style-position) – Listenmarkerposition (outside, inside)
 * [*list-style-type*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/list-style-type) – Verschiedene Listenmarker-Typen (disc, circle, square, decimal, alpha, roman) (benötigt evtl. Schriftart mit entsprechenden Glyphen)
+* [*orphans-widows*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/orphans-widows) – Mindestzahl der Zeilen am Seitenende und Seitenanfang (orphans, widows)
 * [*table-border*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/table-border) – Tabellenzellen mit Rahmen und verschiedenen Formatierungen
 * [*table-border-collapse*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/table-border-collapse) – Unterschiede zwischen border-collapse: separate und collapse
 * [*tablebreak*](https://github.com/speedata/publisher/tree/develop/qa/htmloutput/tablebreak) – Mehrseitige Tabellen mit wiederholendem Tabellenkopf

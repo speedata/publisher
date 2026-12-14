@@ -408,7 +408,7 @@ The following properties are evaluated by the HTML processing:
 * Lists: `list-style-type`, `list-style-position`, `list-style` and the pseudo-element `li::marker` (`content`, `color`, `font-family`, `font-size`, `padding-right`, `padding-bottom`)
 * Pseudo-elements `::before` and `::after` on block and inline elements: `content` as well as `color`, `font-family`, `font-style` and `font-weight`; on block elements, `::before` also supports `width` and `margin-left`. The pseudo-element inherits the properties of its element.
 * Tables: `border-collapse`
-* Breaks: `break-before`, `break-after`
+* Breaks: `break-before`, `break-after`, `orphans` and `widows` (the least number of lines of a paragraph at the end and at the start of a page, default 2)
 
 A declaration with `!important` wins over the other rules and over the `style` attribute.
 

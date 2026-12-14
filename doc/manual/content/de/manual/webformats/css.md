@@ -408,7 +408,7 @@ Die folgenden Eigenschaften werden bei der HTML-Verarbeitung ausgewertet:
 * Listen: `list-style-type`, `list-style-position`, `list-style` sowie das Pseudoelement `li::marker` (`content`, `color`, `font-family`, `font-size`, `padding-right`, `padding-bottom`)
 * Pseudoelemente `::before` und `::after` an Block- und Inline-Elementen: `content` sowie `color`, `font-family`, `font-style` und `font-weight`; bei Blockelementen für `::before` zusätzlich `width` und `margin-left`. Das Pseudoelement erbt die Eigenschaften seines Elements.
 * Tabellen: `border-collapse`
-* Umbruch: `break-before`, `break-after`
+* Umbruch: `break-before`, `break-after`, `orphans` und `widows` (Mindestzahl der Zeilen eines Absatzes am Ende und am Anfang einer Seite, Vorgabe 2)
 
 Eine Angabe mit `!important` gewinnt gegen die übrigen Regeln und gegen das Attribut `style`.
 

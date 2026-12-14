@@ -1,0 +1,66 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+	xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- orphans und widows in HTML (#767). Ein Absatz mit sechs Zeilen am
+	     Seitenende, Zeilen auf der ersten und zweiten Seite:
+	     Seite 1/2: Vorgabe (2/2), Platz für 5 Zeilen: 4/2.
+	     Seite 3/4: orphans: 3, Platz für 2 Zeilen: 0/6.
+	     Seite 5/6: orphans: 1, Platz für 1 Zeile: 1/5.
+	     Seite 7/8: widows: 3, Platz für 5 Zeilen: 3/3.
+	     Seite 9/10: widows: 1, Platz für 5 Zeilen: 5/1.
+	     Seite 11/12: Überschrift mit break-after: avoid vor einem Absatz mit
+	     orphans: 3, Platz für die Überschrift und 2 Zeilen: beide auf
+	     Seite 12. -->
+	<Pageformat height="10cm" width="10cm"></Pageformat>
+	<Stylesheet>
+		body { font-family: serif; font-size: 10pt; line-height: 12pt; }
+		p { margin: 0; }
+		h2 { font-size: 10pt; line-height: 12pt; margin: 0; break-after: avoid; }
+		.o3 { orphans: 3; }
+		.o1 { orphans: 1; }
+		.w3 { widows: 3; }
+		.w1 { widows: 1; }
+	</Stylesheet>
+	<Record element="data">
+		<Output>
+			<HTML>
+				<p style="margin-top: 150pt">Füllung.</p>
+				<p>Eins eins eins eins eins eins eins eins eins eins eins. Zwei zwei zwei zwei zwei zwei zwei zwei zwei zwei. Drei drei drei drei drei drei drei drei drei drei drei. Vier vier vier vier vier vier vier vier vier vier vier. Fünf fünf fünf fünf fünf fünf fünf fünf fünf fünf. Sechs sechs sechs sechs sechs sechs sechs sechs sechs. Sieben sieben.</p>
+			</HTML>
+		</Output>
+		<ClearPage />
+		<Output>
+			<HTML>
+				<p style="margin-top: 180pt">Füllung.</p>
+				<p class="o3">Eins eins eins eins eins eins eins eins eins eins eins. Zwei zwei zwei zwei zwei zwei zwei zwei zwei zwei. Drei drei drei drei drei drei drei drei drei drei drei. Vier vier vier vier vier vier vier vier vier vier vier. Fünf fünf fünf fünf fünf fünf fünf fünf fünf fünf. Sechs sechs sechs sechs sechs sechs sechs sechs sechs. Sieben sieben.</p>
+			</HTML>
+		</Output>
+		<ClearPage />
+		<Output>
+			<HTML>
+				<p style="margin-top: 196pt">Füllung.</p>
+				<p class="o1">Eins eins eins eins eins eins eins eins eins eins eins. Zwei zwei zwei zwei zwei zwei zwei zwei zwei zwei. Drei drei drei drei drei drei drei drei drei drei drei. Vier vier vier vier vier vier vier vier vier vier vier. Fünf fünf fünf fünf fünf fünf fünf fünf fünf fünf. Sechs sechs sechs sechs sechs sechs sechs sechs sechs. Sieben sieben.</p>
+			</HTML>
+		</Output>
+		<ClearPage />
+		<Output>
+			<HTML>
+				<p style="margin-top: 150pt">Füllung.</p>
+				<p class="w3">Eins eins eins eins eins eins eins eins eins eins eins. Zwei zwei zwei zwei zwei zwei zwei zwei zwei zwei. Drei drei drei drei drei drei drei drei drei drei drei. Vier vier vier vier vier vier vier vier vier vier vier. Fünf fünf fünf fünf fünf fünf fünf fünf fünf fünf. Sechs sechs sechs sechs sechs sechs sechs sechs sechs. Sieben sieben.</p>
+			</HTML>
+		</Output>
+		<ClearPage />
+		<Output>
+			<HTML>
+				<p style="margin-top: 150pt">Füllung.</p>
+				<p class="w1">Eins eins eins eins eins eins eins eins eins eins eins. Zwei zwei zwei zwei zwei zwei zwei zwei zwei zwei. Drei drei drei drei drei drei drei drei drei drei drei. Vier vier vier vier vier vier vier vier vier vier vier. Fünf fünf fünf fünf fünf fünf fünf fünf fünf fünf. Sechs sechs sechs sechs sechs sechs sechs sechs sechs. Sieben sieben.</p>
+			</HTML>
+		</Output>
+		<ClearPage />
+		<Output>
+			<HTML>
+				<p style="margin-top: 172pt">Füllung.</p>
+				<h2>Überschrift</h2><p class="o3">Eins eins eins eins eins eins eins eins eins eins eins. Zwei zwei zwei zwei zwei zwei zwei zwei zwei zwei. Drei drei drei drei drei drei drei drei drei drei drei. Vier vier vier vier vier vier vier vier vier vier vier. Fünf fünf fünf fünf fünf fünf fünf fünf fünf fünf. Sechs sechs sechs sechs sechs sechs sechs sechs sechs. Sieben sieben.</p>
+			</HTML>
+		</Output>
+	</Record>
+</Layout>

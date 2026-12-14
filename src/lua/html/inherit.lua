@@ -14,6 +14,8 @@ local M = {}
 ---@field currentcolor? string
 ---@field content? string
 ---@field hyphens? string
+---@field orphans? string
+---@field widows? string
 ---@field has_border? boolean
 ---@field display? string
 ---@field listindent? number

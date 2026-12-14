@@ -720,6 +720,17 @@ function M.build_nodelist(elt, options, before_box, _caller, prevdir, dataxml)
             if break_after == "avoid" then
                 tf.breakbelow = false
             end
+            -- orphans and widows: the least number of lines of the
+            -- paragraph at the end and at the start of a page
+            local orphans, widows = tonumber(styles.orphans), tonumber(styles.widows)
+            if (orphans and orphans ~= tf.orphan) or (widows and widows ~= tf.widow) then
+                if options.override_alignment then
+                    -- do not change the textformat of the Paragraph
+                    tf = publisher.dispatch.new_textformat("", tf)
+                end
+                tf.orphan = orphans or tf.orphan
+                tf.widow = widows or tf.widow
+            end
             options.textformat = tf
             local n =
                 M.collect_horizontal_nodes(thiselt, options, before_box, "build nodelist horizontal mode", dataxml)
