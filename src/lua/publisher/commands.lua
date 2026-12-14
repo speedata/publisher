@@ -7695,10 +7695,8 @@ function commands.text(layoutxml, dataxml)
     if language_name then
         publisher.current_languagecode = publisher.language.get_languagecode(language_name)
     end
-    local tab = publisher.dispatch.dispatch(layoutxml, dataxml)
-    publisher.current_languagecode = save_languagecode
-    publisher.current_fgcolor = save_color
-
+    -- The paragraphs inside use the font family as base for CSS
+    -- font properties.
     if not fontfamilyname then
         fontfamilyname = "text"
     end
@@ -7707,9 +7705,11 @@ function commands.text(layoutxml, dataxml)
         main.log("error", string.format("Fontfamily %q not found.", fontfamilyname or "???"))
         fontfamily = 1
     end
-
     local save_fontfamily = publisher.current_fontfamily
     publisher.current_fontfamily = fontfamily
+    local tab = publisher.dispatch.dispatch(layoutxml, dataxml)
+    publisher.current_languagecode = save_languagecode
+    publisher.current_fgcolor = save_color
 
     local objects = {}
     for _, j in ipairs(tab) do

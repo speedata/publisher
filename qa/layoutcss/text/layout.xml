@@ -1,0 +1,26 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+    xmlns:sd="urn:speedata:2009/publisher/functions/en">
+
+    <!-- CSS font properties of a Paragraph directly in Output/Text. The
+         paragraphs need the font family of the Text as base: before, the
+         first three lines fell back to the default font. -->
+    <Pageformat width="120mm" height="60mm"/>
+
+    <Stylesheet>
+        @font-face { font-family: "Body"; src: local("CrimsonPro-Regular") }
+        paragraph.body { font-family: Body; }
+        paragraph.big { font-size: 14pt; }
+        paragraph.mono { font-family: monospace; font-size: 9pt; }
+    </Stylesheet>
+
+    <Record element="data">
+        <Output>
+            <Text>
+                <Paragraph class="body"><Value>@font-face Body (Crimson Pro)</Value></Paragraph>
+                <Paragraph class="big"><Value>Text font, 14pt</Value></Paragraph>
+                <Paragraph class="mono"><Value>Generic monospace, 9pt</Value></Paragraph>
+                <Paragraph><Value>Text font</Value></Paragraph>
+            </Text>
+        </Output>
+    </Record>
+</Layout>
