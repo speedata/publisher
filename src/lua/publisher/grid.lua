@@ -1118,7 +1118,14 @@ function M.draw_grid(self)
     ret[#ret + 1] = "q"
     local pdfcolorstring
     local width, height
-    for _, area in pairs(self.positioning_frames) do
+    -- sorted by name, so that the output is the same in every run
+    local areanames = {}
+    for name in pairs(self.positioning_frames) do
+        areanames[#areanames + 1] = name
+    end
+    table.sort(areanames)
+    for _, areaname in ipairs(areanames) do
+        local area = self.positioning_frames[areaname]
         if area.colorname then
             pdfcolorstring = colors_module.colors[area.colorname].pdfstring
         else
