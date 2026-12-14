@@ -27,12 +27,22 @@ function M.has_quotes(str)
     return (first == '"' and last == '"') or (first == "'" and last == "'")
 end
 
----Split a comma-separated list while respecting quoted segments.
+---Split a comma-separated list while respecting quoted segments. Spaces
+---around the parts are removed. Inside an unquoted part (a font family
+---name of several words such as `Crimson Pro`) a sequence of spaces
+---becomes a single space.
 ---@param inputstr string
 ---@return string[] parts
 function M.split_string_quote(inputstr)
     local t ---@type string[]
     t = {}
+    local function add(part)
+        part = string.match(part, "^%s*(.-)%s*$")
+        if not M.has_quotes(part) then
+            part = string.gsub(part, "%s+", " ")
+        end
+        t[#t + 1] = part
+    end
     local inquote = false
     local buf = ""
     for i = 1, #inputstr do
@@ -41,15 +51,13 @@ function M.split_string_quote(inputstr)
             buf = buf .. c
             inquote = not inquote
         elseif c == "," and not inquote then
-            t[#t + 1] = buf
+            add(buf)
             buf = ""
         else
-            if c ~= " " or inquote then
-                buf = buf .. c
-            end
+            buf = buf .. c
         end
     end
-    t[#t + 1] = buf
+    add(buf)
     return t
 end
 

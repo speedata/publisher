@@ -268,6 +268,7 @@ Die Befehlsreferenz vermerkt bei jedem Attribut, das einer CSS-Eigenschaft entsp
 
 `font-family` nennt eine Schriftfamilie aus [`<DefineFontfamily>`]({{< relref "/reference/commands/definefontfamily" >}}), eine Schrift aus `@font-face` oder [`<LoadFontfile>`]({{< relref "/reference/commands/loadfontfile" >}}) oder eine der allgemeinen Familien `serif`, `sans-serif` und `monospace`.
 Mehrere Namen, durch Kommas getrennt, werden der Reihe nach probiert.
+Groß- und Kleinschreibung spielt bei den Namen keine Rolle.
 Mit `font-size` oder `line-height` entsteht bei Bedarf eine neue Schriftfamilie; vorher muss keine passende definiert werden.
 Bei `@font-face` bestimmt `font-weight` den Schnitt: `bold` oder ein Zahlenwert ab 600 ergibt den fetten Schnitt, `normal` oder ein kleinerer Wert den normalen.
 `font-style: italic` oder `oblique` ergibt den kursiven Schnitt.
@@ -396,7 +397,9 @@ So lassen sich zum Beispiel Symbole aus einer Icon-Schrift in den Text einfügen
 
 Die folgenden Eigenschaften werden bei der HTML-Verarbeitung ausgewertet:
 
-* Schrift: `font-family`, `font-size`, `font-style`, `font-weight` (`bold`, `normal` oder Zahlenwerte, ab 600 fett)
+* Schrift: `font-family`, `font-size`, `font-style`, `font-weight` (`bold`, `normal` oder Zahlenwerte, ab 600 fett).
+  `font-family` findet dieselben Namen wie bei den Layout-Befehlen (siehe [Eigenschaften der Befehle](#eigenschaften-der-befehle)), also auch Familien aus `<DefineFontfamily>`; deren Schnitte werden in der Größe aus `font-size` gesetzt.
+  Ist keiner der Namen bekannt, erscheint eine Warnung und der Text wird in der serifenlosen Standardschrift gesetzt.
 * Text: `color`, `text-align`, `text-decoration` (bzw. `text-decoration-line` mit `underline`, `overline` und `line-through`, `text-decoration-style` mit `solid`, `double`, `dotted`, `dashed` und `wavy`, `text-decoration-color`), `line-height`, `white-space` (`normal`, `pre`), `vertical-align` (`super`, `sub`) und `hyphens` (`none` bzw. `manual` schaltet die Silbentrennung aus)
 * Box-Modell: `margin-*`, `padding-*`, `border-*` (Breite, Stil und Farbe je Seite sowie `border-radius` je Ecke), `width`, `height`.
   Ein Rahmen braucht wie im Browser einen Stil, `border: 1pt black` zeichnet nichts.

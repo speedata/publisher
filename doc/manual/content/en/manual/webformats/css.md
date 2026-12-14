@@ -268,6 +268,7 @@ The command reference notes the name of the CSS property for every attribute tha
 
 `font-family` names a font family from [`<DefineFontfamily>`]({{< relref "/reference/commands/definefontfamily" >}}), a font from `@font-face` or [`<LoadFontfile>`]({{< relref "/reference/commands/loadfontfile" >}}), or one of the generic families `serif`, `sans-serif` and `monospace`.
 Several names, separated by commas, are tried in order.
+Upper and lower case do not matter in the names.
 With `font-size` or `line-height`, a new font family is created when needed; there is no need to define a matching one first.
 In `@font-face`, `font-weight` selects the face: `bold` or a number of 600 or more gives the bold face, `normal` or a smaller number the regular face.
 `font-style: italic` or `oblique` gives the italic face.
@@ -396,7 +397,9 @@ This way you can, for example, insert symbols from an icon font into the text, s
 
 The following properties are evaluated by the HTML processing:
 
-* Font: `font-family`, `font-size`, `font-style`, `font-weight` (`bold`, `normal` or numbers, bold from 600 on)
+* Font: `font-family`, `font-size`, `font-style`, `font-weight` (`bold`, `normal` or numbers, bold from 600 on).
+  `font-family` finds the same names as with the layout commands (see [Properties of the commands](#properties-of-the-commands)), including families from `<DefineFontfamily>`; their faces are used at the size from `font-size`.
+  If none of the names is known, a warning is shown and the text uses the default sans-serif font.
 * Text: `color`, `text-align`, `text-decoration` (or `text-decoration-line` with `underline`, `overline` and `line-through`, `text-decoration-style` with `solid`, `double`, `dotted`, `dashed` and `wavy`, `text-decoration-color`), `line-height`, `white-space` (`normal`, `pre`), `vertical-align` (`super`, `sub`) and `hyphens` (`none` or `manual` turns off hyphenation)
 * Box model: `margin-*`, `padding-*`, `border-*` (width, style and color per side plus `border-radius` per corner), `width`, `height`.
   As in a browser, a border needs a style, `border: 1pt black` draws nothing.

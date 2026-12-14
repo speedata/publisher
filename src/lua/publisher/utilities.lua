@@ -13,6 +13,26 @@ local publisher = require("publisher")
 ---@class utilities_module
 local M = {}
 
+-- Returns the value of `tbl` for the key `name`, compared without case as
+-- CSS does for font family names. An exact match wins. The second value is
+-- the key in `tbl`.
+---@param tbl table<string, any>
+---@param name string
+---@return any value
+---@return string? key
+function M.lookup_nocase(tbl, name)
+    if tbl[name] ~= nil then
+        return tbl[name], name
+    end
+    local lname = string.lower(name)
+    for k, v in pairs(tbl) do
+        if type(k) == "string" and string.lower(k) == lname then
+            return v, k
+        end
+    end
+    return nil
+end
+
 -- Deep-copies any Lua value. For tables, descends recursively, preserves
 -- metatables and copies node lists with `node.copy_list`. Skips a few
 -- well-known back-reference keys (`.__parent`, `.__context`, `_layoutxml`,

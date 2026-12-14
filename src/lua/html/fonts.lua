@@ -5,22 +5,72 @@ local strings = require("html.strings")
 
 local M = {}
 
+-- Font family names that were not found, so that each is reported once.
+---@type table<string, boolean>
+local reported_unknown = {}
+
+-- Returns the definition of the font family `name` in the shape of
+-- `publisher.fontgroup`: the families from @font-face, the generic
+-- families, the families from <DefineFontfamily> and the font faces
+-- from <LoadFontfile>, in this order. The second value is the name of
+-- the family as it was defined.
+---@param fontfamilies table<string, any>
+---@param publisher any
+---@param name string
+---@return table? definition
+---@return string? defname
+local function font_definition(fontfamilies, publisher, name)
+    local lookup_nocase = publisher.utilities.lookup_nocase
+    local def, key = lookup_nocase(fontfamilies, name)
+    if def then
+        return def, key
+    end
+    def, key = lookup_nocase(publisher.fontgroup, name)
+    if def then
+        return def, key
+    end
+    local fonts = publisher.fonts
+    local num
+    num, key = lookup_nocase(fonts.lookup_fontfamily_name_number, name)
+    local fam = num and fonts.lookup_fontfamily_number_instance[num]
+    if fam then
+        local function face(fontface)
+            return fontface and { ["local"] = fontface }
+        end
+        return {
+            regular = face(fam.fontfaceregular),
+            bold = face(fam.fontfacebold),
+            italic = face(fam.fontfaceitalic),
+            bolditalic = face(fam.fontfacebolditalic),
+        },
+            key
+    end
+    if fonts.is_registered(name) then
+        return { regular = { ["local"] = name } }, name
+    end
+    return nil
+end
+
 ---Pick first known family from a list; fall back to "sans-serif".
 ---@param fontfamilies table<string, any>   -- map of known families (from elt.fontfamilies)
----@param fontgroup table<string, any>      -- publisher.fontgroup
+---@param publisher any                     -- publisher env
 ---@param family_table string[]             -- candidates (possibly quoted)
----@return string chosen_name               -- the original (possibly quoted) family name
+---@return string chosen_name               -- the name of the family as it was defined
 ---@return table  chosen_def                -- the matching definition table
-local function familyname(fontfamilies, fontgroup, family_table)
+local function familyname(fontfamilies, publisher, family_table)
     for _, fontfamily in ipairs(family_table) do
-        local ff = strings.has_quotes(fontfamily) and strings.remove_quotes(fontfamily) or string.lower(fontfamily)
-        if fontfamilies[ff] then
-            return fontfamily, fontfamilies[ff]
-        elseif fontgroup[ff] then
-            return fontfamily, fontgroup[ff]
+        local ff = strings.has_quotes(fontfamily) and strings.remove_quotes(fontfamily) or fontfamily
+        local def, defname = font_definition(fontfamilies, publisher, ff)
+        if def then
+            return defname or ff, def
         end
     end
-    return "sans-serif", fontgroup["sans-serif"]
+    local families = table.concat(family_table, ", ")
+    if #family_table > 0 and not reported_unknown[families] then
+        reported_unknown[families] = true
+        main.log("warn", "HTML: font family not found, using sans-serif", "font-family", families)
+    end
+    return "sans-serif", publisher.fontgroup["sans-serif"]
 end
 
 -- Returns the distance between two baselines for the CSS line-height in
@@ -118,7 +168,7 @@ function M.get_fontfamily(families, size_sp, name, styles, publisher, fontfamili
 
     -- Pick first known family. The line height is part of the name, so a
     -- family is defined once for each combination of size and line height.
-    local chosen, def = familyname(fontfamilies, publisher.fontgroup, family_table)
+    local chosen, def = familyname(fontfamilies, publisher, family_table)
     local baselineskip = M.lineheight(styles, size_sp)
     local singlefont = string.format("%s/%d/%d", chosen, math.round(size_sp), baselineskip)
 

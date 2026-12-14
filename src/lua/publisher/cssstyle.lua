@@ -211,9 +211,9 @@ end
 ---@param name string
 ---@return table?
 local function font_definition(name)
-    local fontfaces = publisher.css:get_fontfaces()
-    if fontfaces[name] then
-        return fontfaces[name]
+    local fontface = publisher.utilities.lookup_nocase(publisher.css:get_fontfaces(), name)
+    if fontface then
+        return fontface
     end
     local generic = publisher.fontgroup[string.lower(name)]
     if generic then
@@ -242,8 +242,9 @@ function M.fontfamily(props, base)
         local found = false
         for candidate in string.gmatch(families, "[^,]+") do
             candidate = string.gsub(string.gsub(candidate, "^%s*(.-)%s*$", "%1"), "^[\"'](.*)[\"']$", "%1")
-            if lookup_number[candidate] then
-                base = lookup_number[candidate]
+            local number = publisher.utilities.lookup_nocase(lookup_number, candidate)
+            if number then
+                base = number
                 found = true
                 break
             end

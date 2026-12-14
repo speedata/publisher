@@ -1,0 +1,43 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+	xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<!-- font-family in HTML (#764, #765): Familien aus DefineFontfamily
+	     (auch in anderer Größe, mit fettem Schnitt), Schriftnamen aus
+	     LoadFontfile und Namen aus @font-face ohne Rücksicht auf Groß- und
+	     Kleinschreibung, auch mehrteilige Namen ohne Anführungszeichen.
+	     Die letzte Zeile (Layout-CSS) prüft dasselbe für Paragraph.
+	     Alle Zeilen außer „unbekannt“ sind in Crimson Pro gesetzt. -->
+	<Pageformat height="10cm" width="10cm"></Pageformat>
+	<LoadFontfile name="CrimsonPro-Regular" filename="CrimsonPro-Regular.ttf" />
+	<LoadFontfile name="CrimsonPro-Bold" filename="CrimsonPro-Bold.ttf" />
+	<DefineFontfamily name="crimson" fontsize="10pt" leading="12pt">
+		<Regular fontface="CrimsonPro-Regular" />
+		<Bold fontface="CrimsonPro-Bold" />
+	</DefineFontfamily>
+	<Stylesheet>
+		@font-face { font-family: "Crimson Web"; src: local("CrimsonPro-Regular") }
+		.definefontfamily { font-family: crimson; }
+		.groesse { font-family: Crimson; font-size: 14pt; }
+		.fontface { font-family: crimson   web; }
+		.quoted { font-family: "CRIMSON WEB"; }
+		.loadfontfile { font-family: CrimsonPro-Bold; }
+		.unbekannt { font-family: unbekannt; }
+		paragraph.layout { font-family: "crimson web"; }
+	</Stylesheet>
+	<Record element="data">
+		<Output>
+			<HTML>
+				<p class="definefontfamily">DefineFontfamily, <b>fett</b></p>
+				<p class="groesse">DefineFontfamily in 14pt</p>
+				<p class="fontface">@font-face ohne Anführungszeichen</p>
+				<p class="quoted">@font-face in Großbuchstaben</p>
+				<p class="loadfontfile">LoadFontfile</p>
+				<p class="unbekannt">unbekannt (TeX Gyre Heros)</p>
+			</HTML>
+		</Output>
+		<Output>
+			<Text>
+				<Paragraph class="layout"><Value>Layout-CSS, @font-face in Kleinbuchstaben</Value></Paragraph>
+			</Text>
+		</Output>
+	</Record>
+</Layout>
