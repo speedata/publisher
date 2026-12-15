@@ -3123,6 +3123,9 @@ function M.no_break_after_hyphen_before_punctuation(nodelist)
                         -- penalty in front of it is not
                         local pen = d_new(publisher.penalty_node)
                         d_setfield(pen, "penalty", 10000)
+                        -- the penalty belongs to the surrounding text, for
+                        -- example a hyperlink that must not be split here
+                        d_setfield(pen, "attr", d_getfield(glue, "attr"))
                         d_insert_before(head --[[@as integer]], glue, pen)
                     end
                 end

@@ -1,0 +1,21 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en" xmlns:sd="urn:speedata:2009/publisher/functions/en">
+	<Pageformat height="4cm" width="12cm" />
+	<PDFOptions showhyperlinks="yes" />
+	<Record element="data">
+		<PlaceObject row="1" column="1">
+			<Textblock width="10cm">
+				<Paragraph>
+					<Value>1. </Value>
+					<A href="https://www.speedata.de/"><Value>Nutzungs-, Pflege- und Wartungshinweise</Value></A>
+				</Paragraph>
+			</Textblock>
+		</PlaceObject>
+		<PlaceObject row="3" column="1">
+			<Textblock width="10cm">
+				<Paragraph>
+					<Value select="sd:decode-html('&lt;p&gt;2. &lt;a href=&quot;https://www.speedata.de/&quot;&gt;Nutzungs-, Pflege- und Wartungshinweise&lt;/a&gt;&lt;/p&gt;')" />
+				</Paragraph>
+			</Textblock>
+		</PlaceObject>
+	</Record>
+</Layout>
