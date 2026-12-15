@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document>
+  <H2 page="1" actualtext="Chapter 1" lang="en-US">
+    <MCID>0</MCID>
+  </H2>
+  <P page="1">
+    <Span page="1" lang="en-US">
+      <MCID>1</MCID>
+    </Span>
+    <MCID>2</MCID>
+    <MCID>3</MCID>
+  </P>
+  <H2 page="1" actualtext="Chapter 2" lang="en-US">
+    <MCID>4</MCID>
+  </H2>
+  <P page="1">
+    <Span page="1" lang="en-US">
+      <MCID>5</MCID>
+      <MCID>6</MCID>
+    </Span>
+  </P>
+  <P page="1">
+    <MCID>7</MCID>
+    <Span page="1" lang="en-US">
+      <MCID>8</MCID>
+    </Span>
+    <MCID>9</MCID>
+    <MCID>10</MCID>
+  </P>
+</Document>

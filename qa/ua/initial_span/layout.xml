@@ -1,0 +1,20 @@
+<Layout xmlns="urn:speedata.de:2009/publisher/en"
+  xmlns:sd="urn:speedata:2009/publisher/functions/en">
+  <!-- An initial in a paragraph that starts with a Span in another
+       language: the H2 is a sibling of the P, not a child, and an initial
+       without a role belongs to the P, not to the Span. -->
+  <PDFOptions format="PDF/UA" title="Initial before a Span" />
+  <Options mainlanguage="German" />
+  <Trace dump-structtree="yes"/>
+  <Pageformat height="12cm" width="10cm"/>
+  <DefineFontfamily name="big" fontsize="24" leading="24"><Regular fontface="sans"/></DefineFontfamily>
+  <Record element="data">
+    <Output>
+      <Text>
+        <Paragraph><Initial fontfamily="big" role="H2" actualtext="Chapter 1" language="en-US"><Value>1</Value></Initial><Span><Value></Value></Span><Span language="en-US"><B><Value>(note: verses missing)</Value></B></Span><Span><Value> Am Anfang schuf Gott Himmel und Erde.</Value></Span></Paragraph>
+        <Paragraph><Initial fontfamily="big" role="H2" actualtext="Chapter 2" language="en-US"><Value>2</Value></Initial><Span language="en-US"><Value>Only English here, and it goes on for a second line.</Value></Span></Paragraph>
+        <Paragraph><Initial fontfamily="big" actualtext="Kapitel 3"><Value>3</Value></Initial><Span language="en-US"><Value>Now the serpent</Value></Span><Value> war listiger als alle Tiere auf dem Felde.</Value></Paragraph>
+      </Text>
+    </Output>
+  </Record>
+</Layout>

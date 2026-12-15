@@ -1071,21 +1071,23 @@ local function add_css_boxes(nodelist, chain, first, last)
 end
 
 -- The first glyph in `head` (also in nested lists) that belongs to a
--- structure element (PDF/UA).
+-- structure element (PDF/UA). With `id` only a glyph of the element with
+-- that id counts.
 ---@param head Node?
+---@param id string?
 ---@return Node?
-local function first_tagged_glyph(head)
+local function first_tagged_glyph(head, id)
     if not head then
         return nil
     end
     for n in node.traverse(head) do
         if n.id == publisher.glyph_node then
             local props = node.getproperty(n)
-            if type(props) == "table" and props.role then
+            if type(props) == "table" and props.role and (id == nil or props.id == id) then
                 return n
             end
         elseif n.id == publisher.hlist_node or n.id == publisher.vlist_node then
-            local g = first_tagged_glyph(n.list)
+            local g = first_tagged_glyph(n.list, id)
             if g then
                 return g
             end
@@ -1827,11 +1829,13 @@ function Par:format(width_sp, options, data)
             -- The initial is made without the options of the paragraph.
             -- Its glyphs belong to the structure element of the paragraph,
             -- or with a role of its own to an element right before it.
-            local ref = first_tagged_glyph(nodelist)
+            -- The paragraph can start with an inline element (a Span with
+            -- a language), so look for a glyph of the paragraph itself.
+            local ref = first_tagged_glyph(nodelist, self.id) or first_tagged_glyph(nodelist)
             if ref then
                 tag_glyphs_like(self.initial, ref)
                 local initialrole = publisher.attribute_helpers.getprop(self.initial, "initialrole")
-                local refid = publisher.attribute_helpers.getprop(ref, "id")
+                local refid = self.id or publisher.attribute_helpers.getprop(ref, "id")
                 if initialrole and refid then
                     local rolecounter = publisher.attribute_helpers.getprop(self.initial, "initialrolecounter")
                     local id = publisher.roles_a[initialrole] .. "_" .. tostring(rolecounter)
