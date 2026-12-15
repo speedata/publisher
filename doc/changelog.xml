@@ -1,5 +1,13 @@
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="5.9">
+    <entry version="5.9.47" date="2026-12-15" sha1="0e6a7463">
+        <en summary="Heading of an initial before a paragraph that starts with another language.">In PDF/UA, an initial with a role (for example a chapter number as a heading) was placed inside the paragraph instead of right before it, if the paragraph started with a span in another language. An initial without a role got the language of this span. The heading now is in front of the paragraph and the initial belongs to the paragraph, the same as in all other paragraphs.</en>
+        <de summary="Überschrift eines Initials vor einem Absatz, der mit einer anderen Sprache beginnt.">Im PDF/UA landete ein Initial mit Rolle (zum Beispiel eine Kapitelnummer als Überschrift) im Absatz statt direkt davor, wenn der Absatz mit einem Span in einer anderen Sprache begann. Ein Initial ohne Rolle bekam die Sprache dieses Spans. Die Überschrift steht jetzt vor dem Absatz, und das Initial gehört zum Absatz, genau wie bei allen anderen Absätzen.</de>
+    </entry>
+    <entry version="5.9.47" date="2026-12-15" sha1="5bde23ab">
+        <en summary="Links no longer split at a hyphen before a comma.">A link whose text contains a hyphen followed by a punctuation mark, for example „Nutzungs-, Pflege- und Wartungshinweise“, was split into two links at this position since version 5.9.44. Most PDF viewers do not show this, but the link was in two parts. It is now one link again.</en>
+        <de summary="Links werden nicht mehr an einem Bindestrich vor einem Komma geteilt.">Ein Link, dessen Text einen Bindestrich mit folgendem Satzzeichen enthält, zum Beispiel „Nutzungs-, Pflege- und Wartungshinweise“, wurde seit Version 5.9.44 an dieser Stelle in zwei Links geteilt. Die meisten PDF-Betrachter zeigen das nicht an, der Link bestand aber aus zwei Teilen. Er ist jetzt wieder ein einziger Link.</de>
+    </entry>
     <entry version="5.9.46" date="2026-12-14" sha1="9cb7b2d8">
         <en summary="Same PDF in every run with a visible grid.">With <tt>&lt;Trace grid="yes"/&gt;</tt>, the PDF file could differ from run to run in the order of the drawn positioning frames. The page looked the same, but <tt>sp compare</tt> reported a checksum mismatch. The output is now the same in every run.</en>
         <de summary="Gleiches PDF bei jedem Lauf mit sichtbarem Raster.">Mit <tt>&lt;Trace grid="yes"/&gt;</tt> konnte sich die PDF-Datei von Lauf zu Lauf in der Reihenfolge der gezeichneten Positionierungsrahmen unterscheiden. Die Seite sah gleich aus, aber <tt>sp compare</tt> meldete eine abweichende Prüfsumme. Die Ausgabe ist jetzt bei jedem Lauf gleich.</de>
